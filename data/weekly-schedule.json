@@ -1,97 +1,13 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-11-29 10:50 KST",
-    "from": "2026-11-29",
-    "to": "2026-12-13",
-    "historyFrom": "2026-08-31",
+    "lastUpdatedKst": "2026-11-30 11:25 KST",
+    "from": "2026-11-30",
+    "to": "2026-12-14",
+    "historyFrom": "2026-09-01",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
-    {
-      "date": "2026-08-31",
-      "event": "Dallas Fed Manufacturing Index",
-      "country": "US",
-      "time": "23:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "11.6",
-      "previous": "1.3",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-01",
-      "event": "3-Month Bill Auction Allotted at High",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "66.77",
-      "previous": "97.66",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-01",
-      "event": "3-Month Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.77",
-      "previous": "3.08",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-01",
-      "event": "3-Month Bill Auction Total Accepted",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "97.547",
-      "previous": "96.1445",
-      "estimate": "",
-      "unit": "$"
-    },
-    {
-      "date": "2026-09-01",
-      "event": "6-Month Bill Auction Allotted at High",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "49.27",
-      "previous": "59.64",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-01",
-      "event": "6-Month Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.63",
-      "previous": "3.05",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-01",
-      "event": "6-Month Bill Auction Total Accepted",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "83.7629",
-      "previous": "82.5587",
-      "estimate": "",
-      "unit": "$"
-    },
     {
       "date": "2026-09-01",
       "event": "Exports YoY",
@@ -9261,6 +9177,78 @@
       "unit": ""
     },
     {
+      "date": "2026-12-08",
+      "event": "United States-NY Fed Consumer Expectation-NY Fed Inflation Expectation 1yr *",
+      "country": "US",
+      "time": "01:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "3.9",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-08",
+      "event": "3-Month Bill Auction Allotted at High",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "20.69",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-08",
+      "event": "3-Month Bill Auction Bid-to-Cover",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.74",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-08",
+      "event": "3-Month Bill Auction Total Accepted",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "99.0678",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-08",
+      "event": "6-Month Bill Auction Allotted at High",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "53.42",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-08",
+      "event": "6-Month Bill Auction Bid-to-Cover",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.6",
+      "estimate": "",
+      "unit": ""
+    },
+    {
       "date": "2026-12-10",
       "event": "코스피200 선물·옵션 동시만기일 (네 마녀의 날)",
       "country": "KR",
@@ -9273,54 +9261,63 @@
       "unit": ""
     }
   ],
-  "krIPO": [
-    {
-      "date": "2026-11-30",
-      "name": "유캐스트",
-      "market": "코스닥",
-      "sector": "",
-      "offeringPrice": 19000,
-      "url": "https://www.38.co.kr/html/fund/?o=v&no=2352",
-      "code": ""
-    },
-    {
-      "date": "2026-12-03",
-      "name": "신영스팩12호",
-      "market": "코스닥",
-      "sector": "",
-      "offeringPrice": 2000,
-      "url": "https://www.38.co.kr/html/fund/?o=v&no=2357",
-      "code": ""
-    }
-  ],
+  "krIPO": [],
   "krEarnings": [],
   "eventAnalysis": [
     {
       "type": "macro",
       "date": "2026-11-30",
-      "title": "시카고 PMI",
+      "title": "시카고 구매관리자지수 (PMI)",
       "expected": "예측 55 / 이전 55.3",
-      "why": "제조업 경기를 나타내는 중요한 지표로, 최근 경기 회복세를 반영할지 주목된다.",
-      "bull": "지표가 예상보다 높게 나오면 S&P500과 제조업 관련 주식이 상승할 것이다.",
-      "bear": "지표가 예상보다 낮으면 금리가 하락하고 달러가 약세를 보일 가능성이 크다.",
+      "why": "PMI는 제조업의 경기 동향을 나타내며, 최근 경기 회복세를 반영하고 있습니다.",
+      "bull": "지수가 상승하면 제조업 관련 주식과 원자재 가격이 상승할 가능성이 큽니다.",
+      "bear": "지수가 하락할 경우, 경기 둔화 우려로 주식 시장이 하락세를 보일 것입니다.",
       "watch": [
-        "S&P500",
         "제조업지수",
-        "달러/원"
+        "원자재 가격",
+        "S&P 500"
       ]
     },
     {
       "type": "macro",
       "date": "2026-12-01",
-      "title": "달라스 연준 제조업지수",
+      "title": "달라스 연방은행 제조업지수",
       "previous": "13.4",
-      "why": "미국 내 제조업의 건강성을 평가하는 지표로, 경기 회복 여부를 가늠할 수 있다.",
-      "bull": "지표가 긍정적으로 나오면 관련 업종의 주가가 상승할 것이다.",
-      "bear": "지표가 부진할 경우, 제조업 관련 주식과 원자재 가격이 하락할 가능성이 크다.",
+      "why": "이 지수는 미국 남부 지역의 제조업 경기를 나타내며, 경기 회복 여부를 판단하는 데 중요합니다.",
+      "bull": "지수가 높으면 관련 산업의 주가가 상승하고, 고용 증가 기대감이 커질 것입니다.",
+      "bear": "지수가 낮으면 제조업체들의 실적 부진으로 인해 관련 주식이 하락할 것입니다.",
       "watch": [
-        "제조업지수",
-        "원자재 가격",
-        "S&P500"
+        "ISM 제조업지수",
+        "소비자 신뢰지수",
+        "제조업체 주식"
+      ]
+    },
+    {
+      "type": "macro",
+      "date": "2026-12-01",
+      "title": "3개월물 국채 경매",
+      "previous": "20.69%",
+      "why": "국채 경매 결과는 금리 전망에 큰 영향을 미치며, 투자 심리를 좌우합니다.",
+      "bull": "경매 결과가 양호하면 금리가 안정세를 보이며 주식 시장에 긍정적 영향을 미칩니다.",
+      "bear": "경매 결과가 부진하면 금리가 상승하고 주식 시장에 부정적 영향을 줄 것입니다.",
+      "watch": [
+        "금리",
+        "채권 ETF",
+        "은행주"
+      ]
+    },
+    {
+      "type": "macro",
+      "date": "2026-12-01",
+      "title": "6개월물 국채 경매",
+      "previous": "53.42%",
+      "why": "6개월물 국채의 수요는 시장의 금리 전망과 투자 심리를 반영합니다.",
+      "bull": "수요가 높으면 금리가 하락하고 주식 시장이 긍정적인 반응을 보일 것입니다.",
+      "bear": "수요가 낮으면 금리가 상승하고 주식 시장이 하락할 가능성이 큽니다.",
+      "watch": [
+        "금리",
+        "채권시장",
+        "금융주"
       ]
     }
   ]

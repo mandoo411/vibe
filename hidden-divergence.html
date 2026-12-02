@@ -155,7 +155,7 @@
                   <li>오르는 도중엔 RSI가 A−5 아래로 안 감</li>
                   <li>B RSI ≤ A RSI − 5</li>
                   <li>B 종가 &gt; A 종가</li>
-                  <li>최근 5거래일 안에 조건 해당</li><li>B = 조정의 바닥(최저 종가)</li>
+                  <li>최근 10거래일 안 히든 · 1차는 20거래일 안</li><li>B = 조정의 바닥(최저 종가)</li>
                   <li>시총 1,000억↑ · 거래대금 10억↑</li>
                 </ul>
               </div>
@@ -283,7 +283,9 @@
         function card(p) {
           var priceUp = p.aClose ? (p.bClose / p.aClose - 1) * 100 : null;
           var rsiGap = p.rsiGap != null ? p.rsiGap : (p.aRsi != null && p.bRsi != null ? p.bRsi - p.aRsi : null);
-          var when = p.todayHit ? '<span class="hd-new">오늘 해당</span>' : '<span class="hd-ago">B ' + md(p.bDate) + "</span>";
+          var nth = (p.round || 1) + "차";
+          var when = (p.todayHit ? '<span class="hd-new">오늘 ' + nth + "</span>" : '<span class="hd-ago">' + nth + " · B " + md(p.bDate) + "</span>");
+          var roundsTxt = (p.rounds || []).length > 1 ? (p.rounds || []).map(function (r, i) { return (i + 1) + "차 " + md(r.date); }).join(" · ") : "";
           return '<article class="hd-card">' +
             '<div class="hd-top"><div><a class="hd-name" href="' + href(p) + '">' + esc(p.name) + '<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>' + when +
             '<span class="hd-sub">' + esc(p.code) + " · " + esc(p.market === "KOSDAQ" ? "코스닥" : "코스피") + " · 시총 " + eok(p.marketCapEok) + (p.sector ? " · " + esc(p.sector) : "") + "</span></div>" +
@@ -293,7 +295,7 @@
             '<div class="hd-fact">종가 A ' + md(p.aDate) + " → B " + md(p.bDate) + "<b>" + won(p.aClose) + " → " + won(p.bClose) + ' <span class="hd-up">' + sign1(priceUp) + "</span></b></div>" +
             '<div class="hd-fact">RSI A → B<b>' + (p.aRsi != null ? p.aRsi.toFixed(1) : "—") + " → " + (p.bRsi != null ? p.bRsi.toFixed(1) : "—") + ' <span class="hd-down">' + (rsiGap != null ? rsiGap.toFixed(1) : "—") + "</span></b></div>" +
             '<div class="hd-fact">상승 파동 A → H ' + md(p.hDate) + '<b class="hd-up">' + sign1(p.risePct) + "</b></div>" +
-            '<div class="hd-fact">H 대비 지금<b class="hd-down">' + (p.pullbackPct != null ? "-" + p.pullbackPct.toFixed(1) + "%" : "—") + (p.firstDate && p.firstDate !== p.bDate ? " <small>(" + md(p.firstDate) + "부터 해당)</small>" : "") + "</b></div>" +
+            '<div class="hd-fact">H 대비 지금<b class="hd-down">' + (p.pullbackPct != null ? "-" + p.pullbackPct.toFixed(1) + "%" : "—") + (roundsTxt ? " <small>(" + roundsTxt + ")</small>" : "") + "</b></div>" +
             "</div></article>";
         }
 
@@ -342,7 +344,7 @@
           .then(function (d) {
             DATA = d;
             var nToday = (d.picks || []).filter(function (p) { return p.todayHit; }).length;
-            stampEl.textContent = md(d.asOfDate) + " 종가 기준 · 최근 5거래일 해당 " + (d.matched || 0) + "종목" + (nToday ? " · 오늘 해당 " + nToday : "") + (d.matched > (d.picks || []).length ? " · " + d.picks.length + "개 표시" : "");
+            stampEl.textContent = md(d.asOfDate) + " 종가 기준 · 해당 " + (d.matched || 0) + "종목" + (nToday ? " · 오늘 해당 " + nToday : "") + (d.matched > (d.picks || []).length ? " · " + d.picks.length + "개 표시" : "");
             render();
             renderRec(d);
           })

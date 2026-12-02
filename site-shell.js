@@ -107,7 +107,7 @@
     // 2026-09-11: 종가베팅 랭킹. 매매시그널과 같은 "지금 뭘 살까" 계열이라 나란히 둔다.
     { id: "closebet", href: "./close-signal.html", label: "종가시그널", icon: "ti-chart-candle" },
     // 2026-11-16: 히든 다이버전스(상승추세 눌림목 스캐너) — 시우 요청.
-    { id: "hiddendiv", href: "./hidden-divergence.html", label: "히든다이버전스", icon: "ti-trending-up" },
+    { id: "hiddendiv", href: "./hidden-divergence.html", label: "다이버전스 분석", icon: "ti-trending-up" },
     { id: "analysis", href: "./stock-analysis.html", label: "AI 종목분석", icon: "ti-robot" },
     { id: "schedule", href: "./weekly-market.html", label: "일정", icon: "ti-calendar" },
     { id: "briefing", href: "./briefing.html", label: "오전브리핑", icon: "ti-file-description" },
@@ -142,7 +142,7 @@
     realtime: "국내주식",
     signal: "매매시그널",
     closebet: "종가시그널",
-    hiddendiv: "히든다이버전스",
+    hiddendiv: "다이버전스",
     analysis: "AI분석",
     schedule: "일정",
     briefing: "오전브리핑",

@@ -29,6 +29,8 @@ const {
   computeRsiSeries,
   detectDivergence,
   detectHiddenBullishDivergence,
+  detectRsi25BullishDivergence,
+  rsiOversoldStreak,
   computeMacd,
   computeBollinger,
   computeStochastic,
@@ -152,6 +154,32 @@ async function buildOne(stock) {
         hiddenBull = null;
       }
 
+      // 2026-12-02: 다이버전스 분석 — RSI 25 이하(연속 일수·최근 60봉 미니차트), RSI 25 찍고 상승 다이버전스
+      const sparkFrom = (from, marks) => ({
+        from: candles[from].time,
+        close: closes.slice(from),
+        rsi: rsiSeries.slice(from).map((v) => (v == null ? null : Math.round(v * 10) / 10)),
+        ...marks,
+      });
+      let rsiLow = null;
+      let bullDiv = null;
+      try {
+        const streak = rsiOversoldStreak(rsiSeries, 25);
+        if (streak > 0) {
+          const from = Math.max(0, closes.length - 60);
+          rsiLow = { rsi: Math.round(rsiSeries[closes.length - 1] * 10) / 10, streak, spark: sparkFrom(from, {}) };
+        }
+        const bd = detectRsi25BullishDivergence(candles, rsiSeries);
+        if (bd) {
+          const from = Math.max(0, bd.l1Idx - 20);
+          const { l1Idx, l2Idx, ...rest } = bd;
+          bullDiv = { ...rest, spark: sparkFrom(from, { l1: l1Idx - from, l2: l2Idx - from }) };
+        }
+      } catch (_) {
+        rsiLow = null;
+        bullDiv = null;
+      }
+
       const n = closes.length;
       const close = closes[n - 1];
       const prevClose = n >= 2 ? closes[n - 2] : null;
@@ -172,6 +200,8 @@ async function buildOne(stock) {
         tradingValueEok: market.tradingValueEok,
         snapshot,
         ...(hiddenBull ? { hiddenBull } : {}),
+        ...(rsiLow ? { rsiLow } : {}),
+        ...(bullDiv ? { bullDiv } : {}),
       };
     } catch (error) {
       attempt += 1;

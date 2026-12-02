@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <title>TotalMoney AI · 히든 다이버전스</title>
-    <meta name="description" content="상승추세 출발 바닥(a)보다 눌림 바닥(b)의 가격은 높고 RSI는 낮은 상승 히든 다이버전스 종목을 매 거래일 일봉 기준으로 찾습니다." />
+    <title>TotalMoney AI · 다이버전스 분석</title>
+    <meta name="description" content="RSI 25 이하, RSI 25 찍은 뒤 상승 다이버전스, 상승 파동 뒤 히든 다이버전스 종목을 매 거래일 일봉 종가 기준으로 찾습니다." />
     <link rel="apple-touch-icon" href="/assets/icon-t-180.png?v=8">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-t-32.png?v=8">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=8">
@@ -73,6 +73,15 @@
       .hd-rec td:nth-child(2) { color: var(--text-secondary); word-break: keep-all; }
       html[data-theme="light"] .hd-intro, html[data-theme="light"] .hd-card, html[data-theme="light"] .hd-rec { background: #fff; border-color: #dfe3e9; box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.05); }
       html[data-theme="light"] .hd-fact { background: #f4f6f9; }
+      /* 다이버전스 분석 섹션 (2026-12-02) */
+      .dv-jump { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+      .dv-jump a { text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--text-primary); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color, var(--border)); background: var(--card-bg); }
+      .dv-jump a b { margin-left: 4px; color: var(--accent); font-variant-numeric: tabular-nums; }
+      .dv-sec { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 120px; padding-top: 8px; border-top: 1px solid var(--border-color, var(--border)); }
+      .dv-head h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--text-primary); }
+      .dv-head h2 small { font-size: 13px; font-weight: 600; color: var(--text-muted, var(--text-secondary)); margin-left: 6px; }
+      .dv-head > p, .dv-head > div > p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); word-break: keep-all; }
+      html[data-theme="light"] .dv-jump a { background: #fff; border-color: #dfe3e9; }
       @media (max-width: 720px) {
         .hd-intro { grid-template-columns: 1fr; }
         .hd-guide { max-width: 320px; }
@@ -118,7 +127,7 @@
           <a class="home-nav__link" href="./world-market.html"><i class="ti ti-world home-nav__ico" aria-hidden="true"></i>글로벌랭킹</a>
           <a class="home-nav__link" href="./trade-signal.html"><i class="ti ti-bell home-nav__ico" aria-hidden="true"></i>매매시그널 <span class="home-nav__ai-badge">PRO</span></a>
           <a class="home-nav__link" href="./close-signal.html"><i class="ti ti-chart-candle home-nav__ico" aria-hidden="true"></i>종가시그널 <span class="home-nav__ai-badge">PRO</span></a>
-          <a class="home-nav__link" href="./hidden-divergence.html" aria-current="page"><i class="ti ti-trending-up home-nav__ico" aria-hidden="true"></i>히든다이버전스 <span class="home-nav__ai-badge">PRO</span></a>
+          <a class="home-nav__link" href="./hidden-divergence.html" aria-current="page"><i class="ti ti-trending-up home-nav__ico" aria-hidden="true"></i>다이버전스 분석 <span class="home-nav__ai-badge">PRO</span></a>
           <a class="home-nav__link" href="./stock-analysis.html"><i class="ti ti-robot home-nav__ico" aria-hidden="true"></i>AI 종목분석 <span class="home-nav__ai-badge">PRO</span></a></div>
           <div class="home-nav__more" id="home-nav-more">
             <button type="button" class="home-nav__link home-nav__more-btn" id="home-nav-more-btn" aria-haspopup="true" aria-expanded="false">더보기 <i class="ti ti-chevron-down" aria-hidden="true"></i></button>
@@ -139,62 +148,96 @@
         <div class="page">
           <header class="masthead masthead--title-only">
             <div class="masthead__copy">
-              <p class="masthead__kicker">HIDDEN DIVERGENCE</p>
-              <h1 class="masthead__title">히든 다이버전스</h1>
+              <p class="masthead__kicker">DIVERGENCE</p>
+              <h1 class="masthead__title">다이버전스 분석</h1>
             </div>
           </header>
 
           <div class="hd-wrap">
-            <section class="hd-intro" aria-labelledby="hdTitle">
-              <div>
-                <h2 id="hdTitle">상승 파동 뒤 조정 — 상승 히든 다이버전스</h2>
-                <p>일봉에서 마지막 <b>상승 파동이 시작된 바닥(A)</b>을 찾고, 그 파동이 끝난 뒤 조정을 받는 지금(<b>B</b>) <b>RSI는 A보다 5 이상 낮아졌는데 주가는 아직 A보다 높은</b> 종목입니다. 지표는 파동 시작점을 확실히 깼지만 가격은 저점을 높인 채 버티고 있다는 뜻으로, 상승추세 안의 눌림 구간에서 자주 나옵니다. 매 거래일 장 마감 뒤 종가 기준으로 다시 찾습니다.</p>
+            <nav class="dv-jump" aria-label="섹션 이동">
+              <a href="#sec-oversold">RSI 25 이하 <b id="dvCntOver">–</b></a>
+              <a href="#sec-bull">상승 다이버전스 <b id="dvCntBull">–</b></a>
+              <a href="#sec-hidden">히든 다이버전스 <b id="dvCntHidden">–</b></a>
+            </nav>
+            <div class="hd-stamp" id="hdStamp">불러오는 중…</div>
+
+            <!-- ① RSI 25 이하 -->
+            <section class="dv-sec" id="sec-oversold" aria-labelledby="dvT1">
+              <div class="dv-head">
+                <h2 id="dvT1">RSI 25 이하</h2>
+                <p>오늘 종가 기준 RSI(14)가 25 이하로 크게 눌린 종목입니다. 바닥을 확인한 신호가 아니라 '과하게 내려온 상태'라는 뜻이라, 아래 상승 다이버전스가 나오는지 함께 보시면 좋습니다.</p>
+              </div>
+              <div class="hd-grid" id="dvOverGrid"><div class="hd-empty">불러오는 중…</div></div>
+            </section>
+
+            <!-- ② 상승 다이버전스 -->
+            <section class="dv-sec" id="sec-bull" aria-labelledby="dvT2">
+              <div class="dv-head">
+                <h2 id="dvT2">상승 다이버전스 <small>RSI 25 찍은 뒤</small></h2>
+                <p>RSI가 25 이하로 떨어졌던 바닥(<b>1</b>) 뒤에, 주가는 그보다 <b>더 낮은 바닥(2)</b>을 만들었는데 <b>RSI는 1보다 높게</b> 버틴 종목입니다. 가격은 더 빠졌지만 하락의 힘은 약해졌다는 뜻으로, 하락 추세 끝자락에서 자주 나옵니다.</p>
                 <ul class="hd-rules">
-                  <li>A = 상승 파동의 시작 바닥</li>
-                  <li>파동: A부터 +20%↑ 상승</li>
-                  <li>오르는 도중엔 RSI가 A−5 아래로 안 감</li>
-                  <li>B RSI ≤ A RSI − 5</li>
-                  <li>B 종가 &gt; A 종가</li>
-                  <li>최근 10거래일 안 히든 · 1차는 20거래일 안</li><li>B = 조정의 바닥(최저 종가)</li>
-                  <li>시총 1,000억↑ · 거래대금 50억↑</li>
+                  <li>바닥1: 최근 60거래일 중 RSI ≤ 25</li>
+                  <li>바닥2 종가 &lt; 바닥1 종가</li>
+                  <li>바닥2 RSI ≥ 바닥1 RSI + 2</li>
+                  <li>사이에 RSI 10 이상 반등</li>
+                  <li>바닥2가 최근 10거래일 안</li>
                 </ul>
               </div>
-              <div class="hd-guide" aria-hidden="true">
-                <svg viewBox="0 0 260 150" role="img">
-                  <text x="4" y="12" font-size="10" fill="currentColor" opacity=".6">가격 — B가 아직 A 위</text>
-                  <polyline points="10,78 40,70 60,88 90,52 120,40 150,22 175,38 200,50 225,62 250,58" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
-                  <line x1="60" y1="88" x2="225" y2="62" stroke="var(--up-color,#e24b4a)" stroke-width="1.6" stroke-dasharray="4 3"/>
-                  <circle cx="60" cy="88" r="4" fill="var(--up-color,#e24b4a)"/><text x="54" y="104" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">A</text>
-                  <circle cx="225" cy="62" r="4" fill="var(--up-color,#e24b4a)"/><text x="221" y="78" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">B</text><circle cx="150" cy="22" r="3" fill="currentColor" fill-opacity=".5"/><text x="156" y="24" font-size="10" font-weight="700" fill="currentColor" opacity=".6">H</text>
-                  <text x="4" y="114" font-size="10" fill="currentColor" opacity=".6">RSI — B가 A보다 5 이상 낮음</text>
-                  <polyline points="10,128 40,124 60,132 90,118 120,116 150,112 175,126 200,136 225,142 250,136" fill="none" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-linejoin="round"/>
-                  <line x1="60" y1="132" x2="225" y2="142" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-dasharray="4 3"/>
-                </svg>
-              </div>
+              <div class="hd-grid" id="dvBullGrid"><div class="hd-empty">불러오는 중…</div></div>
             </section>
 
-            <div class="hd-bar">
-              <div class="hd-seg" role="group" aria-label="보기 선택">
-                <button type="button" data-f="all" aria-pressed="true">전체</button>
-                <button type="button" data-f="today" aria-pressed="false">오늘 해당</button>
-                <button type="button" data-f="big" aria-pressed="false">시총 1조↑</button>
+            <!-- ③ 히든 다이버전스 -->
+            <section class="dv-sec" id="sec-hidden" aria-labelledby="hdTitle">
+              <div class="dv-head hd-intro">
+                <div>
+                  <h2 id="hdTitle">히든 다이버전스 <small>상승 파동 뒤 조정</small></h2>
+                  <p>일봉에서 <b>상승 파동이 시작된 바닥(A)</b>을 찾고, 파동이 끝난 뒤 조정을 받는 지금(<b>B</b>) <b>RSI는 A보다 5 이상 낮아졌는데 주가는 아직 A보다 높은</b> 종목입니다. 지표는 파동 시작점을 확실히 깼지만 가격은 저점을 높인 채 버티고 있다는 뜻으로, 상승추세 안의 눌림 구간에서 자주 나옵니다.</p>
+                  <ul class="hd-rules">
+                    <li>A = 상승 파동의 시작 바닥</li>
+                    <li>파동: A부터 +20%↑ 상승</li>
+                    <li>오르는 도중엔 RSI가 A−5 아래로 안 감</li>
+                    <li>B RSI ≤ A RSI − 5</li>
+                    <li>B 종가 &gt; A 종가</li>
+                    <li>최근 10거래일 안 히든 · 1차는 20거래일 안</li>
+                    <li>B = 조정의 바닥(최저 종가)</li>
+                  </ul>
+                </div>
+                <div class="hd-guide" aria-hidden="true">
+                  <svg viewBox="0 0 260 150" role="img">
+                    <text x="4" y="12" font-size="10" fill="currentColor" opacity=".6">가격 — B가 아직 A 위</text>
+                    <polyline points="10,78 40,70 60,88 90,52 120,40 150,22 175,38 200,50 225,62 250,58" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="60" y1="88" x2="225" y2="62" stroke="var(--up-color,#e24b4a)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <circle cx="60" cy="88" r="4" fill="var(--up-color,#e24b4a)"/><text x="54" y="104" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">A</text>
+                    <circle cx="225" cy="62" r="4" fill="var(--up-color,#e24b4a)"/><text x="221" y="78" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">B</text><circle cx="150" cy="22" r="3" fill="currentColor" fill-opacity=".5"/><text x="156" y="24" font-size="10" font-weight="700" fill="currentColor" opacity=".6">H</text>
+                    <text x="4" y="118" font-size="10" fill="currentColor" opacity=".6">RSI — B가 A보다 5 이상 낮음</text>
+                    <polyline points="10,128 40,124 60,132 90,118 120,116 150,112 175,126 200,136 225,142 250,136" fill="none" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <line x1="60" y1="132" x2="225" y2="142" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  </svg>
+                </div>
               </div>
-              <div class="hd-seg" role="group" aria-label="정렬">
-                <button type="button" data-s="recent" aria-pressed="true">최근 발생순</button>
-                <button type="button" data-s="cap" aria-pressed="false">시총순</button>
-                <button type="button" data-s="gap" aria-pressed="false">RSI 차이 큰 순</button>
-              </div>
-            </div>
-            <div class="hd-stamp" id="hdStamp">불러오는 중…</div>
-            <div class="hd-grid" id="hdGrid"><div class="hd-empty">불러오는 중…</div></div>
 
-            <section class="hd-rec" id="hdRecWrap" hidden>
-              <h3>기록 — 새로 진입한 종목의 이후 수익률</h3>
-              <p class="hd-note" style="margin-bottom:8px">처음 목록에 들어온 날 종가를 기준가로, 5거래일·20거래일 뒤 종가까지의 평균입니다(거래 비용 미반영). 결과가 나오기 전에는 최근 종가 기준입니다.</p>
-              <div id="hdRec"></div>
+              <div class="hd-bar">
+                <div class="hd-seg" role="group" aria-label="보기 선택">
+                  <button type="button" data-f="all" aria-pressed="true">전체</button>
+                  <button type="button" data-f="today" aria-pressed="false">오늘 해당</button>
+                  <button type="button" data-f="big" aria-pressed="false">시총 1조↑</button>
+                </div>
+                <div class="hd-seg" role="group" aria-label="정렬">
+                  <button type="button" data-s="recent" aria-pressed="true">최근 발생순</button>
+                  <button type="button" data-s="cap" aria-pressed="false">시총순</button>
+                  <button type="button" data-s="gap" aria-pressed="false">RSI 차이 큰 순</button>
+                </div>
+              </div>
+              <div class="hd-grid" id="hdGrid"><div class="hd-empty">불러오는 중…</div></div>
+
+              <section class="hd-rec" id="hdRecWrap" hidden>
+                <h3>기록 — 새로 진입한 종목의 이후 수익률</h3>
+                <p class="hd-note" style="margin-bottom:8px">처음 목록에 들어온 날 종가를 기준가로, 5거래일·20거래일 뒤 종가까지의 평균입니다(거래 비용 미반영). 결과가 나오기 전에는 최근 종가 기준입니다.</p>
+                <div id="hdRec"></div>
+              </section>
             </section>
 
-            <p class="hd-note">가격과 RSI(14) 모두 일봉 종가 기준입니다. 미니차트의 선은 종가이며 점은 A(파동 시작)·H(파동 고점)·B(조건이 맞은 날 중 조정 바닥)입니다. 조건에 맞는 차트 모양을 찾아 보여주는 것이며 매수 추천이 아닙니다. 하락추세로 바뀌는 중에도 같은 모양이 나올 수 있고, 원금 손실이 발생할 수 있습니다.</p>
+            <p class="hd-note">세 목록 모두 시총 1,000억↑ · 20일 평균 거래대금 50억↑ 종목만, 가격과 RSI(14)는 일봉 종가 기준입니다. 미니차트의 선은 종가(위)와 RSI(아래)이며 점선은 RSI 25입니다. 조건에 맞는 차트 모양을 찾아 보여주는 것이며 매수 추천이 아닙니다. 같은 모양 뒤에도 하락이 이어질 수 있고, 원금 손실이 발생할 수 있습니다.</p>
           </div>
         </div>
       </main>
@@ -228,25 +271,30 @@
     </div>
 
     <script>
-      /* 히든 다이버전스 (2026-11-16) — data/hidden-divergence.json을 그대로 그린다. 값이 없으면 지어내지 않고 생략. */
+      /* 다이버전스 분석 (2026-12-02, 11-16 히든 다이버전스에서 확장) — data/hidden-divergence.json을 그대로 그린다.
+         ① RSI 25 이하 ② RSI 25 찍고 상승 다이버전스 ③ 히든 다이버전스. 값이 없으면 지어내지 않고 생략. */
       (function () {
         var grid = document.getElementById("hdGrid");
+        var overGrid = document.getElementById("dvOverGrid");
+        var bullGrid = document.getElementById("dvBullGrid");
         var stampEl = document.getElementById("hdStamp");
         var recWrap = document.getElementById("hdRecWrap");
         var recEl = document.getElementById("hdRec");
         var DATA = null, filt = "all", sortBy = "recent";
+        var UP = "var(--up-color,#e24b4a)", DN = "var(--down-color,#3b82f6)";
         function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
         function won(n) { return n == null ? "—" : Math.round(n).toLocaleString("ko-KR"); }
         function sign1(n) { return n == null || !isFinite(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
         function sign2(n) { return n == null || !isFinite(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(2) + "%"; }
+        function num1(n) { return n == null || !isFinite(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(1); }
         function tone(n) { return n == null || !isFinite(n) || Math.abs(n) < 0.005 ? "" : n > 0 ? "hd-up" : "hd-down"; }
         function md(d) { return d ? Number(d.slice(5, 7)) + "/" + Number(d.slice(8, 10)) : "—"; }
         function eok(n) { if (n == null) return "—"; return n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "조" : n.toLocaleString("ko-KR") + "억"; }
         function href(p) { return "./stock-analysis.html?code=" + encodeURIComponent(p.code) + "&name=" + encodeURIComponent(p.name || ""); }
         function avg(arr) { var v = arr.filter(function (x) { return x != null && isFinite(x); }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
 
-        function chart(p) {
-          var sp = p.spark;
+        /* 종가(위)·RSI(아래) 미니차트. marks: [{i, t}] 점과 글자, pair: [i, j] 두 점을 잇는 점선(가격·RSI 모두), refs: RSI 기준선 */
+        function spark(sp, marks, pair, refs, hi) {
           if (!sp || !sp.close || sp.close.length < 5) return "";
           var W = 320, PH = 92, RH = 44, G = 8, H = PH + G + RH, L = 2, R = 2;
           var cl = sp.close, rs = sp.rsi || [], n = cl.length;
@@ -255,47 +303,73 @@
           var x = function (i) { return L + (i / (n - 1)) * (W - L - R); };
           var y = function (v) { return 4 + (1 - (v - mn) / (mx - mn)) * (PH - 8); };
           var ry = function (v) { return PH + G + (1 - v / 100) * RH; };
-          var pts = cl.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); }).join(" ");
+          var s = '<svg class="hd-svg" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">';
+          (refs || []).forEach(function (v) {
+            s += '<line x1="0" x2="' + W + '" y1="' + ry(v).toFixed(1) + '" y2="' + ry(v).toFixed(1) + '" stroke="currentColor" stroke-opacity="' + (v === 25 ? ".35" : ".15") + '" stroke-dasharray="2 3"/>';
+          });
+          s += '<polyline points="' + cl.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); }).join(" ") + '" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" stroke-linejoin="round"/>';
           var rp = [];
           rs.forEach(function (v, i) { if (v != null) rp.push(x(i).toFixed(1) + "," + ry(v).toFixed(1)); });
-          var up = "var(--up-color,#e24b4a)", dn = "var(--down-color,#3b82f6)";
-          var a = sp.a, b = sp.b, h = sp.h;
-          var s = '<svg class="hd-svg" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">';
-          s += '<line x1="0" x2="' + W + '" y1="' + ry(30).toFixed(1) + '" y2="' + ry(30).toFixed(1) + '" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="2 3"/>';
-          s += '<line x1="0" x2="' + W + '" y1="' + ry(70).toFixed(1) + '" y2="' + ry(70).toFixed(1) + '" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="2 3"/>';
-          s += '<polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" stroke-linejoin="round"/>';
-          if (rp.length > 1) s += '<polyline points="' + rp.join(" ") + '" fill="none" stroke="' + dn + '" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>';
-          if (a != null && b != null && cl[a] != null && cl[b] != null) {
-            s += '<line x1="' + x(a).toFixed(1) + '" y1="' + y(cl[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + y(cl[b]).toFixed(1) + '" stroke="' + up + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
-            if (rs[a] != null && rs[b] != null) s += '<line x1="' + x(a).toFixed(1) + '" y1="' + ry(rs[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + ry(rs[b]).toFixed(1) + '" stroke="' + dn + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
-            [[a, "A"], [b, "B"]].forEach(function (q) {
-              var i = q[0];
-              s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(cl[i]).toFixed(1) + '" r="3.2" fill="' + up + '"/>';
-              s += '<text x="' + Math.min(W - 8, x(i) + 4).toFixed(1) + '" y="' + Math.min(PH - 2, y(cl[i]) + 12).toFixed(1) + '" font-size="10" font-weight="700" fill="' + up + '">' + q[1] + "</text>";
-              if (rs[i] != null) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + ry(rs[i]).toFixed(1) + '" r="2.6" fill="' + dn + '"/>';
-            });
+          if (rp.length > 1) s += '<polyline points="' + rp.join(" ") + '" fill="none" stroke="' + DN + '" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>';
+          if (pair && cl[pair[0]] != null && cl[pair[1]] != null) {
+            var a = pair[0], b = pair[1];
+            s += '<line x1="' + x(a).toFixed(1) + '" y1="' + y(cl[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + y(cl[b]).toFixed(1) + '" stroke="' + UP + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
+            if (rs[a] != null && rs[b] != null) s += '<line x1="' + x(a).toFixed(1) + '" y1="' + ry(rs[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + ry(rs[b]).toFixed(1) + '" stroke="' + DN + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
           }
-          if (h != null && cl[h] != null) s += '<circle cx="' + x(h).toFixed(1) + '" cy="' + y(cl[h]).toFixed(1) + '" r="2.4" fill="currentColor" fill-opacity=".5"/><text x="' + Math.min(W - 10, x(h) + 4).toFixed(1) + '" y="' + Math.max(10, y(cl[h]) + 3).toFixed(1) + '" font-size="9" font-weight="700" fill="currentColor" opacity=".55">H</text>';
+          (marks || []).forEach(function (m) {
+            var i = m.i;
+            if (i == null || cl[i] == null) return;
+            s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(cl[i]).toFixed(1) + '" r="3.2" fill="' + UP + '"/>';
+            s += '<text x="' + Math.min(W - 8, x(i) + 4).toFixed(1) + '" y="' + Math.min(PH - 2, y(cl[i]) + 12).toFixed(1) + '" font-size="10" font-weight="700" fill="' + UP + '">' + m.t + "</text>";
+            if (rs[i] != null) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + ry(rs[i]).toFixed(1) + '" r="2.6" fill="' + DN + '"/>';
+          });
+          if (hi != null && cl[hi] != null) s += '<circle cx="' + x(hi).toFixed(1) + '" cy="' + y(cl[hi]).toFixed(1) + '" r="2.4" fill="currentColor" fill-opacity=".5"/><text x="' + Math.min(W - 10, x(hi) + 4).toFixed(1) + '" y="' + Math.max(10, y(cl[hi]) + 3).toFixed(1) + '" font-size="9" font-weight="700" fill="currentColor" opacity=".55">H</text>';
           s += '<text x="2" y="' + (PH + G + 9) + '" font-size="9" fill="currentColor" opacity=".55">RSI</text>';
           return s + "</svg>";
         }
 
-        function card(p) {
+        function head(p, badge) {
+          return '<div class="hd-top"><div><a class="hd-name" href="' + href(p) + '">' + esc(p.name) + '<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>' + (badge || "") +
+            '<span class="hd-sub">' + esc(p.code) + " · " + esc(p.market === "KOSDAQ" ? "코스닥" : "코스피") + " · 시총 " + eok(p.marketCapEok) + (p.sector ? " · " + esc(p.sector) : "") + "</span></div>" +
+            '<div class="hd-price"><b>' + won(p.close) + '원</b><span class="' + tone(p.changePct) + '">' + sign2(p.changePct) + "</span></div></div>";
+        }
+        function fact(label, value, cls) { return '<div class="hd-fact">' + label + '<b class="' + (cls || "") + '">' + value + "</b></div>"; }
+        function empty(msg) { return '<div class="hd-empty">' + msg + "</div>"; }
+
+        /* ① RSI 25 이하 */
+        function overCard(p) {
+          var sp = p.spark;
+          var badge = p.streak ? '<span class="hd-ago">' + p.streak + "일째</span>" : "";
+          return '<article class="hd-card">' + head(p, badge) + spark(sp, [], null, [25, 70], null) +
+            '<div class="hd-facts">' + fact("RSI(14)", p.rsi != null ? p.rsi.toFixed(1) : "—", "hd-down") +
+            fact("25 이하 연속", p.streak ? p.streak + "거래일" : "—") + "</div></article>";
+        }
+        /* ② 상승 다이버전스 */
+        function bullCard(p) {
+          var sp = p.spark || {};
+          var badge = p.todayL2 ? '<span class="hd-new">오늘 바닥2</span>' : '<span class="hd-ago">바닥2 ' + md(p.l2Date) + "</span>";
+          return '<article class="hd-card">' + head(p, badge) + spark(sp, [{ i: sp.l1, t: "1" }, { i: sp.l2, t: "2" }], [sp.l1, sp.l2], [25], null) +
+            '<div class="hd-facts">' +
+            fact("종가 1 " + md(p.l1Date) + " → 2 " + md(p.l2Date), won(p.l1Close) + " → " + won(p.l2Close) + ' <span class="hd-down">' + sign1(p.priceDropPct) + "</span>") +
+            fact("RSI 1 → 2", (p.l1Rsi != null ? p.l1Rsi.toFixed(1) : "—") + " → " + (p.l2Rsi != null ? p.l2Rsi.toFixed(1) : "—") + ' <span class="hd-up">' + num1(p.rsiRise) + "</span>") +
+            fact("사이 반등 RSI 최고", p.bouncePeakRsi != null ? p.bouncePeakRsi.toFixed(1) : "—") +
+            fact("바닥2 대비 지금", sign1(p.fromL2Pct), tone(p.fromL2Pct)) +
+            "</div></article>";
+        }
+        /* ③ 히든 다이버전스 */
+        function hiddenCard(p) {
+          var sp = p.spark || {};
           var priceUp = p.aClose ? (p.bClose / p.aClose - 1) * 100 : null;
           var rsiGap = p.rsiGap != null ? p.rsiGap : (p.aRsi != null && p.bRsi != null ? p.bRsi - p.aRsi : null);
           var nth = (p.round || 1) + "차";
-          var when = (p.todayHit ? '<span class="hd-new">오늘 ' + nth + "</span>" : '<span class="hd-ago">' + nth + " · B " + md(p.bDate) + "</span>");
-          var roundsTxt = (p.rounds || []).length > 1 ? (p.rounds || []).map(function (r, i) { return (i + 1) + "차 " + md(r.date); }).join(" · ") : "";
-          return '<article class="hd-card">' +
-            '<div class="hd-top"><div><a class="hd-name" href="' + href(p) + '">' + esc(p.name) + '<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>' + when +
-            '<span class="hd-sub">' + esc(p.code) + " · " + esc(p.market === "KOSDAQ" ? "코스닥" : "코스피") + " · 시총 " + eok(p.marketCapEok) + (p.sector ? " · " + esc(p.sector) : "") + "</span></div>" +
-            '<div class="hd-price"><b>' + won(p.close) + '원</b><span class="' + tone(p.changePct) + '">' + sign2(p.changePct) + "</span></div></div>" +
-            chart(p) +
+          var badge = p.todayHit ? '<span class="hd-new">오늘 ' + nth + "</span>" : '<span class="hd-ago">' + nth + " · B " + md(p.bDate) + "</span>";
+          var roundsTxt = (p.rounds || []).length > 1 ? p.rounds.map(function (r, i) { return (i + 1) + "차 " + md(r.date); }).join(" · ") : "";
+          return '<article class="hd-card">' + head(p, badge) + spark(sp, [{ i: sp.a, t: "A" }, { i: sp.b, t: "B" }], [sp.a, sp.b], [30, 70], sp.h) +
             '<div class="hd-facts">' +
-            '<div class="hd-fact">종가 A ' + md(p.aDate) + " → B " + md(p.bDate) + "<b>" + won(p.aClose) + " → " + won(p.bClose) + ' <span class="hd-up">' + sign1(priceUp) + "</span></b></div>" +
-            '<div class="hd-fact">RSI A → B<b>' + (p.aRsi != null ? p.aRsi.toFixed(1) : "—") + " → " + (p.bRsi != null ? p.bRsi.toFixed(1) : "—") + ' <span class="hd-down">' + (rsiGap != null ? rsiGap.toFixed(1) : "—") + "</span></b></div>" +
-            '<div class="hd-fact">상승 파동 A → H ' + md(p.hDate) + '<b class="hd-up">' + sign1(p.risePct) + "</b></div>" +
-            '<div class="hd-fact">H 대비 지금<b class="hd-down">' + (p.pullbackPct != null ? "-" + p.pullbackPct.toFixed(1) + "%" : "—") + (roundsTxt ? " <small>(" + roundsTxt + ")</small>" : "") + "</b></div>" +
+            fact("종가 A " + md(p.aDate) + " → B " + md(p.bDate), won(p.aClose) + " → " + won(p.bClose) + ' <span class="hd-up">' + sign1(priceUp) + "</span>") +
+            fact("RSI A → B", (p.aRsi != null ? p.aRsi.toFixed(1) : "—") + " → " + (p.bRsi != null ? p.bRsi.toFixed(1) : "—") + ' <span class="hd-down">' + (rsiGap != null ? rsiGap.toFixed(1) : "—") + "</span>") +
+            fact("상승 파동 A → H " + md(p.hDate), sign1(p.risePct), "hd-up") +
+            fact("H 대비 지금", (p.pullbackPct != null ? "-" + p.pullbackPct.toFixed(1) + "%" : "—") + (roundsTxt ? " <small>(" + roundsTxt + ")</small>" : ""), "hd-down") +
             "</div></article>";
         }
 
@@ -307,8 +381,7 @@
           if (sortBy === "gap") ps.sort(function (a, b) { return (a.bRsi - a.aRsi) - (b.bRsi - b.aRsi); });
           else if (sortBy === "cap") ps.sort(function (a, b) { return b.marketCapEok - a.marketCapEok; });
           else ps.sort(function (a, b) { return ((a.barsSinceLast || 0) - (b.barsSinceLast || 0)) || (a.barsSinceB - b.barsSinceB) || (b.marketCapEok - a.marketCapEok); });
-          grid.innerHTML = ps.length ? ps.map(card).join("") :
-            '<div class="hd-empty">' + (filt === "all" ? "오늘은 조건에 해당하는 종목이 없습니다." : "이 보기에 해당하는 종목이 없습니다.") + "</div>";
+          grid.innerHTML = ps.length ? ps.map(hiddenCard).join("") : empty(filt === "all" ? "오늘은 조건에 해당하는 종목이 없습니다." : "이 보기에 해당하는 종목이 없습니다.");
         }
 
         function renderRec(d) {
@@ -339,19 +412,28 @@
           });
         });
 
+        function setCount(id, n) { var el = document.getElementById(id); if (el) el.textContent = n == null ? "–" : String(n); }
+
         fetch("/data/hidden-divergence.json", { cache: "no-store", credentials: "same-origin" })
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (d) {
             DATA = d;
-            var nToday = (d.picks || []).filter(function (p) { return p.todayHit; }).length;
-            stampEl.textContent = md(d.asOfDate) + " 종가 기준 · 해당 " + (d.matched || 0) + "종목" + (nToday ? " · 오늘 해당 " + nToday : "") + (d.matched > (d.picks || []).length ? " · " + d.picks.length + "개 표시" : "");
+            var over = (d.oversold && d.oversold.picks) || [];
+            var bull = (d.bullDiv && d.bullDiv.picks) || [];
+            setCount("dvCntOver", d.oversold ? d.oversold.matched : null);
+            setCount("dvCntBull", d.bullDiv ? d.bullDiv.matched : null);
+            setCount("dvCntHidden", d.matched || 0);
+            stampEl.textContent = md(d.asOfDate) + " 종가 기준";
+            overGrid.innerHTML = !d.oversold ? empty("다음 장 마감 뒤 계산부터 표시됩니다.") : over.length ? over.map(overCard).join("") : empty("오늘은 RSI 25 이하 종목이 없습니다.");
+            bullGrid.innerHTML = !d.bullDiv ? empty("다음 장 마감 뒤 계산부터 표시됩니다.") : bull.length ? bull.map(bullCard).join("") : empty("최근 10거래일 안에 나온 상승 다이버전스가 없습니다.");
             render();
             renderRec(d);
           })
           .catch(function (e) {
-            console.warn("[hidden-divergence]", e);
+            console.warn("[divergence]", e);
             stampEl.textContent = "";
-            grid.innerHTML = '<div class="hd-empty">목록을 아직 만들지 못했습니다. 장 마감 뒤 일봉 계산이 끝나면 자동으로 채워집니다.</div>';
+            var msg = empty("목록을 아직 만들지 못했습니다. 장 마감 뒤 일봉 계산이 끝나면 자동으로 채워집니다.");
+            grid.innerHTML = msg; overGrid.innerHTML = msg; bullGrid.innerHTML = msg;
           });
       })();
     </script>

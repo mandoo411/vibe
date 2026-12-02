@@ -68,6 +68,29 @@ picks.sort((a, b) => (a.barsSinceLast - b.barsSinceLast) || (a.barsSinceB - b.ba
 const matched = picks.length;
 const top = picks.slice(0, MAX_PICKS);
 
+// 2026-12-02 다이버전스 분석 — ① RSI 25 이하 ② RSI 25 찍고 상승 다이버전스 (같은 시총·거래대금 필터)
+function passBase(s) {
+  if (BAD_NAME.test(s.name || "")) return false;
+  if (!(s.marketCapEok >= MIN_MC_EOK)) return false;
+  const nx = (s.snapshot || {}).next || {};
+  const tv20 = nx.avgVol20 && s.close ? (nx.avgVol20 * s.close) / 1e8 : null;
+  return !(tv20 != null && tv20 < MIN_TV20_EOK);
+}
+const baseOf = (s) => ({
+  code: s.code, name: s.name, market: s.market, close: s.close, changePct: s.changePct,
+  marketCapEok: Math.round(s.marketCapEok), sector: (s.snapshot || {}).sector || null,
+});
+const oversold = [];
+const bullDiv = [];
+for (const s of cache.stocks || []) {
+  if (!passBase(s)) continue;
+  const rsiNow = s.rsiLow ? s.rsiLow.rsi : (s.snapshot || {}).rsiCur;
+  if (rsiNow != null && rsiNow <= 25) oversold.push({ ...baseOf(s), rsi: Math.round(rsiNow * 10) / 10, streak: s.rsiLow ? s.rsiLow.streak : null, spark: s.rsiLow ? s.rsiLow.spark : null });
+  if (s.bullDiv) bullDiv.push({ ...baseOf(s), ...s.bullDiv });
+}
+oversold.sort((a, b) => a.rsi - b.rsi);
+bullDiv.sort((a, b) => (a.barsSinceL2 - b.barsSinceL2) || (b.marketCapEok - a.marketCapEok));
+
 // 기록 — 기존 항목의 경과 거래일과 5·20일 뒤 종가
 const history = Array.isArray(prev.history) ? prev.history : [];
 for (const h of history) {
@@ -105,7 +128,10 @@ const out = {
   matched,
   prevCodes: [...prevCodes],
   picks: top,
+  oversold: { matched: oversold.length, picks: oversold.slice(0, MAX_PICKS) },
+  bullDiv: { matched: bullDiv.length, picks: bullDiv.slice(0, MAX_PICKS) },
   history,
 };
 fs.writeFileSync(OUT, JSON.stringify(out));
+console.log(`[divergence] rsi<=25=${oversold.length} bullDiv=${bullDiv.length}`);
 console.log(`[hidden-divergence] ${asOf} raw=${scanned} matched=${matched} new=${fresh.length} top=${top.slice(0, 10).map((p) => p.name).join(", ")}`);

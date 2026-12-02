@@ -137,7 +137,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
-          DIVERGENCE_TG_TARGET: ${{ vars.DIVERGENCE_TG_TARGET || 'channel' }}
+          DIVERGENCE_TG_TARGET: ${{ vars.DIVERGENCE_TG_TARGET || 'dm' }}  # 2026-12-03 시우: 운영자 DM으로만
         run: |
           set -euo pipefail
           node scripts/telegram-divergence.mjs

@@ -55,6 +55,7 @@
       .hd-price { text-align: right; font-variant-numeric: tabular-nums; }
       .hd-price b { display: block; font-size: 15px; color: var(--text-primary); }
       .hd-price span { font-size: 12.5px; font-weight: 700; }
+      .hd-ago { font-size: 10.5px; font-weight: 700; color: var(--text-muted, var(--text-secondary)); border: 1px solid var(--border-color, var(--border)); border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 2px; }
       .hd-new { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--up-color, #e24b4a); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; }
       .hd-svg { width: 100%; height: auto; display: block; }
       .hd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -146,25 +147,25 @@
           <div class="hd-wrap">
             <section class="hd-intro" aria-labelledby="hdTitle">
               <div>
-                <h2 id="hdTitle">상승추세 속 눌림목 — 상승 히든 다이버전스</h2>
-                <p>상승이 시작된 바닥(<b>a</b>)보다 지금 눌린 바닥(<b>b</b>)의 <b>가격은 높은데, RSI는 더 낮게</b> 내려온 종목입니다. 가격은 저점을 높이며 추세를 지키고 있는데 지표만 과하게 눌렸다는 뜻이라, 상승추세가 이어질 때 자주 보이는 눌림 구간으로 봅니다. 매 거래일 장 마감 뒤 일봉 기준으로 다시 찾습니다.</p>
+                <h2 id="hdTitle">상승 파동 뒤 조정 — 상승 히든 다이버전스</h2>
+                <p>일봉에서 마지막 <b>상승 파동이 시작된 바닥(A)</b>을 찾고, 그 파동이 끝난 뒤 조정을 받는 지금(<b>B</b>) <b>RSI는 A보다 5 이상 낮아졌는데 주가는 아직 A보다 높은</b> 종목입니다. 지표는 파동 시작점을 확실히 깼지만 가격은 저점을 높인 채 버티고 있다는 뜻으로, 상승추세 안의 눌림 구간에서 자주 나옵니다. 매 거래일 장 마감 뒤 종가 기준으로 다시 찾습니다.</p>
                 <ul class="hd-rules">
-                  <li>a 이후 고점까지 +20% 이상 상승</li>
-                  <li>고점 대비 8% 이상 눌림</li>
-                  <li>b = 최근 10거래일 안의 최저점</li>
-                  <li>b 가격 &gt; a 가격</li>
-                  <li>b RSI(14) &lt; a RSI(14)</li>
+                  <li>A = 상승 파동의 시작 바닥</li>
+                  <li>파동: A부터 +20%↑ 상승</li>
+                  <li>B RSI ≤ A RSI − 5</li>
+                  <li>B 종가 &gt; A 종가</li>
+                  <li>최근 5거래일 안에 발생</li>
                   <li>시총 1,000억↑ · 거래대금 10억↑</li>
                 </ul>
               </div>
               <div class="hd-guide" aria-hidden="true">
                 <svg viewBox="0 0 260 150" role="img">
-                  <text x="4" y="12" font-size="10" fill="currentColor" opacity=".6">가격 — 저점이 높아짐</text>
+                  <text x="4" y="12" font-size="10" fill="currentColor" opacity=".6">가격 — B가 아직 A 위</text>
                   <polyline points="10,78 40,70 60,88 90,52 120,40 150,22 175,38 200,50 225,62 250,58" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
                   <line x1="60" y1="88" x2="225" y2="62" stroke="var(--up-color,#e24b4a)" stroke-width="1.6" stroke-dasharray="4 3"/>
-                  <circle cx="60" cy="88" r="4" fill="var(--up-color,#e24b4a)"/><text x="54" y="104" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">a</text>
-                  <circle cx="225" cy="62" r="4" fill="var(--up-color,#e24b4a)"/><text x="221" y="78" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">b</text>
-                  <text x="4" y="114" font-size="10" fill="currentColor" opacity=".6">RSI — 저점이 낮아짐</text>
+                  <circle cx="60" cy="88" r="4" fill="var(--up-color,#e24b4a)"/><text x="54" y="104" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">A</text>
+                  <circle cx="225" cy="62" r="4" fill="var(--up-color,#e24b4a)"/><text x="221" y="78" font-size="11" font-weight="700" fill="var(--up-color,#e24b4a)">B</text><circle cx="150" cy="22" r="3" fill="currentColor" fill-opacity=".5"/><text x="156" y="24" font-size="10" font-weight="700" fill="currentColor" opacity=".6">H</text>
+                  <text x="4" y="114" font-size="10" fill="currentColor" opacity=".6">RSI — B가 A보다 5 이상 낮음</text>
                   <polyline points="10,128 40,124 60,132 90,118 120,116 150,112 175,126 200,136 225,142 250,136" fill="none" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-linejoin="round"/>
                   <line x1="60" y1="132" x2="225" y2="142" stroke="var(--down-color,#3b82f6)" stroke-width="1.6" stroke-dasharray="4 3"/>
                 </svg>
@@ -174,13 +175,13 @@
             <div class="hd-bar">
               <div class="hd-seg" role="group" aria-label="보기 선택">
                 <button type="button" data-f="all" aria-pressed="true">전체</button>
+                <button type="button" data-f="today" aria-pressed="false">오늘 발생</button>
                 <button type="button" data-f="big" aria-pressed="false">시총 1조↑</button>
-                <button type="button" data-f="new" aria-pressed="false">오늘 새로 진입</button>
               </div>
               <div class="hd-seg" role="group" aria-label="정렬">
-                <button type="button" data-s="cap" aria-pressed="true">시총순</button>
+                <button type="button" data-s="recent" aria-pressed="true">최근 발생순</button>
+                <button type="button" data-s="cap" aria-pressed="false">시총순</button>
                 <button type="button" data-s="gap" aria-pressed="false">RSI 차이 큰 순</button>
-                <button type="button" data-s="near" aria-pressed="false">b에 가까운 순</button>
               </div>
             </div>
             <div class="hd-stamp" id="hdStamp">불러오는 중…</div>
@@ -192,7 +193,7 @@
               <div id="hdRec"></div>
             </section>
 
-            <p class="hd-note">가격은 일봉 저가, RSI는 종가 기준 14일입니다. 미니차트의 선은 종가이며 점은 a·b 날짜를 표시합니다. 조건에 맞는 차트 모양을 찾아 보여주는 것이며 매수 추천이 아닙니다. 하락추세로 바뀌는 중에도 같은 모양이 나올 수 있고, 원금 손실이 발생할 수 있습니다.</p>
+            <p class="hd-note">가격과 RSI(14) 모두 일봉 종가 기준입니다. 미니차트의 선은 종가이며 점은 A(파동 시작)·H(파동 고점)·B(히든 다이버전스 발생일)입니다. 조건에 맞는 차트 모양을 찾아 보여주는 것이며 매수 추천이 아닙니다. 하락추세로 바뀌는 중에도 같은 모양이 나올 수 있고, 원금 손실이 발생할 수 있습니다.</p>
           </div>
         </div>
       </main>
@@ -232,7 +233,7 @@
         var stampEl = document.getElementById("hdStamp");
         var recWrap = document.getElementById("hdRecWrap");
         var recEl = document.getElementById("hdRec");
-        var DATA = null, filt = "all", sortBy = "cap";
+        var DATA = null, filt = "all", sortBy = "recent";
         function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
         function won(n) { return n == null ? "—" : Math.round(n).toLocaleString("ko-KR"); }
         function sign1(n) { return n == null || !isFinite(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
@@ -266,31 +267,32 @@
           if (a != null && b != null && cl[a] != null && cl[b] != null) {
             s += '<line x1="' + x(a).toFixed(1) + '" y1="' + y(cl[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + y(cl[b]).toFixed(1) + '" stroke="' + up + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
             if (rs[a] != null && rs[b] != null) s += '<line x1="' + x(a).toFixed(1) + '" y1="' + ry(rs[a]).toFixed(1) + '" x2="' + x(b).toFixed(1) + '" y2="' + ry(rs[b]).toFixed(1) + '" stroke="' + dn + '" stroke-width="1.4" stroke-dasharray="4 3"/>';
-            [[a, "a"], [b, "b"]].forEach(function (q) {
+            [[a, "A"], [b, "B"]].forEach(function (q) {
               var i = q[0];
               s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(cl[i]).toFixed(1) + '" r="3.2" fill="' + up + '"/>';
               s += '<text x="' + Math.min(W - 8, x(i) + 4).toFixed(1) + '" y="' + Math.min(PH - 2, y(cl[i]) + 12).toFixed(1) + '" font-size="10" font-weight="700" fill="' + up + '">' + q[1] + "</text>";
               if (rs[i] != null) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + ry(rs[i]).toFixed(1) + '" r="2.6" fill="' + dn + '"/>';
             });
           }
-          if (h != null && cl[h] != null) s += '<circle cx="' + x(h).toFixed(1) + '" cy="' + y(cl[h]).toFixed(1) + '" r="2.4" fill="currentColor" fill-opacity=".5"/>';
+          if (h != null && cl[h] != null) s += '<circle cx="' + x(h).toFixed(1) + '" cy="' + y(cl[h]).toFixed(1) + '" r="2.4" fill="currentColor" fill-opacity=".5"/><text x="' + Math.min(W - 10, x(h) + 4).toFixed(1) + '" y="' + Math.max(10, y(cl[h]) + 3).toFixed(1) + '" font-size="9" font-weight="700" fill="currentColor" opacity=".55">H</text>';
           s += '<text x="2" y="' + (PH + G + 9) + '" font-size="9" fill="currentColor" opacity=".55">RSI</text>';
           return s + "</svg>";
         }
 
         function card(p) {
-          var priceUp = p.aLow ? (p.bLow / p.aLow - 1) * 100 : null;
-          var rsiGap = p.aRsi != null && p.bRsi != null ? p.bRsi - p.aRsi : null;
+          var priceUp = p.aClose ? (p.bClose / p.aClose - 1) * 100 : null;
+          var rsiGap = p.rsiGap != null ? p.rsiGap : (p.aRsi != null && p.bRsi != null ? p.bRsi - p.aRsi : null);
+          var when = p.todayHit ? '<span class="hd-new">오늘 발생</span>' : '<span class="hd-ago">' + p.barsSinceB + "일 전</span>";
           return '<article class="hd-card">' +
-            '<div class="hd-top"><div><a class="hd-name" href="' + href(p) + '">' + esc(p.name) + '<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>' + (p.isNew ? '<span class="hd-new">NEW</span>' : "") +
+            '<div class="hd-top"><div><a class="hd-name" href="' + href(p) + '">' + esc(p.name) + '<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>' + when +
             '<span class="hd-sub">' + esc(p.code) + " · " + esc(p.market === "KOSDAQ" ? "코스닥" : "코스피") + " · 시총 " + eok(p.marketCapEok) + (p.sector ? " · " + esc(p.sector) : "") + "</span></div>" +
             '<div class="hd-price"><b>' + won(p.close) + '원</b><span class="' + tone(p.changePct) + '">' + sign2(p.changePct) + "</span></div></div>" +
             chart(p) +
             '<div class="hd-facts">' +
-            '<div class="hd-fact">가격 a ' + md(p.aDate) + " → b " + md(p.bDate) + "<b>" + won(p.aLow) + " → " + won(p.bLow) + ' <span class="hd-up">' + sign1(priceUp) + "</span></b></div>" +
-            '<div class="hd-fact">RSI a → b<b>' + (p.aRsi != null ? p.aRsi.toFixed(1) : "—") + " → " + (p.bRsi != null ? p.bRsi.toFixed(1) : "—") + ' <span class="hd-down">' + (rsiGap != null ? rsiGap.toFixed(1) : "—") + "</span></b></div>" +
-            '<div class="hd-fact">고점 ' + md(p.hDate) + " 대비 눌림<b class=\"hd-down\">-" + (p.pullbackPct != null ? p.pullbackPct.toFixed(1) : "—") + "%</b></div>" +
-            '<div class="hd-fact">b 저가 대비 현재<b class="' + tone(p.fromB) + '">' + sign1(p.fromB) + (p.barsSinceB != null ? " <small>(" + p.barsSinceB + "일 전 b)</small>" : "") + "</b></div>" +
+            '<div class="hd-fact">종가 A ' + md(p.aDate) + " → B " + md(p.bDate) + "<b>" + won(p.aClose) + " → " + won(p.bClose) + ' <span class="hd-up">' + sign1(priceUp) + "</span></b></div>" +
+            '<div class="hd-fact">RSI A → B<b>' + (p.aRsi != null ? p.aRsi.toFixed(1) : "—") + " → " + (p.bRsi != null ? p.bRsi.toFixed(1) : "—") + ' <span class="hd-down">' + (rsiGap != null ? rsiGap.toFixed(1) : "—") + "</span></b></div>" +
+            '<div class="hd-fact">상승 파동 A → H ' + md(p.hDate) + '<b class="hd-up">' + sign1(p.risePct) + "</b></div>" +
+            '<div class="hd-fact">H 대비 지금<b class="hd-down">' + (p.pullbackPct != null ? "-" + p.pullbackPct.toFixed(1) + "%" : "—") + (p.firstDate && p.firstDate !== p.bDate ? " <small>(" + md(p.firstDate) + "부터 해당)</small>" : "") + "</b></div>" +
             "</div></article>";
         }
 
@@ -298,10 +300,10 @@
           if (!DATA) return;
           var ps = (DATA.picks || []).slice();
           if (filt === "big") ps = ps.filter(function (p) { return p.marketCapEok >= 10000; });
-          if (filt === "new") ps = ps.filter(function (p) { return p.isNew; });
+          if (filt === "today") ps = ps.filter(function (p) { return p.todayHit; });
           if (sortBy === "gap") ps.sort(function (a, b) { return (a.bRsi - a.aRsi) - (b.bRsi - b.aRsi); });
-          else if (sortBy === "near") ps.sort(function (a, b) { return (a.fromB == null ? 99 : a.fromB) - (b.fromB == null ? 99 : b.fromB); });
-          else ps.sort(function (a, b) { return b.marketCapEok - a.marketCapEok; });
+          else if (sortBy === "cap") ps.sort(function (a, b) { return b.marketCapEok - a.marketCapEok; });
+          else ps.sort(function (a, b) { return (a.barsSinceB - b.barsSinceB) || (b.marketCapEok - a.marketCapEok); });
           grid.innerHTML = ps.length ? ps.map(card).join("") :
             '<div class="hd-empty">' + (filt === "all" ? "오늘은 조건에 해당하는 종목이 없습니다." : "이 보기에 해당하는 종목이 없습니다.") + "</div>";
         }
@@ -338,8 +340,8 @@
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (d) {
             DATA = d;
-            var nNew = (d.picks || []).filter(function (p) { return p.isNew; }).length;
-            stampEl.textContent = md(d.asOfDate) + " 종가 기준 · 조건 해당 " + (d.matched || 0) + "종목" + (nNew ? " · 오늘 새로 진입 " + nNew : "") + (d.matched > (d.picks || []).length ? " · 시총 상위 " + d.picks.length + "개 표시" : "");
+            var nToday = (d.picks || []).filter(function (p) { return p.todayHit; }).length;
+            stampEl.textContent = md(d.asOfDate) + " 종가 기준 · 최근 5거래일 발생 " + (d.matched || 0) + "종목" + (nToday ? " · 오늘 발생 " + nToday : "") + (d.matched > (d.picks || []).length ? " · " + d.picks.length + "개 표시" : "");
             render();
             renderRec(d);
           })

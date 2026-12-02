@@ -4,9 +4,8 @@
  *
  * 판정은 build-screener-cache.mjs가 종목마다 일봉으로 계산해 stocks[].hiddenBull에 넣어 둔다
  * (lib/kis-indicators.js detectHiddenBullishDivergence). 이 스크립트는 그걸 거르고 정렬해서 파일로 쓴다.
- *   a: 좌우 5일보다 낮은 바닥, 그 뒤 고점 H까지 +20% 이상 상승, a~H 사이 a보다 낮은 저가 없음
- *   b: 최근 10거래일 안의 최저 저가, H 대비 8% 이상 눌림, H~b 사이 b보다 낮은 저가 없음
- *   조건: b 저가 > a 저가, RSI(14)(b) < RSI(a)
+ *   2026-12-02 개정(시우 정의): 마지막 상승 파동의 시작 A(종가 바닥) → 고점 H → 조정 중 B.
+ *   조건: RSI(B) ≤ RSI(A) − 5 이면서 종가(B) > 종가(A). B가 최근 5거래일 안에 있어야 한다.
  * 추가 필터: 시총 1,000억↑ · 20일 평균 거래대금 10억↑ · 스팩·리츠 제외. 시총 큰 순.
  *
  * 입력: data/kr-screener-cache.json  출력: data/hidden-divergence.json — { asOfDate, picks[], history[] }
@@ -36,6 +35,7 @@ try {
 } catch (_) {
   /* 첫 실행 */
 }
+if (!prev.rule || prev.rule.version !== 2) prev = { picks: [], history: [] }; // 11-16판(v1) 기록은 기준이 달라 버림
 const firstRun = !prev.asOfDate;
 const prevCodes = new Set(prev.asOfDate && prev.asOfDate < asOf ? (prev.picks || []).map((p) => p.code) : (prev.prevCodes || []));
 
@@ -59,11 +59,12 @@ for (const s of cache.stocks || []) {
     marketCapEok: Math.round(s.marketCapEok),
     sector: n.sector || null,
     isNew: !firstRun && !prevCodes.has(s.code), // 첫 실행 날은 비교 대상이 없으니 NEW 표시 안 함
-    fromB: hb.bLow ? Math.round((s.close / hb.bLow - 1) * 1000) / 10 : null,
+    fromB: hb.bClose ? Math.round((s.close / hb.bClose - 1) * 1000) / 10 : null,
     ...hb,
   });
 }
-picks.sort((a, b) => b.marketCapEok - a.marketCapEok);
+// 최근 발생(B가 가까운) 순 → 같은 날이면 시총 큰 순
+picks.sort((a, b) => (a.barsSinceB - b.barsSinceB) || (b.marketCapEok - a.marketCapEok));
 const matched = picks.length;
 const top = picks.slice(0, MAX_PICKS);
 
@@ -99,7 +100,7 @@ while (history.length > KEEP_HISTORY) history.shift();
 const out = {
   updatedAt: new Date().toISOString(),
   asOfDate: asOf,
-  rule: { pivot: 5, recentBars: 10, minRisePct: 20, minPullbackPct: 8, minMarketCapEok: MIN_MC_EOK, minTradingValue20Eok: MIN_TV20_EOK },
+  rule: { version: 2, basis: "close", waveRisePct: 20, waveMinBars: 15, fastRisePct: 30, rsiGap: 5, recentBars: 5, minMarketCapEok: MIN_MC_EOK, minTradingValue20Eok: MIN_TV20_EOK },
   scanned,
   matched,
   prevCodes: [...prevCodes],

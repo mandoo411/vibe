@@ -54,7 +54,17 @@ jobs:
       # 2026-09-24: 한국 증시 휴장일(주말·공휴일)에는 아무것도 하지 않는다. 판단은 lib/krx-calendar.js
       - name: KRX 거래일 확인
         id: krx
-        run: node scripts/krx-guard.mjs
+        run: |
+          node scripts/krx-guard.mjs
+          # 2026-12-03: 정시 실행은 pg_cron(평일 16:05 KST)이 맡고, GitHub schedule 은 예비다.
+          # schedule 은 10~12시간 밀려 다음 날 새벽에 도는데, 그 사이 이미 만들어졌으면 다시 돌지 않는다.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            fresh=$(node -e 'try{const c=require("./data/kr-screener-cache.json");const h=(Date.now()-Date.parse(c.updatedAt))/36e5;console.log(h<14?"yes":"no")}catch(e){console.log("no")}')
+            if [ "$fresh" = "yes" ]; then
+              echo "최근 14시간 안에 이미 생성됨 — 예비 실행 건너뜀"
+              echo "open=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
       - uses: actions/setup-node@v4
         if: steps.krx.outputs.open == 'true'

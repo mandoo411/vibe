@@ -64,7 +64,7 @@ for (const s of cache.stocks || []) {
   });
 }
 // 최근 발생(B가 가까운) 순 → 같은 날이면 시총 큰 순
-picks.sort((a, b) => (a.barsSinceB - b.barsSinceB) || (b.marketCapEok - a.marketCapEok));
+picks.sort((a, b) => (a.barsSinceLast - b.barsSinceLast) || (a.barsSinceB - b.barsSinceB) || (b.marketCapEok - a.marketCapEok));
 const matched = picks.length;
 const top = picks.slice(0, MAX_PICKS);
 

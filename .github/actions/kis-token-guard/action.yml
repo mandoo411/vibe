@@ -1,0 +1,38 @@
+# KIS 토큰 가드 (2026-12-03) — KIS 를 쓰는 작업의 맨 앞(checkout 다음)에 둔다.
+#   현재 토큰이 min-minutes 이상 남아 있고 실제 조회가 되면 아무것도 안 한다.
+#   아니면 이 작업 안에서 바로 새 토큰을 받아 KIS_ACCESS_TOKEN_GUARD 환경변수로 넘기고(이후 단계는
+#   env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN 를 쓴다), 전체 반영(Secrets·Vercel)은
+#   refresh-kis-token 워크플로를 깨워서 맡긴다. 가드 자체가 실패해도 작업은 계속한다(기존 토큰으로 시도).
+name: KIS token guard
+inputs:
+  token: { required: true, description: "secrets.KIS_ACCESS_TOKEN" }
+  app-key: { required: true }
+  app-secret: { required: true }
+  min-minutes: { required: false, default: "120", description: "이 작업이 끝날 때까지 필요한 최소 남은 시간(분)" }
+  github-token: { required: false, default: "" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KIS_TOKEN_IN: ${{ inputs.token }}
+        KIS_APP_KEY: ${{ inputs.app-key }}
+        KIS_APP_SECRET: ${{ inputs.app-secret }}
+        MIN_MIN: ${{ inputs.min-minutes }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -uo pipefail
+        D="${{ github.action_path }}"
+        left=$(bash "$D/token-left.sh" "${KIS_TOKEN_IN:-}")
+        live=$(bash "$D/token-test.sh" "${KIS_TOKEN_IN:-}")
+        echo "[kis-token-guard] left=${left}m live=${live} need>=${MIN_MIN}m"
+        if [ "$live" = "ok" ] && [ "$left" -ge "$MIN_MIN" ]; then exit 0; fi
+        echo "::warning::KIS 토큰 부족(left=${left}m, live=${live}) — 이 작업에서 새로 발급"
+        NEW="$(bash "$D/token-issue.sh")" || { echo "::warning::토큰 발급 실패 — 기존 토큰으로 계속"; exit 0; }
+        echo "::add-mask::$NEW"
+        echo "KIS_ACCESS_TOKEN_GUARD=$NEW" >> "$GITHUB_ENV"
+        echo "[kis-token-guard] new token left=$(bash "$D/token-left.sh" "$NEW")m"
+        if [ -n "${GH_TOKEN:-}" ]; then
+          gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=refresh-kis-token -f "client_payload[mode]=check" >/dev/null 2>&1 \
+            && echo "[kis-token-guard] refresh-kis-token 깨움" || echo "::warning::refresh-kis-token 깨우기 실패(매시 점검이 처리)"
+        fi

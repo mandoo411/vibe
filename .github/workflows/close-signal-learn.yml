@@ -43,6 +43,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: KIS token guard
+        uses: ./.github/actions/kis-token-guard
+        with:
+          token: ${{ secrets.KIS_ACCESS_TOKEN }}
+          app-key: ${{ secrets.KIS_APP_KEY }}
+          app-secret: ${{ secrets.KIS_APP_SECRET }}
+          min-minutes: "120"
+          github-token: ${{ github.token }}
+
       - name: 모드 결정
         id: cfg
         run: |
@@ -80,7 +89,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
+          KIS_SELF_HEAL: "1"  # 실행 중 토큰 만료 시 자동 재발급(lib/kis-indicators.js)
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

@@ -27,6 +27,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: KIS token guard
+        uses: ./.github/actions/kis-token-guard
+        with:
+          token: ${{ secrets.KIS_ACCESS_TOKEN }}
+          app-key: ${{ secrets.KIS_APP_KEY }}
+          app-secret: ${{ secrets.KIS_APP_SECRET }}
+          min-minutes: "60"
+          github-token: ${{ github.token }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -36,7 +45,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           GRADE_DRY_RUN: ${{ github.event.client_payload.dry_run || '' }}

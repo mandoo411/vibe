@@ -22,6 +22,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: KIS token guard
+        uses: ./.github/actions/kis-token-guard
+        with:
+          token: ${{ secrets.KIS_ACCESS_TOKEN }}
+          app-key: ${{ secrets.KIS_APP_KEY }}
+          app-secret: ${{ secrets.KIS_APP_SECRET }}
+          min-minutes: "60"
+          github-token: ${{ github.token }}
+
       # 2026-09-24: 한국 증시 휴장일(주말·공휴일)에는 아무것도 하지 않는다. 판단은 lib/krx-calendar.js
       - name: KRX 거래일 확인
         id: krx
@@ -36,7 +45,7 @@ jobs:
       - name: Fetch TOP50 and write data/prev-top50.json
         if: steps.krx.outputs.open == 'true'
         env:
-          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           KIS_BASE_URL: ${{ secrets.KIS_BASE_URL }}

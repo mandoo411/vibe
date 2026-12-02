@@ -26,6 +26,15 @@ jobs:
         with:
           token: ${{ secrets.GH_PAT_REPO_SECRETS_WRITE || github.token }}
 
+      - name: KIS token guard
+        uses: ./.github/actions/kis-token-guard
+        with:
+          token: ${{ secrets.KIS_ACCESS_TOKEN }}
+          app-key: ${{ secrets.KIS_APP_KEY }}
+          app-secret: ${{ secrets.KIS_APP_SECRET }}
+          min-minutes: "60"
+          github-token: ${{ github.token }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -36,7 +45,7 @@ jobs:
       - name: Sync market data
         run: node scripts/sync-market-data.mjs
         env:
-          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           KIS_BASE_URL: ${{ secrets.KIS_BASE_URL }}

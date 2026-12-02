@@ -33,6 +33,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: KIS token guard
+        uses: ./.github/actions/kis-token-guard
+        with:
+          token: ${{ secrets.KIS_ACCESS_TOKEN }}
+          app-key: ${{ secrets.KIS_APP_KEY }}
+          app-secret: ${{ secrets.KIS_APP_SECRET }}
+          min-minutes: "60"
+          github-token: ${{ github.token }}
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -44,7 +53,7 @@ jobs:
 
       - name: Collect numeric market data
         env:
-          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}

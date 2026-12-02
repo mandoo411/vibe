@@ -1,27 +1,45 @@
-# 한국투자증권 OAuth 액세스 토큰을 하루 1회 갱신해 GitHub/Vercel 환경변수에 반영합니다.
+# 한국투자증권 OAuth 액세스 토큰을 갱신해 GitHub Secrets / Vercel 환경변수에 반영합니다.
 #
-# 작업 중인 API/스크립트에서는 tokenP를 호출하지 않고, 이 스케줄에서만 발급합니다.
-# 필요 secrets: KIS_APP_KEY, KIS_APP_SECRET, GH_PAT_REPO_SECRETS_WRITE, VERCEL_TOKEN
+# 2026-12-03 재설계(시우: "토큰 발급 시간이 들쭉날쭉, 자동 작업이 깨진다")
+#   원인: GitHub schedule(08:00 KST)이 매일 2~7시간 밀리거나(10~15시) 아예 건너뛰었다(12/2 미실행 → 12/3 03시).
+#        토큰 수명은 24시간이라, 갱신이 밀린 날은 '전날 발급 시각 + 24h' 이후 모든 KIS 작업이 실패했다
+#        (12/2 20:28 만료 → 19:59 시작한 스크리너가 중간부터 시총 조회 1,645건 실패).
+#   대책:
+#     1) 정시 실행은 Supabase pg_cron → edge function github-workflow-dispatch 가 담당(07:30 KST force, 매시 check).
+#        아래 GitHub schedule 은 pg_cron 이 죽었을 때를 위한 예비.
+#     2) mode=check: 현재 토큰의 만료까지 남은 시간(JWT exp)과 실제 조회 성공 여부를 보고,
+#        남은 시간이 MIN_LEFT_HOURS 미만이거나 조회가 실패할 때만 새로 발급한다.
+#     3) KIS 는 6시간 안에 다시 요청하면 같은 토큰을 돌려주므로, 중복 실행돼도 토큰이 늘어나지 않는다.
+#     4) 실패하면 운영자 텔레그램 DM.
+#   개별 작업은 .github/actions/kis-token-guard 로 시작 전에 토큰 상태를 다시 확인한다(자동 복구).
+# 필요 secrets: KIS_APP_KEY, KIS_APP_SECRET, GH_PAT_REPO_SECRETS_WRITE, VERCEL_TOKEN, TELEGRAM_TOKEN, TELEGRAM_ADMIN_CHAT_ID
 
 name: Refresh KIS access token
 
 on:
   schedule:
-    # 매일 08:00 KST ≈ 전날 23:00 UTC (KST = UTC+9)
-    - cron: "0 23 * * *"
+    # 예비: 07:30 KST(22:30 UTC) / 19:30 KST(10:30 UTC) — 둘 다 check 모드(필요할 때만 발급)
+    - cron: "30 22 * * *"
+    - cron: "30 10 * * *"
   workflow_dispatch:
-  # 2026-09-25: 세션에서 토큰을 즉시 다시 받아야 할 때(POST /repos/.../dispatches, event_type=refresh-kis-token)
+    inputs:
+      mode:
+        description: "force = 무조건 발급(6시간 안이면 KIS가 같은 토큰을 돌려줌) / check = 필요할 때만"
+        required: false
+        default: "force"
+  # 세션·가드에서 즉시 다시 받아야 할 때(POST /repos/.../dispatches, event_type=refresh-kis-token, client_payload.mode)
   repository_dispatch:
     types: [refresh-kis-token]
 
 concurrency:
   group: refresh-kis-token
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   # Vercel 프로젝트(bori-cal) — production: https://www.totalmoney.kr
   VERCEL_ORG_ID: team_QubZdjmTuImLo6ClM59KHPrt
   VERCEL_PROJECT_ID: prj_VnAs98x3Puq8qzzdylHyrGyYZHFJ
+  MIN_LEFT_HOURS: "8"
 
 jobs:
   refresh:
@@ -30,25 +48,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Issue KIS OAuth token once daily
+      - name: Decide (check current token)
+        id: decide
+        env:
+          MODE_IN: ${{ github.event.inputs.mode || github.event.client_payload.mode || (github.event_name == 'schedule' && 'check') || 'force' }}
+          KIS_ACCESS_TOKEN: ${{ secrets.KIS_ACCESS_TOKEN }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: |
+          set -uo pipefail
+          MODE="${MODE_IN:-force}"
+          echo "mode=$MODE"
+          left=$(bash .github/actions/kis-token-guard/token-left.sh "${KIS_ACCESS_TOKEN:-}")
+          echo "current token: ${left} minutes left"
+          ok=$(bash .github/actions/kis-token-guard/token-test.sh "${KIS_ACCESS_TOKEN:-}")
+          echo "current token live test: $ok"
+          need=true
+          if [ "$MODE" = "check" ] && [ "$ok" = "ok" ] && [ "$left" -ge $(( MIN_LEFT_HOURS * 60 )) ]; then
+            need=false
+          fi
+          echo "need=$need" >> "$GITHUB_OUTPUT"
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+          echo "### KIS token: mode=$MODE, left=${left}m, live=$ok, refresh=$need" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Issue KIS OAuth token
         id: kis
+        if: steps.decide.outputs.need == 'true'
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: |
           set -euo pipefail
-          if [ -z "${KIS_APP_KEY:-}" ] || [ -z "${KIS_APP_SECRET:-}" ]; then
-            echo "Missing KIS_APP_KEY or KIS_APP_SECRET in repository secrets."
-            exit 1
-          fi
-          BASE="${KIS_BASE_URL:-https://openapi.koreainvestment.com:9443}"
-          BASE="${BASE%/}"
-          # 2026-09-25: KIS 서버 연결 시간 초과로 하루 갱신이 통째로 실패(토큰 만료)한 적이 있어 재시도를 둔다.
-          RESP="$(curl -sS --connect-timeout 30 --retry 6 --retry-delay 60 --retry-all-errors -X POST "${BASE}/oauth2/tokenP" \
-            -H "content-type: application/json; charset=utf-8" \
-            -d "{\"grant_type\":\"client_credentials\",\"appkey\":\"${KIS_APP_KEY}\",\"appsecret\":\"${KIS_APP_SECRET}\"}")"
-          echo "$RESP" | jq -e '.access_token' >/dev/null || { echo "tokenP response: $RESP"; exit 1; }
-          echo "$RESP" | jq -r '.access_token' > kis_access_token.txt
+          bash .github/actions/kis-token-guard/token-issue.sh > kis_access_token.txt
+          echo "::add-mask::$(cat kis_access_token.txt)"
+          left=$(bash .github/actions/kis-token-guard/token-left.sh "$(cat kis_access_token.txt)")
+          echo "issued token: ${left} minutes left"
           echo "issued=true" >> "$GITHUB_OUTPUT"
 
       - name: Update repository secret KIS_ACCESS_TOKEN
@@ -61,7 +95,10 @@ jobs:
             echo "Missing GH_PAT_REPO_SECRETS_WRITE — add a PAT with permission to update repo Actions secrets."
             exit 1
           fi
-          gh secret set KIS_ACCESS_TOKEN --repo "${{ github.repository }}" < kis_access_token.txt
+          for i in 1 2 3; do
+            gh secret set KIS_ACCESS_TOKEN --repo "${{ github.repository }}" < kis_access_token.txt && break
+            echo "secret set failed ($i), retry in 20s"; sleep 20
+          done
           echo "KIS_ACCESS_TOKEN updated in GitHub Secrets."
 
       - name: Update Vercel production KIS_ACCESS_TOKEN
@@ -88,3 +125,15 @@ jobs:
       - name: Cleanup token file
         if: always()
         run: rm -f kis_access_token.txt
+
+      - name: Alert operator on failure
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: |
+          [ -n "${TELEGRAM_TOKEN:-}" ] && [ -n "${TELEGRAM_ADMIN_CHAT_ID:-}" ] || exit 0
+          LEFT="${{ steps.decide.outputs.left }}"
+          curl -sS -m 20 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_ADMIN_CHAT_ID}" \
+            --data-urlencode "text=⚠️ KIS 토큰 갱신 실패 — 현재 토큰 남은 시간 ${LEFT:-?}분. 1시간 뒤 자동 재시도합니다. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null || true

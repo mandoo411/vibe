@@ -88,6 +88,15 @@ for (const s of cache.stocks || []) {
   if (rsiNow != null && rsiNow <= 25) oversold.push({ ...baseOf(s), rsi: Math.round(rsiNow * 10) / 10, streak: s.rsiLow ? s.rsiLow.streak : null, spark: s.rsiLow ? s.rsiLow.spark : null });
   if (s.bullDiv) bullDiv.push({ ...baseOf(s), ...s.bullDiv });
 }
+// 전날 목록과 비교해 오늘 새로 들어온 종목 표시(텔레그램 요약용) — 같은 날 다시 돌면 전날 기준 그대로
+const prevList = (key) => {
+  if (prev.asOfDate && prev.asOfDate < asOf) return ((prev[key] && prev[key].picks) || []).map((p) => p.code);
+  return (prev[key] && prev[key].prevCodes) || [];
+};
+const prevBull = new Set(prevList("bullDiv"));
+const prevOver = new Set(prevList("oversold"));
+for (const p of bullDiv) p.isNew = !firstRun && !prevBull.has(p.code);
+for (const p of oversold) p.isNew = !firstRun && !prevOver.has(p.code);
 oversold.sort((a, b) => a.rsi - b.rsi);
 bullDiv.sort((a, b) => (a.barsSinceL2 - b.barsSinceL2) || (b.marketCapEok - a.marketCapEok));
 
@@ -128,8 +137,8 @@ const out = {
   matched,
   prevCodes: [...prevCodes],
   picks: top,
-  oversold: { matched: oversold.length, picks: oversold.slice(0, MAX_PICKS) },
-  bullDiv: { matched: bullDiv.length, picks: bullDiv.slice(0, MAX_PICKS) },
+  oversold: { matched: oversold.length, prevCodes: [...prevOver], picks: oversold.slice(0, MAX_PICKS) },
+  bullDiv: { matched: bullDiv.length, prevCodes: [...prevBull], picks: bullDiv.slice(0, MAX_PICKS) },
   history,
 };
 fs.writeFileSync(OUT, JSON.stringify(out));

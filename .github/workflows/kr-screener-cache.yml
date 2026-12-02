@@ -126,3 +126,24 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx --yes vercel@53.2.0 deploy --prod --token "$VERCEL_TOKEN" --yes
+
+      # 2026-12-03 시우: 장 마감 후 다이버전스 분석이 끝나면 텔레그램으로 요약 발송(가격 없이 RSI·%만).
+      # 보낼 곳은 저장소 변수 DIVERGENCE_TG_TARGET(channel|dm|both, 기본 channel).
+      # channel 은 config/public-publish-paused.json(공개 발송 일시중지)을 따른다 — 일시중지 중이면 건너뜀.
+      - name: Telegram divergence summary
+        if: steps.krx.outputs.open == 'true' && (steps.commit.outputs.changed == 'true')
+        continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          DIVERGENCE_TG_TARGET: ${{ vars.DIVERGENCE_TG_TARGET || 'channel' }}
+        run: |
+          set -euo pipefail
+          node scripts/telegram-divergence.mjs
+          if [ -n "$(git status --porcelain data/divergence-telegram-stamp.json)" ]; then
+            git add data/divergence-telegram-stamp.json
+            git commit -m "chore(data): divergence telegram stamp"
+            git pull --rebase origin main
+            git push
+          fi

@@ -6,7 +6,7 @@
  * (lib/kis-indicators.js detectHiddenBullishDivergence). 이 스크립트는 그걸 거르고 정렬해서 파일로 쓴다.
  *   2026-12-02 개정(시우 정의): 마지막 상승 파동의 시작 A(종가 바닥) → 고점 H → 조정 중 B.
  *   조건: RSI(B) ≤ RSI(A) − 5 이면서 종가(B) > 종가(A). B가 최근 5거래일 안에 있어야 한다.
- * 추가 필터: 시총 1,000억↑ · 20일 평균 거래대금 10억↑ · 스팩·리츠 제외. 시총 큰 순.
+ * 추가 필터: 시총 1,000억↑ · 20일 평균 거래대금 50억↑ · 스팩·리츠 제외. 시총 큰 순.
  *
  * 입력: data/kr-screener-cache.json  출력: data/hidden-divergence.json — { asOfDate, picks[], history[] }
  * history: 날짜별 신규 등장 종목(전날 목록에 없던 것)의 기준가와 5·20거래일 뒤 종가 — 신호가 쓸모 있는지 쌓아 보려고.
@@ -16,7 +16,7 @@ import fs from "node:fs";
 const CACHE = "data/kr-screener-cache.json";
 const OUT = "data/hidden-divergence.json";
 const MIN_MC_EOK = 1000;
-const MIN_TV20_EOK = 10;
+const MIN_TV20_EOK = 50; // 2026-12-02 시우: 거래대금 50억↑
 const MAX_PICKS = 80;
 const KEEP_HISTORY = 80;
 const BAD_NAME = /스팩|리츠/;

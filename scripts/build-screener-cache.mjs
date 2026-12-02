@@ -236,6 +236,27 @@ async function main() {
     await sleep(GAP_MS);
   }
 
+  // 2026-12-02: KIS 현재가 조회(inquire-price)가 실행 중간부터 계속 실패해 1,645종목 시총이 빈 채로 저장된 적이 있다.
+  // 시총이 비면 시총 필터를 쓰는 화면(다이버전스 분석·매매시그널 등)에서 종목이 통째로 빠지므로,
+  // 직전 캐시의 시총 × (오늘 종가 / 직전 종가)로 채운다(상장주식수 그대로라는 가정). marketCapCarried 표시.
+  try {
+    const prevRaw = await fs.readFile(path.resolve("data/kr-screener-cache.json"), "utf8");
+    const prevBy = new Map((JSON.parse(prevRaw).stocks || []).map((s) => [s.code, s]));
+    let carried = 0;
+    for (const r of results) {
+      if (r.marketCapEok != null) continue;
+      const p = prevBy.get(r.code);
+      const pm = p && (p.marketCapEok != null ? p.marketCapEok : null);
+      if (pm == null || !p.close || !r.close) continue;
+      r.marketCapEok = Math.round((pm * r.close) / p.close);
+      r.marketCapCarried = true;
+      carried += 1;
+    }
+    if (carried) console.warn(`[screener-cache] 시총 조회 실패 ${carried}종목 — 직전 캐시 값으로 보정`);
+  } catch (_) {
+    /* 직전 캐시 없음 */
+  }
+
   const payload = {
     updatedAt: new Date().toISOString(),
     asOfDate: dataAsOfDate(),

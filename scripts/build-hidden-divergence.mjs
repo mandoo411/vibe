@@ -48,7 +48,7 @@ for (const s of cache.stocks || []) {
   if (BAD_NAME.test(s.name || "")) continue;
   if (!(s.marketCapEok >= MIN_MC_EOK)) continue;
   const n = s.snapshot || {};
-  const tv20 = n.next && n.next.avgVol20 && s.close ? (n.next.avgVol20 * s.close) / 1e8 : null;
+  const tv20 = n.next && n.next.avgVol20 != null && s.close ? (n.next.avgVol20 * s.close) / 1e8 : null; // 거래정지(거래량 0)는 0억으로 걸러짐
   if (tv20 != null && tv20 < MIN_TV20_EOK) continue;
   picks.push({
     code: s.code,
@@ -73,7 +73,7 @@ function passBase(s) {
   if (BAD_NAME.test(s.name || "")) return false;
   if (!(s.marketCapEok >= MIN_MC_EOK)) return false;
   const nx = (s.snapshot || {}).next || {};
-  const tv20 = nx.avgVol20 && s.close ? (nx.avgVol20 * s.close) / 1e8 : null;
+  const tv20 = nx.avgVol20 != null && s.close ? (nx.avgVol20 * s.close) / 1e8 : null;
   return !(tv20 != null && tv20 < MIN_TV20_EOK);
 }
 const baseOf = (s) => ({

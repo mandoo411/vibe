@@ -5,8 +5,10 @@
 #        토큰 수명은 24시간이라, 갱신이 밀린 날은 '전날 발급 시각 + 24h' 이후 모든 KIS 작업이 실패했다
 #        (12/2 20:28 만료 → 19:59 시작한 스크리너가 중간부터 시총 조회 1,645건 실패).
 #   대책:
-#     1) 정시 실행은 Supabase pg_cron → edge function github-workflow-dispatch 가 담당(07:30 KST force, 매시 check).
-#        아래 GitHub schedule 은 pg_cron 이 죽었을 때를 위한 예비.
+#     1) 정시 실행은 Supabase pg_cron(job kis-token-check-hourly, 매시 05분 mode=check) → edge function
+#        github-workflow-dispatch 가 담당. 남은 시간이 8시간 밑으로 내려가면 그때 갱신되므로(약 16시간마다)
+#        모든 작업은 항상 8시간 이상 남은 토큰으로 시작한다. 고정 시각 force 는 매시 check 와 겹쳐
+#        하루 두 번 발급·재배포하게 돼서 두지 않았다. 아래 GitHub schedule 은 pg_cron 이 죽었을 때를 위한 예비.
 #     2) mode=check: 현재 토큰의 만료까지 남은 시간(JWT exp)과 실제 조회 성공 여부를 보고,
 #        남은 시간이 MIN_LEFT_HOURS 미만이거나 조회가 실패할 때만 새로 발급한다.
 #     3) KIS 는 6시간 안에 다시 요청하면 같은 토큰을 돌려주므로, 중복 실행돼도 토큰이 늘어나지 않는다.

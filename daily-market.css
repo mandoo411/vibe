@@ -3588,3 +3588,6 @@ button.dm-date-picker__cell:hover {
     border-color: rgba(255, 255, 255, 0.09);
   }
 }
+
+/* 준비중·휴장일: 콘텐츠 탭만 숨기고 날짜 버튼은 유지 */
+.page--daily-market #dm-tabs-row .rt-tab[hidden] { display: none !important; }

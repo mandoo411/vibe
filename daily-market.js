@@ -1254,7 +1254,11 @@
   function syncTabChromeVisibility(ymd) {
     const y = ymd || state.selected;
     const ready = isPageContentReady(y);
-    if (els.dmTabsRow) els.dmTabsRow.hidden = !ready;
+    // 준비중·휴장이어도 날짜 버튼은 남겨서 이전 날짜로 이동할 수 있게 한다 — 콘텐츠 탭만 숨김
+    if (els.dmTabsRow) els.dmTabsRow.hidden = false;
+    document.querySelectorAll("#dm-tabs-row [data-dm-tab]").forEach((btn) => {
+      btn.hidden = !ready;
+    });
     if (els.dmTabPanels) els.dmTabPanels.hidden = !ready;
     if (els.dmPreparing) {
       els.dmPreparing.hidden = ready;

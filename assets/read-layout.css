@@ -285,3 +285,44 @@
   html[lang] body .tm-main > .page:has(> #ai-stock-analysis) .airp-item__ret,
   html[lang] body .tm-main > .page:has(> #ai-stock-analysis) .mpos__headline { font-size: 15.5px !important; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-03 본문 좌우폭 통일 — 기준은 종가시그널(시우 요청)
+   종가시그널: 바깥 폭 --rd-max(1640px), 안쪽 여백 --tm-gutter(1600px 이상 32px, 미만 24px, 배율 적용) → 1920px 화면에서 카드가 166~1733px.
+   여기에 맞춘다: 글로벌랭킹(화면 끝까지 퍼져 있었다) · 다이버전스(1200px로 좁았다) ·
+   마감시황(안쪽 여백이 없어 양옆 36px씩 넓었다) · 브리핑(본문이 880px로 좁았다) · 매매시그널·AI종목분석(여백 4px 차이).
+   1200px 미만·모바일은 그대로.
+   ════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  html[lang] body .tm-main > .page:has(> .world-panel--ranking),
+  html[lang] body .tm-main > .page:has(> .hd-wrap) {
+    max-width: var(--rd-max) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: calc(var(--tm-gutter, 32px) * var(--rd-z)) !important;
+    padding-right: calc(var(--tm-gutter, 32px) * var(--rd-z)) !important;
+    box-sizing: border-box;
+  }
+  html[lang] body .tm-main > .page:has(> .world-panel--ranking) > #world-summary-strip,
+  html[lang] body .tm-main > .page:has(> .world-panel--ranking) > .world-panel {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  html[lang] body .tm-main > .page:has(> .hd-wrap) > .hd-wrap {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  html[lang] body .tm-main > .page.page--daily-market {
+    padding-left: var(--tm-gutter, 32px) !important;
+    padding-right: var(--tm-gutter, 32px) !important;
+  }
+  html[lang] body #bfx-deck .bq-max { max-width: none !important; }
+  html[lang] body .tm-main > .page > .ts-body,
+  html[lang] body .tm-main > .page > #ai-stock-analysis {
+    padding-left: calc(var(--tm-gutter, 32px) * var(--rd-z)) !important;
+    padding-right: calc(var(--tm-gutter, 32px) * var(--rd-z)) !important;
+  }
+}

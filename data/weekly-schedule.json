@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-12-04 19:32 KST",
-    "from": "2026-12-04",
-    "to": "2026-12-18",
-    "historyFrom": "2026-09-05",
+    "lastUpdatedKst": "2026-12-05 11:45 KST",
+    "from": "2026-12-05",
+    "to": "2026-12-19",
+    "historyFrom": "2026-09-06",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
@@ -8559,7 +8559,7 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "0.2",
       "previous": "0.4",
       "estimate": "0.3",
       "unit": "%"
@@ -8571,8 +8571,8 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
-      "previous": "3.1",
+      "actual": "3",
+      "previous": "3.2",
       "estimate": "3",
       "unit": "%"
     },
@@ -8583,7 +8583,7 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "61.8",
       "previous": "61.9",
       "estimate": "",
       "unit": "%"
@@ -8595,8 +8595,8 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
-      "previous": "165",
+      "actual": "-6",
+      "previous": "144",
       "estimate": "90",
       "unit": ""
     },
@@ -8607,7 +8607,7 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "4",
       "previous": "4.1",
       "estimate": "4.1",
       "unit": "%"
@@ -8619,7 +8619,7 @@
       "time": "00:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "55.7",
       "previous": "51",
       "estimate": "53",
       "unit": ""
@@ -8631,7 +8631,7 @@
       "time": "04:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "127",
       "previous": "127",
       "estimate": "",
       "unit": ""
@@ -8777,7 +8777,7 @@
       "importance": 3,
       "actual": "",
       "previous": "1.9",
-      "estimate": "",
+      "estimate": "-1.6",
       "unit": "%"
     },
     {
@@ -8801,7 +8801,7 @@
       "importance": 3,
       "actual": "",
       "previous": "-105",
-      "estimate": "",
+      "estimate": "-119.3",
       "unit": "$"
     },
     {
@@ -8957,7 +8957,7 @@
       "importance": 3,
       "actual": "",
       "previous": "3.75",
-      "estimate": "",
+      "estimate": "3.65",
       "unit": ""
     },
     {
@@ -9089,7 +9089,7 @@
       "importance": 3,
       "actual": "",
       "previous": "2.6",
-      "estimate": "2.7",
+      "estimate": "2.9",
       "unit": "%"
     },
     {
@@ -9101,7 +9101,7 @@
       "importance": 3,
       "actual": "",
       "previous": "0.4",
-      "estimate": "0",
+      "estimate": "-0.1",
       "unit": "%"
     },
     {
@@ -9137,7 +9137,7 @@
       "importance": 3,
       "actual": "",
       "previous": "337.511",
-      "estimate": "",
+      "estimate": "335.958",
       "unit": ""
     },
     {
@@ -9149,7 +9149,7 @@
       "importance": 3,
       "actual": "",
       "previous": "3.7",
-      "estimate": "3.9",
+      "estimate": "3.7",
       "unit": "%"
     },
     {
@@ -9209,7 +9209,7 @@
       "importance": 3,
       "actual": "",
       "previous": "181",
-      "estimate": "",
+      "estimate": "190",
       "unit": ""
     },
     {
@@ -9293,85 +9293,34 @@
       "code": ""
     }
   ],
-  "krEarnings": [
-    {
-      "date": "2026-12-01",
-      "name": "기아",
-      "sector": "",
-      "code": "000270",
-      "epsEstimate": "",
-      "previousQuarter": "",
-      "reportName": "영업(잠정)실적(공정공시)",
-      "confirmed": true,
-      "source": "dart"
-    },
-    {
-      "date": "2026-12-01",
-      "name": "현대차",
-      "sector": "",
-      "code": "005380",
-      "epsEstimate": "",
-      "previousQuarter": "",
-      "reportName": "영업(잠정)실적(공정공시)",
-      "confirmed": true,
-      "source": "dart"
-    }
-  ],
+  "krEarnings": [],
   "eventAnalysis": [
     {
       "type": "macro",
-      "date": "2026-12-04",
-      "title": "ISM 서비스 PMI",
-      "expected": "예측 54.5 / 이전 54.5",
-      "why": "서비스 부문 경기가 어떻게 변화하고 있는지 확인하는 중요한 지표입니다. 시장은 경기 회복세를 반영하고 있습니다.",
-      "bull": "지표가 예상보다 높게 나오면, 주식 시장이 긍정적으로 반응하며 주요 지수가 상승할 것입니다.",
-      "bear": "지표가 예상보다 낮게 나오면, 경기 둔화 우려로 인해 주식 시장이 하락할 가능성이 큽니다.",
+      "date": "2026-12-05",
+      "title": "미시간 소비자 신뢰지수 (MCSI)",
+      "expected": "예측 53 / 이전 51",
+      "why": "소비자 신뢰는 경제 성장의 중요한 지표로, 최근 경제 상황에 대한 소비자들의 인식을 반영합니다.",
+      "bull": "신뢰지수가 상승하면 소비자 지출 증가로 이어져 주식 시장이 긍정적으로 반응할 것입니다.",
+      "bear": "신뢰지수가 하락하면 소비자 지출 감소가 우려되어 주식 시장에 부정적인 영향을 미칠 것입니다.",
       "watch": [
-        "S&P 500",
-        "서비스업",
-        "소비자 신뢰지수"
+        "소비자물가지수",
+        "소비자 지출",
+        "S&P 500"
       ]
     },
     {
       "type": "macro",
-      "date": "2026-12-04",
-      "title": "내구재 주문 (운송 제외)",
-      "expected": "이전 0.5%",
-      "why": "기업의 투자 의향을 나타내는 지표로, 경제 성장의 선행 지표로 주목받고 있습니다.",
-      "bull": "지표가 개선되면, 제조업체 주가가 상승하며 경제 회복 기대감이 커질 것입니다.",
-      "bear": "지표가 부진할 경우, 제조업체의 실적에 부정적인 영향을 미치며 관련 주가가 하락할 것입니다.",
+      "date": "2026-12-08",
+      "title": "뉴욕 연방은행 소비자 기대지수 (NY Fed CE)",
+      "previous": "3.9%",
+      "why": "소비자 기대지수는 향후 경제 상황에 대한 소비자들의 전망을 나타내며, 인플레이션 기대를 반영합니다.",
+      "bull": "기대치가 상승하면 금리 인상 우려가 커져 달러 강세와 채권 금리 상승을 유도할 것입니다.",
+      "bear": "기대치가 하락하면 금리 인상 우려가 줄어들어 달러 약세와 주식 시장 상승을 촉진할 수 있습니다.",
       "watch": [
-        "제조업",
-        "산업생산지수",
-        "금리"
-      ]
-    },
-    {
-      "type": "macro",
-      "date": "2026-12-04",
-      "title": "공장 주문",
-      "expected": "예측 0.4% / 이전 2%",
-      "why": "제조업체의 주문 상황을 보여주는 지표로, 경제의 전반적인 건강성을 평가하는 데 중요합니다.",
-      "bull": "예상보다 높은 수치가 나오면, 제조업체 주가가 상승하고 경제 성장 기대감이 높아질 것입니다.",
-      "bear": "예상보다 낮은 수치가 발표되면, 경기 둔화 우려로 인해 관련 주가가 하락할 것입니다.",
-      "watch": [
-        "제조업",
-        "소비자 물가 지수",
-        "금리"
-      ]
-    },
-    {
-      "type": "macro",
-      "date": "2026-12-04",
-      "title": "평균 시급 (MoM)",
-      "expected": "예측 0.3% / 이전 0.4%",
-      "why": "임금 상승률이 소비자 지출에 미치는 영향을 파악하기 위해 중요합니다. 시장은 인플레이션 압력을 주목하고 있습니다.",
-      "bull": "예상보다 높은 수치가 나오면, 소비자 지출 증가로 이어져 주식 시장이 상승할 것입니다.",
-      "bear": "예상보다 낮은 수치가 발표되면, 소비자 지출 감소 우려로 인해 주식 시장이 하락할 것입니다.",
-      "watch": [
-        "소비자 물가 지수",
-        "금리",
-        "소비자 신뢰지수"
+        "소비자물가지수",
+        "미국 금리",
+        "달러 인덱스"
       ]
     }
   ]

@@ -214,12 +214,13 @@ async function fetchInvestorMarket(marketKey) {
       "/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market",
       "FHPTJ04040000",
       {
-        FID_COND_MRKT_DIV_CODE: "J",
-        FID_INPUT_ISCD: "0001",
+        // 2026-12-07: 한투 공식 형식(U / 0001·1001 / KSP·KSQ)으로 — "J"+빈칸은 이날부터 거절됨
+        FID_COND_MRKT_DIV_CODE: "U",
+        FID_INPUT_ISCD: isKosdaq ? "1001" : "0001",
         FID_INPUT_DATE_1: ymd,
         FID_INPUT_DATE_2: ymd,
         FID_INPUT_ISCD_1: isKosdaq ? "KSQ" : "KSP",
-        FID_INPUT_ISCD_2: "",
+        FID_INPUT_ISCD_2: isKosdaq ? "1001" : "0001",
       },
       { custtype: "P" }
     );

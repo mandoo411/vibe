@@ -37,7 +37,13 @@ const OUT_PATH = path.join(ROOT, "data", "dart-financial-ratios.json");
 const DART_BASE = "https://opendart.fss.or.kr/api/fnlttSinglAcnt.json";
 const REPRT_ANNUAL = "11011";
 const FETCH_TIMEOUT_MS = 15000;
-const CONCURRENCY = 6;
+// 2026-12-07: 6개 동시 요청으로는 매번 800~900번째 종목쯤에서 DART가 응답을 끊었다
+// (11/8·11/22·11/29·12/6 실패, 수집 600개 남짓에서 멈춤). 동시 3개 + 요청 간격 + 막히면 쉬었다 재시도.
+const CONCURRENCY = 3;
+const REQUEST_GAP_MS = 250;
+const BLOCK_STREAK = 12; // 연속 이만큼 '이상한 실패'(네트워크·HTTP·모르는 상태코드)면 차단으로 본다
+const BLOCK_PAUSE_MS = 90_000;
+const MAX_PAUSES = 6;
 
 const args = process.argv.slice(2);
 const argVal = (name) => {
@@ -90,7 +96,13 @@ function parseAmount(raw) {
   return neg ? -n : n;
 }
 
-async function dartFetch(corpCode, year) {
+const failStats = {};
+let badStreak = 0;
+let pauses = 0;
+let pausing = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function dartFetchOnce(corpCode, year) {
   const url = new URL(DART_BASE);
   url.searchParams.set("crtfc_key", API_KEY);
   url.searchParams.set("corp_code", corpCode);
@@ -102,18 +114,43 @@ async function dartFetch(corpCode, year) {
       headers: { accept: "application/json", "user-agent": "TotalMoneyAI/1.0" },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
-  } catch {
-    return { list: null, rateLimited: false };
+  } catch (e) {
+    return { list: null, rateLimited: false, odd: "network:" + (e?.name || "error") };
   }
-  if (!res.ok) return { list: null, rateLimited: res.status === 429 };
+  if (!res.ok) return { list: null, rateLimited: res.status === 429, odd: "http:" + res.status };
   const json = await res.json().catch(() => null);
   // "000"=정상, "013"=조회 데이터 없음(미제출), "020"=일일 한도 초과
-  if (!json) return { list: null, rateLimited: false };
+  if (!json) return { list: null, rateLimited: false, odd: "not-json" };
   if (json.status === "020") return { list: null, rateLimited: true };
-  if (json.status !== "000" || !Array.isArray(json.list) || !json.list.length) {
-    return { list: null, rateLimited: false };
-  }
+  if (json.status === "013") return { list: null, rateLimited: false };
+  if (json.status !== "000") return { list: null, rateLimited: false, odd: "status:" + json.status };
+  if (!Array.isArray(json.list) || !json.list.length) return { list: null, rateLimited: false };
   return { list: json.list, rateLimited: false };
+}
+
+/** 차단으로 보이면 잠깐 쉬었다가 같은 요청을 다시 한다(종목을 건너뛰지 않는다). */
+async function dartFetch(corpCode, year) {
+  for (;;) {
+    if (pausing) await pausing;
+    await sleep(REQUEST_GAP_MS);
+    const r = await dartFetchOnce(corpCode, year);
+    if (!r.odd) {
+      badStreak = 0;
+      return r;
+    }
+    failStats[r.odd] = (failStats[r.odd] || 0) + 1;
+    badStreak += 1;
+    if (badStreak < BLOCK_STREAK) return r;
+    if (pauses >= MAX_PAUSES) return r;
+    if (!pausing) {
+      pauses += 1;
+      console.warn(`  DART 응답 이상 ${badStreak}회 연속(${r.odd}) — ${BLOCK_PAUSE_MS / 1000}초 쉬고 재시도 (${pauses}/${MAX_PAUSES})`);
+      pausing = sleep(BLOCK_PAUSE_MS).then(() => {
+        badStreak = 0;
+        pausing = null;
+      });
+    }
+  }
 }
 
 /** 연결(CFS)이 있으면 연결, 없으면 개별(OFS). 섞지 않는다. */
@@ -220,6 +257,8 @@ async function main() {
     },
     CONCURRENCY
   );
+
+  if (Object.keys(failStats).length) console.log("DART 이상 응답 집계:", JSON.stringify(failStats), "· 쉬기", pauses, "회");
 
   if (rateLimitHit) {
     console.error("::error::DART 일일 호출 한도 초과 — 기존 파일을 건드리지 않고 종료합니다.");

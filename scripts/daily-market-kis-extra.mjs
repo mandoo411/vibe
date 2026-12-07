@@ -141,40 +141,68 @@ function hasInvestorAmounts(result) {
   return [result.foreign, result.institution, result.retail].some((v) => v != null);
 }
 
+// 2026-12-07: KIS가 이날부터 FID_COND_MRKT_DIV_CODE="J" + 빈 ISCD_1/ISCD_2 요청을
+// "INVALID FID_COND_MRKT_DIV_CODE"로 거절했다(이전엔 통과) → 마감시황 수급이 통째로 빠졌다.
+// 한투 공식 예제(open-trading-api inquire_investor_daily_by_market): U / 0001 / KSP / 0001.
+// 공식 형식을 먼저 쓰고, 혹시 또 바뀌면 예전 형식으로 한 번 더 시도한다.
+function investorFlowParamSets(marketCode) {
+  const iscd1 = marketCode === "1001" ? "KSQ" : "KSP";
+  return [
+    { FID_COND_MRKT_DIV_CODE: "U", FID_INPUT_ISCD: marketCode, FID_INPUT_ISCD_1: iscd1, FID_INPUT_ISCD_2: marketCode },
+    { FID_COND_MRKT_DIV_CODE: "J", FID_INPUT_ISCD: marketCode, FID_INPUT_ISCD_1: iscd1, FID_INPUT_ISCD_2: "" },
+  ];
+}
+
 async function requestInvestorFlowDay({ baseUrl, token, appKey, appSecret, ymd, marketCode, marketLabel }) {
   const ymdCompact = String(ymd).replace(/-/g, "");
-  const url = new URL(`${baseUrl}/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market`);
-  url.searchParams.set("FID_COND_MRKT_DIV_CODE", "J");
-  url.searchParams.set("FID_INPUT_ISCD", marketCode);
-  url.searchParams.set("FID_INPUT_DATE_1", ymdCompact);
-  url.searchParams.set("FID_INPUT_DATE_2", ymdCompact);
-  url.searchParams.set("FID_INPUT_ISCD_2", "");
+  let lastErr;
+  for (const params of investorFlowParamSets(marketCode)) {
+    const url = new URL(`${baseUrl}/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market`);
+    url.searchParams.set("FID_COND_MRKT_DIV_CODE", params.FID_COND_MRKT_DIV_CODE);
+    url.searchParams.set("FID_INPUT_ISCD", params.FID_INPUT_ISCD);
+    url.searchParams.set("FID_INPUT_DATE_1", ymdCompact);
+    url.searchParams.set("FID_INPUT_ISCD_1", params.FID_INPUT_ISCD_1);
+    url.searchParams.set("FID_INPUT_DATE_2", ymdCompact);
+    url.searchParams.set("FID_INPUT_ISCD_2", params.FID_INPUT_ISCD_2);
 
-  const res = await fetch(url.toString(), {
-    method: "GET",
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      authorization: `Bearer ${token}`,
-      appkey: appKey,
-      appsecret: appSecret,
-      tr_id: "FHPTJ04040000",
-      custtype: "P",
-    },
-  });
-  const text = await res.text();
-  let json;
-  try {
-    json = JSON.parse(text);
-  } catch {
-    console.error("[수급API] 실패:", marketLabel, res.status, "invalid JSON");
-    throw new Error(`KIS invalid JSON (FHPTJ04040000)`);
+    const res = await fetch(url.toString(), {
+      method: "GET",
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        authorization: `Bearer ${token}`,
+        appkey: appKey,
+        appsecret: appSecret,
+        tr_id: "FHPTJ04040000",
+        custtype: "P",
+      },
+    });
+    const text = await res.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      console.error("[수급API] 실패:", marketLabel, params.FID_COND_MRKT_DIV_CODE, res.status, "invalid JSON");
+      lastErr = new Error(`KIS invalid JSON (FHPTJ04040000)`);
+      continue;
+    }
+    if (!res.ok || (json.rt_cd && json.rt_cd !== "0")) {
+      console.error("[수급API] 실패:", marketLabel, params.FID_COND_MRKT_DIV_CODE, res.status, json?.msg1 || json?.msg_cd || "");
+      lastErr = new Error(`KIS rt_cd=${json.rt_cd} (${marketLabel}) ${json.msg1 || ""}`);
+      continue;
+    }
+    const rows = Array.isArray(json.output) ? json.output : json.output ? [json.output] : [];
+    // 여러 날이 오면 요청한 날짜 줄만 쓴다. 날짜가 적힌 줄이 있는데 그날이 없으면 다른 날 값을 오늘 것으로 쓰지 않는다.
+    const dated = rows.filter((r) => r && (r.stck_bsop_date || r.STCK_BSOP_DATE));
+    const row = dated.length
+      ? dated.find((r) => String(r.stck_bsop_date || r.STCK_BSOP_DATE) === ymdCompact)
+      : rows[0];
+    if (!row) {
+      lastErr = new Error(`[수급API] ${marketLabel} ${ymdCompact} 행 없음 (수신 ${rows.length}행)`);
+      continue;
+    }
+    return parseInvestorFlowRow(row, marketLabel);
   }
-  if (!res.ok || (json.rt_cd && json.rt_cd !== "0")) {
-    console.error("[수급API] 실패:", marketLabel, res.status, json?.msg1 || json?.msg_cd || "");
-    throw new Error(`KIS rt_cd=${json.rt_cd} (${marketLabel}) ${json.msg1 || ""}`);
-  }
-  const row = Array.isArray(json.output) ? json.output[0] : json.output;
-  return parseInvestorFlowRow(row, marketLabel);
+  throw lastErr || new Error(`[수급API] ${marketLabel} 데이터 없음`);
 }
 
 async function kisGet(url, trId, token, appKey, appSecret) {

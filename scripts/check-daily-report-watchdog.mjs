@@ -76,14 +76,23 @@ async function sendAlert(text) {
     throw new Error("TELEGRAM_TOKEN 또는 chat id(TELEGRAM_ADMIN_CHAT_ID/TELEGRAM_CHANNEL_ID) 미설정");
   }
   const url = "https://api.telegram.org/bot" + token + "/sendMessage";
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text, parse_mode: "Markdown", disable_web_page_preview: true }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    throw new Error("Telegram sendMessage 실패: " + (data.description || res.statusText));
+  const post = async (body) => {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.ok, description: data.description || res.statusText };
+  };
+  // 2026-12-07: 누락 항목 이름 "investor_trend"의 밑줄(_)을 Markdown이 기울임 시작으로 읽어
+  // "can't parse entities"로 알림 자체가 실패했다 → 서식 오류면 서식 없이 한 번 더 보낸다.
+  let r = await post({ chat_id: chatId, text, parse_mode: "Markdown", disable_web_page_preview: true });
+  if (!r.ok && /parse entities/i.test(r.description)) {
+    r = await post({ chat_id: chatId, text: text.replace(/[*`]/g, ""), disable_web_page_preview: true });
+  }
+  if (!r.ok) {
+    throw new Error("Telegram sendMessage 실패: " + r.description);
   }
 }
 
@@ -172,7 +181,7 @@ async function main() {
     head,
     "",
     "날짜: " + today + " (거래일)",
-    "누락: " + miss.join(", "),
+    "누락: " + miss.join(", ").replace(/_/g, "\\_"),
     "",
     "거래대금·등락률 순위는 수집됐지만,",
     "마감 리포트(지수·총평·수급·특징주)가 반영되지 않았습니다.",

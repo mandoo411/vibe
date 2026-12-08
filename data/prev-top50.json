@@ -1,6 +1,407 @@
 {
-  "savedAt": "2026-12-07T20:09:35.408Z",
-  "sessionYmd": "20261208",
+  "savedAt": "2026-12-08T19:00:35.647Z",
+  "sessionYmd": "20261209",
   "source": "GitHub Actions — fluctuation FHPST01700000 (코스피·코스닥 통합 상승률 TOP50)",
-  "stocks": []
+  "stocks": [
+    {
+      "rank": 1,
+      "code": "001527",
+      "name": "동양2우B",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 71.9
+    },
+    {
+      "rank": 2,
+      "code": "354200",
+      "name": "엔젠바이오",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.99
+    },
+    {
+      "rank": 3,
+      "code": "438700",
+      "name": "버넥트",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.98
+    },
+    {
+      "rank": 4,
+      "code": "067920",
+      "name": "이글루",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.96
+    },
+    {
+      "rank": 5,
+      "code": "402030",
+      "name": "코난테크놀로지",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.96
+    },
+    {
+      "rank": 6,
+      "code": "0035S0",
+      "name": "빅웨이브로보틱스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.95
+    },
+    {
+      "rank": 7,
+      "code": "443670",
+      "name": "에스피소프트",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.95
+    },
+    {
+      "rank": 8,
+      "code": "465480",
+      "name": "인스피언",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.95
+    },
+    {
+      "rank": 9,
+      "code": "304100",
+      "name": "솔트룩스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.94
+    },
+    {
+      "rank": 10,
+      "code": "465770",
+      "name": "STX그린로지스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 29.84
+    },
+    {
+      "rank": 11,
+      "code": "042000",
+      "name": "카페24",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 29.77
+    },
+    {
+      "rank": 12,
+      "code": "092200",
+      "name": "디아이씨",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 26.85
+    },
+    {
+      "rank": 13,
+      "code": "290270",
+      "name": "휴네시온",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 23.76
+    },
+    {
+      "rank": 14,
+      "code": "471800",
+      "name": "에이엘로봇",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 22.65
+    },
+    {
+      "rank": 15,
+      "code": "281740",
+      "name": "레이크머티리얼즈",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 21.55
+    },
+    {
+      "rank": 16,
+      "code": "457190",
+      "name": "이수스페셜티케미컬",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 20.36
+    },
+    {
+      "rank": 17,
+      "code": "065770",
+      "name": "CS",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 19.25
+    },
+    {
+      "rank": 18,
+      "code": "288180",
+      "name": "케이피항공산업",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 18.54
+    },
+    {
+      "rank": 19,
+      "code": "007860",
+      "name": "서연",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 18.18
+    },
+    {
+      "rank": 20,
+      "code": "340360",
+      "name": "다보링크",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 17.82
+    },
+    {
+      "rank": 21,
+      "code": "309930",
+      "name": "온길 넥스트",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 17.69
+    },
+    {
+      "rank": 22,
+      "code": "027050",
+      "name": "코리아나",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 17.42
+    },
+    {
+      "rank": 23,
+      "code": "170790",
+      "name": "파이오링크",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 17.13
+    },
+    {
+      "rank": 24,
+      "code": "230240",
+      "name": "에치에프알",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 16.6
+    },
+    {
+      "rank": 25,
+      "code": "096250",
+      "name": "와이즈넛",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 16.41
+    },
+    {
+      "rank": 26,
+      "code": "303030",
+      "name": "지니틱스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 16
+    },
+    {
+      "rank": 27,
+      "code": "005010",
+      "name": "휴스틸",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 15.98
+    },
+    {
+      "rank": 28,
+      "code": "007700",
+      "name": "F&F홀딩스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 15.51
+    },
+    {
+      "rank": 29,
+      "code": "0015S0",
+      "name": "페스카로",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 15.16
+    },
+    {
+      "rank": 30,
+      "code": "108860",
+      "name": "셀바스AI",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 15.09
+    },
+    {
+      "rank": 31,
+      "code": "159010",
+      "name": "아스플로",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 14.91
+    },
+    {
+      "rank": 32,
+      "code": "218410",
+      "name": "RFHIC",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 14.79
+    },
+    {
+      "rank": 33,
+      "code": "494120",
+      "name": "큐리오시스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 14.78
+    },
+    {
+      "rank": 34,
+      "code": "004020",
+      "name": "현대제철",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 14.39
+    },
+    {
+      "rank": 35,
+      "code": "0011A0",
+      "name": "액스비스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 13.48
+    },
+    {
+      "rank": 36,
+      "code": "044480",
+      "name": "빌리언스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 13.29
+    },
+    {
+      "rank": 37,
+      "code": "475960",
+      "name": "토모큐브",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 13.1
+    },
+    {
+      "rank": 38,
+      "code": "469750",
+      "name": "아이비젼웍스",
+      "market": "KOSDAQ",
+      "tvBoard": "KOSDAQ",
+      "prevDayChangePct": 12.83
+    },
+    {
+      "rank": 39,
+      "code": "003030",
+      "name": "세아제강지주",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 12.81
+    },
+    {
+      "rank": 40,
+      "code": "001720",
+      "name": "신영증권",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 11.73
+    },
+    {
+      "rank": 41,
+      "code": "002380",
+      "name": "KCC",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 11.63
+    },
+    {
+      "rank": 42,
+      "code": "005440",
+      "name": "현대지에프홀딩스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 11.01
+    },
+    {
+      "rank": 43,
+      "code": "006840",
+      "name": "AK홀딩스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.87
+    },
+    {
+      "rank": 44,
+      "code": "267250",
+      "name": "HD현대",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.46
+    },
+    {
+      "rank": 45,
+      "code": "006110",
+      "name": "삼아알미늄",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.42
+    },
+    {
+      "rank": 46,
+      "code": "001800",
+      "name": "오리온홀딩스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.37
+    },
+    {
+      "rank": 47,
+      "code": "036530",
+      "name": "SNT홀딩스",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.24
+    },
+    {
+      "rank": 48,
+      "code": "066970",
+      "name": "엘앤에프",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10.04
+    },
+    {
+      "rank": 49,
+      "code": "011500",
+      "name": "한농화성",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 10
+    },
+    {
+      "rank": 50,
+      "code": "002710",
+      "name": "TCC스틸",
+      "market": "KOSPI",
+      "tvBoard": "KOSPI",
+      "prevDayChangePct": 9.85
+    }
+  ]
 }

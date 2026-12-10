@@ -98,6 +98,13 @@ jobs:
           done
           exit 1
 
+      # 2026-12-10: 투자자별 수급(외국인·기관·개인)을 KIS 집계로 채운다 → 16:15 마감시황 예약작업이 이 값을 그대로 쓴다.
+      # 같은 날 수급을 마감시황·브리핑이 서로 다른 기사 숫자로 적던 문제를 막기 위한 단일 출처. 실패해도 동기화는 계속.
+      - name: Sync investor flow (KIS, 잠정)
+        if: steps.krx.outputs.open == 'true'
+        continue-on-error: true
+        run: node --env-file=.env scripts/sync-investor-flow.mjs --status=provisional
+
       - name: Commit updated daily market data
         if: steps.krx.outputs.open == 'true'
         run: |

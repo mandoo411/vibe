@@ -153,7 +153,7 @@ function investorFlowParamSets(marketCode) {
   ];
 }
 
-async function requestInvestorFlowDay({ baseUrl, token, appKey, appSecret, ymd, marketCode, marketLabel }) {
+export async function requestInvestorFlowDay({ baseUrl, token, appKey, appSecret, ymd, marketCode, marketLabel }) {
   const ymdCompact = String(ymd).replace(/-/g, "");
   let lastErr;
   for (const params of investorFlowParamSets(marketCode)) {

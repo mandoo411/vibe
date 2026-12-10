@@ -1618,6 +1618,15 @@
     </div>`;
   }
 
+  // 2026-12-10: 수급 숫자의 집계 기준(KIS 잠정/확정)을 표시한다. 마감시황·브리핑이 같은 값을 쓴다.
+  function dmxFlowBasis(day) {
+    const m = day && day.investorFlowMeta;
+    if (!m || m.source !== "KIS") return "";
+    return m.status === "final"
+      ? "한국투자증권 집계(다음 날 재확인 값). "
+      : "한국투자증권 집계, 장 마감 직후 잠정치 — 다음 날 아침 재확인 후 바뀔 수 있습니다. ";
+  }
+
   function dmxRenderSupply(day, sec) {
     const t = day && day.investor_trend;
     const groups = [];
@@ -1653,7 +1662,7 @@
     if (!groups.length && !comment) return "";
     return `<section class="dmx-block">
       <h4 class="dmx-block__title">투자자별 매매 동향</h4>
-      ${groups.length ? `<div class="dmx-supply">${groups.join("")}</div><p class="dmx-note">코스피·코스닥 막대는 같은 기준으로 그려 서로 크기를 직접 비교할 수 있습니다.</p>` : ""}
+      ${groups.length ? `<div class="dmx-supply">${groups.join("")}</div><p class="dmx-note">${escapeHtml(dmxFlowBasis(day))}코스피·코스닥 막대는 같은 기준으로 그려 서로 크기를 직접 비교할 수 있습니다.</p>` : ""}
       ${comment ? `<p class="dmx-callout">${escapeHtml(comment)}</p>` : ""}
     </section>`;
   }

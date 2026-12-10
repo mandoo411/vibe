@@ -68,17 +68,27 @@ jobs:
           done
           exit 1
 
+      # 2026-12-10: 전 거래일 수급을 KIS에서 다시 받아 "확정"으로 바꾼다. 브리핑 예약작업(08:00)은
+      # data/daily-market.json의 이 값을 그대로 옮겨 쓴다(마감시황과 같은 숫자). 실패해도 브리핑 수집은 계속.
+      - name: Confirm previous day investor flow (KIS, 확정)
+        continue-on-error: true
+        env:
+          KIS_ACCESS_TOKEN: ${{ env.KIS_ACCESS_TOKEN_GUARD || secrets.KIS_ACCESS_TOKEN }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: node scripts/sync-investor-flow.mjs --prev --status=final
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/morning-briefing.json; then
+          if git diff --quiet -- data/morning-briefing.json data/daily-market.json data/daily data/briefing; then
             echo "::notice::No data change, skipping commit"
             exit 0
           fi
           STAMP=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M %Z')
-          git add data/morning-briefing.json
+          git add data/morning-briefing.json data/daily-market.json data/daily data/briefing
           git commit -m "chore(data): briefing numeric data ${STAMP}"
           git pull --rebase origin main
           git push

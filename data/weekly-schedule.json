@@ -1,85 +1,13 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-12-13 17:59 KST",
-    "from": "2026-12-13",
-    "to": "2026-12-27",
-    "historyFrom": "2026-09-14",
+    "lastUpdatedKst": "2026-12-14 18:19 KST",
+    "from": "2026-12-14",
+    "to": "2026-12-28",
+    "historyFrom": "2026-09-15",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
-    {
-      "date": "2026-09-15",
-      "event": "3-Month Bill Auction Allotted at High",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "13.86",
-      "previous": "20.33",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-15",
-      "event": "3-Month Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.64",
-      "previous": "2.61",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-15",
-      "event": "3-Month Bill Auction Total Accepted",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "",
-      "estimate": "",
-      "unit": "$"
-    },
-    {
-      "date": "2026-09-15",
-      "event": "6-Month Bill Auction Allotted at High",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "82.5",
-      "previous": "79.1",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-15",
-      "event": "6-Month Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.74",
-      "previous": "2.88",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-15",
-      "event": "6-Month Bill Auction Total Accepted",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "86.0532",
-      "previous": "85.069",
-      "estimate": "",
-      "unit": "$"
-    },
     {
       "date": "2026-09-15",
       "event": "Broad Money",
@@ -9046,6 +8974,30 @@
     },
     {
       "date": "2026-12-17",
+      "event": "EIA Ethanol Production",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "1170",
+      "previous": "1170",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-17",
+      "event": "EIA Ethanol Stocks",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "23992",
+      "previous": "23992",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-17",
       "event": "EIA Crude Oil Stocks Change",
       "country": "US",
       "time": "00:30",
@@ -9295,6 +9247,42 @@
       "previous": "51.5",
       "estimate": "55.8",
       "unit": ""
+    },
+    {
+      "date": "2026-12-19",
+      "event": "Baker Hughes Gas Rig Count",
+      "country": "US",
+      "time": "04:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "126",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-21",
+      "event": "Chicago Fed National Activity Index",
+      "country": "US",
+      "time": "22:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "-0.06",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-22",
+      "event": "3-Month Bill Auction Allotted at High",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "87.67",
+      "estimate": "",
+      "unit": "%"
     }
   ],
   "krIPO": [
@@ -9342,6 +9330,15 @@
       "offeringPrice": 11500,
       "url": "https://www.38.co.kr/html/fund/?o=v&no=2362",
       "code": ""
+    },
+    {
+      "date": "2026-12-24",
+      "name": "제논",
+      "market": "코스닥",
+      "sector": "",
+      "offeringPrice": 8000,
+      "url": "https://www.38.co.kr/html/fund/?o=v&no=2341",
+      "code": ""
     }
   ],
   "krEarnings": [],
@@ -9351,12 +9348,12 @@
       "date": "2026-12-15",
       "title": "광의통화",
       "expected": "이전 6394조원",
-      "why": "이번 발표는 한국 경제의 유동성을 가늠하는 중요한 지표로, 통화정책 방향에 영향을 미칠 수 있습니다.",
-      "bull": "수치가 예상보다 높게 나올 경우, 원화 강세와 함께 주식시장도 긍정적으로 반응할 것입니다.",
-      "bear": "예상보다 낮은 수치가 발표되면, 금리가 상승하고 주식시장은 하락세를 보일 가능성이 큽니다.",
+      "why": "이번 발표는 통화 공급의 변화를 확인하기 위한 것으로, 경제 성장에 미치는 영향을 분석할 수 있다.",
+      "bull": "예상보다 높은 수치가 발표되면 주식 시장이 긍정적으로 반응하며, 특히 금융주가 상승할 가능성이 크다.",
+      "bear": "예상보다 낮은 수치가 나오면 통화 긴축 우려가 커져 주식 시장이 하락하고, 특히 소비 관련 업종이 부진할 것이다.",
       "watch": [
-        "소비자물가",
-        "수출입",
+        "금리",
+        "소비자물가지수",
         "KOSPI"
       ]
     },
@@ -9364,28 +9361,14 @@
       "type": "macro",
       "date": "2026-12-15",
       "title": "3개월물 입찰",
-      "expected": "이전 87.67%",
-      "why": "미국의 단기 금리 동향을 파악하는 데 중요한 지표로, 글로벌 자금 흐름에 영향을 미칠 수 있습니다.",
-      "bull": "입찰 결과가 긍정적일 경우, 달러 강세와 함께 한국 주식시장에 부정적인 영향을 미칠 수 있습니다.",
-      "bear": "입찰 결과가 부진할 경우, 금리가 하락하고 원화가 강세를 보이며 주식시장에 긍정적인 영향을 줄 것입니다.",
+      "previous": "87.67%",
+      "why": "미국의 단기 금리 동향을 파악하는 중요한 지표로, 글로벌 금리에 영향을 미친다.",
+      "bull": "높은 입찰 수치가 나오면 달러 강세가 이어지고, 한국 원화가 약세를 보일 수 있다.",
+      "bear": "낮은 수치가 발표되면 금리 인상 우려가 줄어들어, 주식 시장이 상승할 수 있다.",
       "watch": [
-        "금리",
-        "달러환율",
+        "미국 금리",
+        "환율",
         "KOSDAQ"
-      ]
-    },
-    {
-      "type": "macro",
-      "date": "2026-12-15",
-      "title": "6개월물 입찰",
-      "expected": "이전 29.27%",
-      "why": "미국의 중기 금리 동향을 반영하는 지표로, 글로벌 경제 전망에 대한 신뢰도를 나타냅니다.",
-      "bull": "긍정적인 결과가 나올 경우, 미국 경제에 대한 신뢰가 높아져 한국 주식시장도 상승할 것입니다.",
-      "bear": "부진한 결과가 발표되면, 금리가 하락하고 원화가 강세를 보이며 주식시장은 하락할 가능성이 큽니다.",
-      "watch": [
-        "채권시장",
-        "금리",
-        "KOSPI"
       ]
     }
   ]

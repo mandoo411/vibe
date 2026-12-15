@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "rule": {
+    "basisDate": "2026-12-14",
+    "kospiClose": 5131.24,
+    "ma120": 6380.13,
+    "gapPct": -19.57,
+    "above": false,
+    "state": "방어",
+    "exposure": 0,
+    "writtenAt": "2026-12-15T07:05:31.506Z"
+  },
+  "result": {
+    "kospi": {
+      "prevClose": 5131.24,
+      "open": 5105.12,
+      "close": 5010.04,
+      "chgPct": -2.36,
+      "ocPct": -1.86
+    },
+    "dirActual": "하락",
+    "ai": null,
+    "tracks": {
+      "rule": 0,
+      "ai": null,
+      "combined": 0,
+      "kospiOC": -0.0186,
+      "kospiCC": -0.0236
+    },
+    "scoredAt": "2026-12-15T07:05:31.538Z"
+  },
+  "combined": {
+    "exposure": 0,
+    "regime": "방어"
+  }
+}

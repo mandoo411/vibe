@@ -33,6 +33,7 @@
 
     <link rel="stylesheet" href="./weekly-market.css" />
     <script src="./assets/data-url.js"></script>
+    <script src="./assets/regime-card.js?v=1"></script>
     <link rel="stylesheet" href="./typography.css?v=1" />
     <style>
       /* grid gap/border: site-shell.css .page-tm-v2 .briefing-grid */
@@ -2819,8 +2820,15 @@
         const data = BFX.data || {};
         const ai = data.aiAnalysis || {};
         /* 2026-10-21 3분 브리핑으로 축소. 예전 섹션 함수(지수 카드·시장 온도·결론 등)는 지우지 않고 호출만 뺐다 — 되돌릴 때 이 배열만 바꾸면 된다. */
+        // 2026-12-15 개편안 ③: 오늘 국면(규칙 120일선 + AI 판단) 카드를 히어로 바로 아래에 둔다.
+        const R = window.tmRegime;
+        if (R && !R.loaded && !BFX.regimeLoading) {
+          BFX.regimeLoading = true;
+          R.load().then((j) => { if (j) renderBriefingDeck(); });
+        }
         const parts = [
           bfxRenderHero(ai) ? `<div class="bq-max">${bfxRenderHero(ai)}</div>` : "",
+          R && R.loaded ? R.renderMorning(BFX.ymd || seoulYmdNow()) : "",
           bqRenderTape(),
           bqRenderIssues(ai),
           bqRenderChecksRisks(ai),

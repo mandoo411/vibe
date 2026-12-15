@@ -78,17 +78,22 @@ jobs:
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: node scripts/sync-investor-flow.mjs --prev --status=final
 
+      # 2026-12-15 개편안 ③: 오늘 국면 규칙(전 거래일 코스피 vs 120일선)을 장 시작 전에 기록 → 08:00 브리핑 예약작업이 AI 판단을 덧붙인다.
+      - name: Record regime rule (코스피 120일선)
+        continue-on-error: true
+        run: node scripts/regime.mjs rule
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/morning-briefing.json data/daily-market.json data/daily data/briefing; then
+          if git diff --quiet -- data/morning-briefing.json data/daily-market.json data/daily data/briefing data/regime-log.json && [ -z "$(git status --porcelain -- data/regime data/briefing)" ]; then
             echo "::notice::No data change, skipping commit"
             exit 0
           fi
           STAMP=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M %Z')
-          git add data/morning-briefing.json data/daily-market.json data/daily data/briefing
+          git add data/morning-briefing.json data/daily-market.json data/daily data/briefing data/regime data/regime-log.json
           git commit -m "chore(data): briefing numeric data ${STAMP}"
           git pull --rebase origin main
           git push

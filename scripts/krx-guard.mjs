@@ -31,6 +31,26 @@ let reason = force ? null : cal.closedReason(ymd);
  * schedule 이벤트일 때만: ① 최근 12시간 안에 정시(dispatch) 실행이 성공했거나 ② 지금이 --not-before 이전
  * (=자정을 넘겨 밀림)이면 open=false로 건너뛴다. 수동·pg_cron 실행에는 영향 없음. */
 const backupOf = (process.argv.find((a) => a.startsWith("--backup-of=")) || "").split("=")[1];
+/* 2026-12-15: 늦게 도착한 schedule은 무조건 건너뛴다. 12/14 16:40·19:00 백업이 다음 날 12:59·16:12에 도착해,
+ * 16:12 실행이 16:15 마감시황 작성 전에 "오늘 리포트 없음" 오경보를 보냈다(정시 실행은 정상 성공).
+ * 예정 시각(이벤트의 cron)보다 90분 넘게 밀렸으면 그 백업은 의미가 없다. */
+function scheduleDelayMin() {
+  try {
+    const ev = JSON.parse(require("node:fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+    const [m, h] = String(ev.schedule || "").trim().split(/\s+/);
+    if (!/^\d+$/.test(m) || !/^\d+$/.test(h)) return null;
+    const now = new Date();
+    const at = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), Number(h), Number(m)));
+    if (at > now) at.setUTCDate(at.getUTCDate() - 1);
+    return Math.round((now - at) / 60000);
+  } catch (_) {
+    return null;
+  }
+}
+if (!reason && backupOf && process.env.GITHUB_EVENT_NAME === "schedule") {
+  const late = scheduleDelayMin();
+  if (late != null && late > 90) reason = `백업 실행이 예정보다 ${Math.floor(late / 60)}시간 ${late % 60}분 밀림 — 생략`;
+}
 if (!reason && backupOf && process.env.GITHUB_EVENT_NAME === "schedule") {
   const nb = (process.argv.find((a) => a.startsWith("--not-before=")) || "").split("=")[1];
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false })

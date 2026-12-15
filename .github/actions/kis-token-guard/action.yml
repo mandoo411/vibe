@@ -27,6 +27,10 @@ runs:
         live=$(bash "$D/token-test.sh" "${KIS_TOKEN_IN:-}")
         echo "[kis-token-guard] left=${left}m live=${live} need>=${MIN_MIN}m"
         if [ "$live" = "ok" ] && [ "$left" -ge "$MIN_MIN" ]; then exit 0; fi
+        # 2026-12-15: 남은 시간은 충분한데 조회만 실패(네트워크·KIS 일시 장애)하면 발급하지 않는다 — 토큰 오류 코드일 때만 발급.
+        case "$live" in *EGW0012*|*oken*|*토큰*) ;; *)
+          if [ "$left" -ge "$MIN_MIN" ]; then echo "::warning::KIS 조회 실패(${live}) — 토큰 문제는 아니라서 새로 발급하지 않고 기존 토큰으로 계속"; exit 0; fi ;;
+        esac
         echo "::warning::KIS 토큰 부족(left=${left}m, live=${live}) — 이 작업에서 새로 발급"
         NEW="$(bash "$D/token-issue.sh")" || { echo "::warning::토큰 발급 실패 — 기존 토큰으로 계속"; exit 0; }
         echo "::add-mask::$NEW"

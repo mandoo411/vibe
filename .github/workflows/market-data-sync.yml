@@ -32,7 +32,7 @@ jobs:
           token: ${{ secrets.KIS_ACCESS_TOKEN }}
           app-key: ${{ secrets.KIS_APP_KEY }}
           app-secret: ${{ secrets.KIS_APP_SECRET }}
-          min-minutes: "60"
+          min-minutes: "15" # 2026-12-15: 토큰은 매일 06:50 발급 — 06:30 실행도 기존 토큰으로 충분
           github-token: ${{ github.token }}
 
       - uses: actions/setup-node@v4

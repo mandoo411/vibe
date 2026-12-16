@@ -169,6 +169,24 @@ const CHECKS = [
     },
   },
   {
+    // 2026-12-16·17: 브리핑 예약작업이 scripts/regime.mjs(미머지 PR에만 있던 파일)를 못 찾아 국면 판단을 조용히 건너뛰었다.
+    // 발행은 정상이라 아무도 몰랐다 — 이제 09시까지 오늘 판단(규칙·AI)이 없으면 알린다.
+    code: "morning-regime", area: "아침", when: "trading", from: [9, 0],
+    desc: "오늘 국면 판단 기록(규칙 07:55 GHA + AI 08:00 브리핑 예약작업, 09:00 전)",
+    run() {
+      if (!existsSync(path.resolve("scripts/regime.mjs"))) {
+        fail("regime-script-missing", "아침", "국면 판단 스크립트(scripts/regime.mjs)가 main에 없음 — 브리핑 예약작업이 판단 기록을 건너뛰고 있음");
+        return;
+      }
+      const d = readJsonSafe(`data/regime/days/${NOW.ymd}.json`);
+      const miss = [];
+      if (!d || !d.rule) miss.push("규칙(07:55 아침 수치 수집 GHA)");
+      if (!d || !d.ai) miss.push("AI 판단(08:00 브리핑 예약작업)");
+      else if (d.ai.late) miss.push("AI 판단이 09:00 이후 기록(채점 제외)");
+      if (miss.length) fail("regime-not-recorded", "아침", `오늘 국면 판단 누락: ${miss.join(", ")}`);
+    },
+  },
+  {
     code: "morning-carousel", area: "아침", when: "weekday", from: [9, 0], workflow: "instagram-carousel-morning.yml",
     desc: "인스타 아침 카드(08:03) 발행 기록",
     run() {

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-17",
+  "rule": {
+    "basisDate": "2026-12-16",
+    "kospiClose": 5039.69,
+    "ma120": 6319.56,
+    "gapPct": -20.25,
+    "above": false,
+    "state": "방어",
+    "exposure": 0,
+    "writtenAt": "2026-12-16T23:26:21.130Z"
+  },
+  "combined": {
+    "exposure": 0.3,
+    "regime": "중립"
+  },
+  "ai": {
+    "direction": "상승",
+    "rangeLow": 0.5,
+    "rangeHigh": 2.2,
+    "confidence": "보통",
+    "weight": 0,
+    "exposure": 0.6,
+    "reasons": [
+      "필라델피아반도체지수 +5.99%, EWY +3.53%로 반도체 대형주 중심의 강한 출발이 예상됩니다.",
+      "미 10년물 금리가 4.89%로 5.6bp 오르고 달러가 강해 외국인 현물 매수를 제약할 수 있습니다.",
+      "18일 새벽 마이크론 실적과 일본은행 결정을 앞두고 오후에 상승 폭을 일부 반납할 수 있습니다."
+    ],
+    "writtenAt": "2026-12-16T23:26:31.745Z",
+    "late": false
+  }
+}

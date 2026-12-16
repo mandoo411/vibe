@@ -87,6 +87,7 @@
     title: $("masthead-title"),
     dmAiContent: $("dm-ai-content"),
     dmAnalysis: $("dm-analysis"),
+    dmRegime: $("dm-regime"),
     dmStrategy: $("dm-strategy"),
     dmFeatured: $("dm-featured"),
     dmWatchlist: $("dm-watchlist"),
@@ -2107,6 +2108,21 @@
   function renderAiPanels() {
     const ymd = selectedYmd();
     const day = getRenderableDay(ymd);
+    // 2026-12-15 개편안 ③: 아침 국면 판단 결과·누적 기록 카드(data/regime-log.json). 채점 전·기록 없는 날은 비운다.
+    if (els.dmRegime) {
+      const R = window.tmRegime;
+      if (R && !R.loaded && !state.regimeLoading) {
+        state.regimeLoading = true;
+        R.load().then((j) => { if (j) renderAiPanels(); });
+      }
+      let html = "";
+      try {
+        html = R && R.loaded ? R.renderClosing(getDayDateYmd(day, ymd)) : "";
+      } catch (err) {
+        console.warn("[마감시황] 국면 카드 렌더 실패", err);
+      }
+      els.dmRegime.innerHTML = html;
+    }
     if (els.dmAnalysis) {
       // 2026-09-01: 섹션 파싱에 성공하면 브리핑 덱으로, 실패하면 기존 줄글 렌더링으로 폴백.
       // 과거 데이터(섹션 헤더가 없던 시절)도 깨지지 않게 하기 위한 이중 경로다.

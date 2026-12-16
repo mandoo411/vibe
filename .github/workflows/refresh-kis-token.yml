@@ -51,6 +51,8 @@ env:
   # 2026-12-15: 하루 1회 발급으로 변경(시우: "3번씩 발급은 과하다").
   FRESH_HOURS: "20"        # force: 이보다 많이 남은 살아 있는 토큰이면 발급 생략
   CHECK_MIN_LEFT_MIN: "30" # check(매시): 남은 시간이 이보다 적을 때만 발급
+  # 발급이 실패해도 기존 토큰이 이만큼(분) 남아 있으면 텔레그램 경보를 보내지 않는다
+  ALERT_BELOW_MIN: "240"
 
 jobs:
   refresh:
@@ -98,7 +100,16 @@ jobs:
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: |
           set -euo pipefail
-          bash .github/actions/kis-token-guard/token-issue.sh > kis_access_token.txt
+          if ! bash .github/actions/kis-token-guard/token-issue.sh > kis_access_token.txt; then
+            LEFT="${{ steps.decide.outputs.left }}"
+            # 기존 토큰이 4시간 이상 남았으면 경보 없이 다음 시각(매시 05분)에 다시 시도한다.
+            if [ "${LEFT:-0}" -ge "$ALERT_BELOW_MIN" ]; then
+              echo "::warning::KIS 발급 일시 실패 — 기존 토큰 ${LEFT}분 남음, 다음 점검에서 재시도(경보 생략)"
+              rm -f kis_access_token.txt
+              exit 0
+            fi
+            exit 1
+          fi
           echo "::add-mask::$(cat kis_access_token.txt)"
           left=$(bash .github/actions/kis-token-guard/token-left.sh "$(cat kis_access_token.txt)")
           echo "issued token: ${left} minutes left"
@@ -152,6 +163,7 @@ jobs:
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
         run: |
           [ -n "${TELEGRAM_TOKEN:-}" ] && [ -n "${TELEGRAM_ADMIN_CHAT_ID:-}" ] || exit 0
+          # 경보는 '기존 토큰이 4시간 안에 끊길 상황에서 발급까지 실패'할 때만 온다.
           LEFT="${{ steps.decide.outputs.left }}"
           curl -sS -m 20 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_ADMIN_CHAT_ID}" \

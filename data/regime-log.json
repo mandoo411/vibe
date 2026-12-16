@@ -1,0 +1,114 @@
+{
+  "updatedAt": "2026-12-16T23:26:31.747Z",
+  "method": {
+    "rule": "전 거래일 코스피 종가가 120일 이동평균 위면 비중 100%, 아래면 0%",
+    "ai": "장전 브리핑에서 밤사이 사건을 보고 정한 비중(+1 100%, 0 60%, -1 30%, -2 0%)",
+    "combined": "(규칙 비중 + AI 비중) ÷ 2, AI 판단이 없는 날은 규칙 비중",
+    "scoring": "방향·범위는 전 거래일 종가 대비(±0.3% 안은 보합), 비중 수익은 시가→종가 기준. 판단은 장 시작 전에 기록되고 사후에 고칠 수 없음"
+  },
+  "summary": {
+    "since": "2026-12-15",
+    "scoredDays": 2,
+    "aiDays": 0,
+    "dirMatch": 0,
+    "inRange": 0,
+    "highConfDays": 0,
+    "highConfDirMatch": 0,
+    "cumPct": {
+      "rule": 0,
+      "ai": 0,
+      "combined": 0,
+      "kospiOC": 1.28,
+      "kospiCC": -1.78,
+      "kospiOConAiDays": 0
+    },
+    "trackDays": {
+      "rule": 2,
+      "ai": 0,
+      "combined": 2
+    }
+  },
+  "days": [
+    {
+      "date": "2026-12-17",
+      "rule": {
+        "state": "방어",
+        "gapPct": -20.25,
+        "ma120": 6319.56,
+        "kospiClose": 5039.69
+      },
+      "ai": {
+        "direction": "상승",
+        "rangeLow": 0.5,
+        "rangeHigh": 2.2,
+        "confidence": "보통",
+        "weight": 0,
+        "reasons": [
+          "필라델피아반도체지수 +5.99%, EWY +3.53%로 반도체 대형주 중심의 강한 출발이 예상됩니다.",
+          "미 10년물 금리가 4.89%로 5.6bp 오르고 달러가 강해 외국인 현물 매수를 제약할 수 있습니다.",
+          "18일 새벽 마이크론 실적과 일본은행 결정을 앞두고 오후에 상승 폭을 일부 반납할 수 있습니다."
+        ],
+        "late": false
+      },
+      "combined": {
+        "exposure": 0.3,
+        "regime": "중립"
+      },
+      "result": null
+    },
+    {
+      "date": "2026-12-16",
+      "rule": {
+        "state": "방어",
+        "gapPct": -21.05,
+        "ma120": 6345.92,
+        "kospiClose": 5010.04
+      },
+      "ai": null,
+      "combined": {
+        "exposure": 0,
+        "regime": "방어"
+      },
+      "result": {
+        "chgPct": 0.59,
+        "ocPct": 3.2,
+        "dirActual": "상승",
+        "ai": null,
+        "tracks": {
+          "rule": 0,
+          "ai": null,
+          "combined": 0,
+          "kospiOC": 0.032,
+          "kospiCC": 0.0059
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "rule": {
+        "state": "방어",
+        "gapPct": -19.57,
+        "ma120": 6380.13,
+        "kospiClose": 5131.24
+      },
+      "ai": null,
+      "combined": {
+        "exposure": 0,
+        "regime": "방어"
+      },
+      "result": {
+        "chgPct": -2.36,
+        "ocPct": -1.86,
+        "dirActual": "하락",
+        "ai": null,
+        "tracks": {
+          "rule": 0,
+          "ai": null,
+          "combined": 0,
+          "kospiOC": -0.0186,
+          "kospiCC": -0.0236
+        }
+      }
+    }
+  ]
+}

@@ -105,17 +105,23 @@ jobs:
         continue-on-error: true
         run: node --env-file=.env scripts/sync-investor-flow.mjs --status=provisional
 
+      # 2026-12-15 개편안 ③: 아침 국면 판단 채점(15:35 이후 실행분만 — 오전에 밀려 도는 실행은 스크립트가 건너뜀).
+      - name: Score regime judgment
+        if: steps.krx.outputs.open == 'true'
+        continue-on-error: true
+        run: node scripts/regime.mjs score
+
       - name: Commit updated daily market data
         if: steps.krx.outputs.open == 'true'
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/daily-market.json data/daily; then
+          if git diff --quiet -- data/daily-market.json data/daily data/regime-log.json && [ -z "$(git status --porcelain -- data/regime)" ]; then
             echo "::notice::No data changes to commit"
           else
             STAMP=$(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')
-            git add data/daily-market.json data/daily
+            git add data/daily-market.json data/daily data/regime data/regime-log.json
             git commit -m "chore(data): sync daily market ${STAMP}"
             git pull --rebase origin main
             git push

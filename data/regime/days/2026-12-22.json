@@ -11,7 +11,22 @@
     "writtenAt": "2026-12-21T23:24:17.919Z"
   },
   "combined": {
-    "exposure": 0,
+    "exposure": 0.15,
     "regime": "방어"
+  },
+  "ai": {
+    "direction": "보합",
+    "rangeLow": -0.6,
+    "rangeHigh": 0.5,
+    "confidence": "낮음",
+    "weight": -1,
+    "exposure": 0.3,
+    "reasons": [
+      "전일 코스피가 2.72% 급반등했고 한국 ETF(EWY)도 1.62% 올라 출발 여건은 우호적입니다.",
+      "미 상원의 AI 칩 수출 제한 법안 통과로 필라델피아반도체지수가 0.67% 내렸습니다.",
+      "코스피가 120일선보다 15.1% 아래이고 외국인이 12거래일째 순매도 중입니다."
+    ],
+    "writtenAt": "2026-12-21T23:27:18.677Z",
+    "late": false
   }
 }

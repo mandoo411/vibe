@@ -1,85 +1,13 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-12-21 09:09 KST",
-    "from": "2026-12-21",
-    "to": "2027-01-04",
-    "historyFrom": "2026-09-22",
+    "lastUpdatedKst": "2026-12-22 11:33 KST",
+    "from": "2026-12-22",
+    "to": "2027-01-05",
+    "historyFrom": "2026-09-23",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
-    {
-      "date": "2026-09-22",
-      "event": "ADP Employment Change Weekly",
-      "country": "US",
-      "time": "21:15",
-      "impact": "high",
-      "importance": 3,
-      "actual": "22500",
-      "previous": "16750",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-23",
-      "event": "2-Year Note Auction Allotted at High",
-      "country": "US",
-      "time": "02:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "33.42",
-      "previous": "85.68",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-23",
-      "event": "2-Year Note Auction Bid-to-Cover",
-      "country": "US",
-      "time": "02:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.63",
-      "previous": "2.6",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-23",
-      "event": "2-Year Note Auction Total Accepted",
-      "country": "US",
-      "time": "02:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "69.0001",
-      "previous": "77.8705",
-      "estimate": "",
-      "unit": "$"
-    },
-    {
-      "date": "2026-09-23",
-      "event": "API Crude Oil Stock Change",
-      "country": "US",
-      "time": "05:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "1.786",
-      "previous": "7.144",
-      "estimate": "-0.595",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-23",
-      "event": "Consumer Confidence",
-      "country": "KR",
-      "time": "06:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "106.6",
-      "previous": "104.5",
-      "estimate": "",
-      "unit": ""
-    },
     {
       "date": "2026-09-23",
       "event": "MBA 5/1 ARM Contract Rate",
@@ -8607,8 +8535,8 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
-      "previous": "-0.06",
+      "actual": "-0.15",
+      "previous": "0",
       "estimate": "",
       "unit": ""
     },
@@ -8619,7 +8547,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "4",
       "previous": "48.07",
       "estimate": "",
       "unit": "%"
@@ -8631,7 +8559,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "2.82",
       "previous": "2.72",
       "estimate": "",
       "unit": ""
@@ -8655,7 +8583,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "10.68",
       "previous": "76.63",
       "estimate": "",
       "unit": "%"
@@ -8667,7 +8595,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "2.69",
       "previous": "2.76",
       "estimate": "",
       "unit": ""
@@ -8679,7 +8607,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "89.0703",
       "previous": "88.4166",
       "estimate": "",
       "unit": "$"
@@ -8705,7 +8633,7 @@
       "importance": 3,
       "actual": "",
       "previous": "103.3",
-      "estimate": "101.9",
+      "estimate": "102",
       "unit": ""
     },
     {
@@ -8825,7 +8753,7 @@
       "importance": 3,
       "actual": "",
       "previous": "-1.432",
-      "estimate": "",
+      "estimate": "-0.26",
       "unit": ""
     },
     {
@@ -9053,7 +8981,7 @@
       "importance": 3,
       "actual": "",
       "previous": "0.2",
-      "estimate": "-0.5",
+      "estimate": "-0.6",
       "unit": "%"
     },
     {
@@ -9130,6 +9058,30 @@
     },
     {
       "date": "2026-12-24",
+      "event": "EIA Ethanol Production",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "1205",
+      "previous": "1205",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-24",
+      "event": "EIA Ethanol Stocks",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "24121",
+      "previous": "24121",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-24",
       "event": "EIA Crude Oil Stocks Change",
       "country": "US",
       "time": "00:30",
@@ -9137,7 +9089,7 @@
       "importance": 3,
       "actual": "",
       "previous": "-2.074",
-      "estimate": "",
+      "estimate": "-0.26",
       "unit": ""
     },
     {
@@ -9149,7 +9101,7 @@
       "importance": 3,
       "actual": "",
       "previous": "3.109",
-      "estimate": "",
+      "estimate": "1.81",
       "unit": ""
     },
     {
@@ -9316,7 +9268,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "48.07",
+      "previous": "4",
       "estimate": "",
       "unit": "%"
     },
@@ -9328,21 +9280,144 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "2.72",
+      "previous": "2.82",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-29",
+      "event": "3-Month Bill Auction Total Accepted",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "6-Month Bill Auction Allotted at High",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "10.68",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "6-Month Bill Auction Bid-to-Cover",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.69",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-29",
+      "event": "6-Month Bill Auction Total Accepted",
+      "country": "US",
+      "time": "01:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "89.0703",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "2-Year Note Auction Allotted at High",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "74.54",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "2-Year Note Auction Bid-to-Cover",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.65",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-29",
+      "event": "2-Year Note Auction Total Accepted",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "69.0001",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "5-Year Note Auction Allotted at High",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "63.47",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "5-Year Note Auction Bid-to-Cover",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.37",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-29",
+      "event": "5-Year Note Auction Total Accepted",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "70",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "Composite Business Sentiment Index",
+      "country": "KR",
+      "time": "06:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "103.5",
       "estimate": "",
       "unit": ""
     }
   ],
   "krIPO": [
-    {
-      "date": "2026-12-21",
-      "name": "인터엑스",
-      "market": "코스닥",
-      "sector": "",
-      "offeringPrice": 8000,
-      "url": "https://www.38.co.kr/html/fund/?o=v&no=2353",
-      "code": ""
-    },
     {
       "date": "2026-12-22",
       "name": "데스틴파워",
@@ -9375,44 +9450,44 @@
   "eventAnalysis": [
     {
       "type": "macro",
-      "date": "2026-12-21",
-      "title": "시카고 연방준비은행 국가활동지수",
-      "expected": "이전 -0.06",
-      "why": "경제 성장세가 둔화되고 있는지 확인하기 위해 주목받고 있습니다. 최근 지표들이 부진한 흐름을 보이고 있습니다.",
-      "bull": "지표가 개선되면 주식 시장이 긍정적으로 반응하며, 특히 경기 민감 업종이 상승할 것입니다.",
-      "bear": "지표가 예상보다 나쁘면 주식 시장이 하락하고, 특히 금융주가 큰 타격을 받을 가능성이 높습니다.",
-      "watch": [
-        "미국 고용지표",
-        "S&P 500",
-        "금리"
-      ]
-    },
-    {
-      "type": "macro",
       "date": "2026-12-22",
-      "title": "3개월물 국채 경매",
-      "expected": "이전 48.07%",
-      "why": "국채 경매 결과는 시장의 금리 전망에 큰 영향을 미칩니다. 최근 금리 인상 우려가 커지고 있습니다.",
-      "bull": "경매 결과가 양호하면 금리가 안정세를 보이며 주식 시장이 상승할 것입니다.",
-      "bear": "경매 성과가 부진하면 금리가 급등하고, 주식 시장은 하락세를 보일 것입니다.",
+      "title": "3-Month Bill Auction Allotted at High",
+      "expected": "예측 없음 / 이전 48.07%",
+      "why": "미국의 단기 금리 동향을 파악하기 위해 중요합니다. 최근 금리 인상 우려가 커지고 있습니다.",
+      "bull": "높은 수치가 나올 경우, 달러 강세와 함께 금리가 상승할 것입니다.",
+      "bear": "예상보다 낮은 수치는 금리 인하 기대를 불러일으켜 달러 약세로 이어질 것입니다.",
       "watch": [
-        "6개월물 국채 경매",
         "금리",
-        "채권 ETF"
+        "달러",
+        "미국 주식"
       ]
     },
     {
       "type": "macro",
       "date": "2026-12-22",
-      "title": "ADP 고용변화",
-      "expected": "이전 1250",
-      "why": "고용 시장의 건강성을 평가하는 중요한 지표로, 최근 고용 증가세가 둔화되고 있습니다.",
-      "bull": "고용 증가가 예상보다 높으면 소비자 신뢰가 개선되고 주식 시장이 상승할 것입니다.",
-      "bear": "고용 증가가 예상보다 낮으면 경기 둔화 우려가 커지며 주식 시장이 하락할 것입니다.",
+      "title": "ADP Employment Change Weekly",
+      "expected": "예측 없음 / 이전 1250",
+      "why": "고용 변화는 경제 성장의 중요한 지표로, 시장의 기대와 관련이 깊습니다. 최근 고용 시장의 변화가 주목받고 있습니다.",
+      "bull": "고용 증가가 예상보다 클 경우, 주식 시장이 긍정적으로 반응할 것입니다.",
+      "bear": "고용 감소가 나타나면, 경기 둔화 우려로 주식 시장이 하락할 가능성이 큽니다.",
       "watch": [
         "실업률",
         "소비자 신뢰지수",
-        "S&P 500"
+        "미국 주식"
+      ]
+    },
+    {
+      "type": "macro",
+      "date": "2026-12-23",
+      "title": "CB Consumer Confidence",
+      "expected": "예측 102 / 이전 103.3",
+      "why": "소비자 신뢰는 경제 활동의 중요한 선행 지표로, 소비 경향을 반영합니다. 최근 소비자 심리가 악화되고 있습니다.",
+      "bull": "신뢰 지수가 예상보다 높게 나올 경우, 소비 증가로 이어져 경제에 긍정적인 영향을 미칠 것입니다.",
+      "bear": "신뢰 지수가 낮아지면 소비 위축이 우려되어 주식 시장이 부정적인 반응을 보일 것입니다.",
+      "watch": [
+        "소비지출",
+        "고용지표",
+        "소비재 업종"
       ]
     }
   ]

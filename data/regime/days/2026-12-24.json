@@ -11,7 +11,22 @@
     "writtenAt": "2026-12-23T23:21:05.478Z"
   },
   "combined": {
-    "exposure": 0,
-    "regime": "방어"
+    "exposure": 0.3,
+    "regime": "중립"
+  },
+  "ai": {
+    "direction": "상승",
+    "rangeLow": 0.2,
+    "rangeHigh": 1.6,
+    "confidence": "보통",
+    "weight": 0,
+    "exposure": 0.6,
+    "reasons": [
+      "트럼프 대통령의 칩 수출 통제 법안 서명 유보 기대로 엔비디아가 4.54% 반등했습니다.",
+      "한국 ETF(EWY)가 전일 대비 2.19% 오르고 WTI가 3.66% 내렸습니다.",
+      "코스피가 120일선보다 15.5% 아래이고 법안 서명 여부가 남아 있습니다."
+    ],
+    "writtenAt": "2026-12-23T23:23:07.952Z",
+    "late": false
   }
 }

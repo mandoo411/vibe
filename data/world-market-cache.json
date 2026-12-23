@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:49:37.615Z",
+  "updatedAt": "2026-12-23T05:08:03.820Z",
   "source": "companiesmarketcap.com",
   "symbolCount": 100,
   "withMarketCap": 100,
@@ -160,23 +160,23 @@
     },
     "16": {
       "rank": 16,
-      "name": "Micron Technology",
+      "name": "Samsung",
       "symbol": "16",
+      "marketCap": 879937484567,
+      "netIncome": 201077000000,
+      "revenue": 438123514176,
+      "price": null,
+      "changePct": 1.01
+    },
+    "17": {
+      "rank": 17,
+      "name": "Micron Technology",
+      "symbol": "17",
       "marketCap": 875030904832,
       "netIncome": 99671000000,
       "revenue": 133188000000,
       "price": null,
       "changePct": -3.26
-    },
-    "17": {
-      "rank": 17,
-      "name": "Samsung",
-      "symbol": "17",
-      "marketCap": 871159230138,
-      "netIncome": 201077000000,
-      "revenue": 438123514176,
-      "price": null,
-      "changePct": -3.61
     },
     "18": {
       "rank": 18,
@@ -222,11 +222,11 @@
       "rank": 22,
       "name": "SK Hynix",
       "symbol": "22",
-      "marketCap": 623291175015,
+      "marketCap": 622245842112,
       "netIncome": 163665000000,
       "revenue": 186124256938,
       "price": null,
-      "changePct": -5.21
+      "changePct": -0.17
     },
     "23": {
       "rank": 23,
@@ -302,11 +302,11 @@
       "rank": 30,
       "name": "China Construction Bank",
       "symbol": "30",
-      "marketCap": 451344507010,
+      "marketCap": 454546614717,
       "netIncome": 60771000000,
       "revenue": 120478571736,
       "price": null,
-      "changePct": 1.4
+      "changePct": 0.69
     },
     "31": {
       "rank": 31,
@@ -340,49 +340,49 @@
     },
     "34": {
       "rank": 34,
-      "name": "CXMT",
-      "symbol": "34",
-      "marketCap": 403110354134,
-      "netIncome": 33895200000,
-      "revenue": 43970000000,
-      "price": null,
-      "changePct": -5.7
-    },
-    "35": {
-      "rank": 35,
       "name": "Coca-Cola",
-      "symbol": "35",
+      "symbol": "34",
       "marketCap": 401281449984,
       "netIncome": 17881000000,
       "revenue": null,
       "price": 93.28,
       "changePct": 0.54
     },
-    "36": {
-      "rank": 36,
+    "35": {
+      "rank": 35,
       "name": "Tencent",
-      "symbol": "36",
+      "symbol": "35",
       "marketCap": 400613550000,
       "netIncome": 36150700000,
       "revenue": 99659103529,
       "price": 44.35,
       "changePct": 2.19
     },
+    "36": {
+      "rank": 36,
+      "name": "CXMT",
+      "symbol": "36",
+      "marketCap": 395012990450,
+      "netIncome": 33895200000,
+      "revenue": 43970000000,
+      "price": null,
+      "changePct": -2.07
+    },
     "37": {
       "rank": 37,
       "name": "Agricultural Bank of China",
       "symbol": "37",
-      "marketCap": 387246388492,
+      "marketCap": 390969580111,
       "netIncome": 52736300000,
       "revenue": 115961960302,
       "price": null,
-      "changePct": 1.78
+      "changePct": 0.94
     },
     "38": {
       "rank": 38,
       "name": "Roche",
       "symbol": "38",
-      "marketCap": 382629006186,
+      "marketCap": 382337141406,
       "netIncome": 21438700000,
       "revenue": null,
       "price": null,
@@ -400,23 +400,23 @@
     },
     "40": {
       "rank": 40,
-      "name": "General Electric",
+      "name": "ICBC",
       "symbol": "40",
+      "marketCap": 361329346674,
+      "netIncome": 67025000000,
+      "revenue": 127908714241,
+      "price": null,
+      "changePct": 0.76
+    },
+    "41": {
+      "rank": 41,
+      "name": "General Electric",
+      "symbol": "41",
       "marketCap": 359513489408,
       "netIncome": null,
       "revenue": null,
       "price": 347.91,
       "changePct": -0.38
-    },
-    "41": {
-      "rank": 41,
-      "name": "ICBC",
-      "symbol": "41",
-      "marketCap": 358740225843,
-      "netIncome": 67025000000,
-      "revenue": 127908714241,
-      "price": null,
-      "changePct": 2.34
     },
     "42": {
       "rank": 42,
@@ -442,11 +442,11 @@
       "rank": 44,
       "name": "Bank of China",
       "symbol": "44",
-      "marketCap": 327689936375,
+      "marketCap": 328229124532,
       "netIncome": 46972700000,
       "revenue": 101168253054,
       "price": null,
-      "changePct": 1.04
+      "changePct": 0.15
     },
     "45": {
       "rank": 45,
@@ -492,11 +492,11 @@
       "rank": 49,
       "name": "Kweichow Moutai",
       "symbol": "49",
-      "marketCap": 285087706393,
+      "marketCap": 285280681325,
       "netIncome": 16708000000,
       "revenue": null,
-      "price": null,
-      "changePct": 1.94
+      "price": 228.21,
+      "changePct": 0.01
     },
     "50": {
       "rank": 50,
@@ -642,7 +642,7 @@
       "rank": 64,
       "name": "L'Oréal",
       "symbol": "64",
-      "marketCap": 257036117154,
+      "marketCap": 256761215756,
       "netIncome": null,
       "revenue": null,
       "price": null,
@@ -652,7 +652,7 @@
       "rank": 65,
       "name": "Nestlé",
       "symbol": "65",
-      "marketCap": 255588697695,
+      "marketCap": 255393737727,
       "netIncome": null,
       "revenue": 109275376851,
       "price": null,
@@ -730,69 +730,69 @@
     },
     "73": {
       "rank": 73,
-      "name": "Shopify",
+      "name": "PetroChina",
       "symbol": "73",
+      "marketCap": 227469841685,
+      "netIncome": 40835700000,
+      "revenue": 440996706836,
+      "price": null,
+      "changePct": 2.91
+    },
+    "74": {
+      "rank": 74,
+      "name": "Shopify",
+      "symbol": "74",
       "marketCap": 226440724480,
       "netIncome": null,
       "revenue": null,
       "price": 176.01,
       "changePct": 1.36
     },
-    "74": {
-      "rank": 74,
+    "75": {
+      "rank": 75,
       "name": "Walt Disney",
-      "symbol": "74",
+      "symbol": "75",
       "marketCap": 225716109312,
       "netIncome": null,
       "revenue": 102344000000,
       "price": 132.15,
       "changePct": 1.09
     },
-    "75": {
-      "rank": 75,
+    "76": {
+      "rank": 76,
       "name": "Lam Research",
-      "symbol": "75",
+      "symbol": "76",
       "marketCap": 224950697984,
       "netIncome": null,
       "revenue": null,
       "price": 180.08,
       "changePct": -5.78
     },
-    "76": {
-      "rank": 76,
-      "name": "PetroChina",
-      "symbol": "76",
-      "marketCap": 221133502490,
-      "netIncome": 40835700000,
-      "revenue": 440996706836,
-      "price": null,
-      "changePct": 1.12
-    },
     "77": {
       "rank": 77,
-      "name": "Dell",
+      "name": "China Mobile",
       "symbol": "77",
+      "marketCap": 218967719103,
+      "netIncome": 24206700000,
+      "revenue": 154501598830,
+      "price": null,
+      "changePct": 1.22
+    },
+    "78": {
+      "rank": 78,
+      "name": "Dell",
+      "symbol": "78",
       "marketCap": 217438142464,
       "netIncome": null,
       "revenue": 151197000000,
       "price": 348.72,
       "changePct": -1.96
     },
-    "78": {
-      "rank": 78,
-      "name": "China Mobile",
-      "symbol": "78",
-      "marketCap": 216420435443,
-      "netIncome": 24206700000,
-      "revenue": 154501598830,
-      "price": null,
-      "changePct": 0.45
-    },
     "79": {
       "rank": 79,
       "name": "Siemens",
       "symbol": "79",
-      "marketCap": 212490986439,
+      "marketCap": 212263726278,
       "netIncome": null,
       "revenue": null,
       "price": null,
@@ -882,7 +882,7 @@
       "rank": 88,
       "name": "Inditex",
       "symbol": "88",
-      "marketCap": 197639662518,
+      "marketCap": 197428285922,
       "netIncome": null,
       "revenue": null,
       "price": null,
@@ -892,7 +892,7 @@
       "rank": 89,
       "name": "LVMH",
       "symbol": "89",
-      "marketCap": 193047739613,
+      "marketCap": 192841274101,
       "netIncome": 19102500000,
       "revenue": null,
       "price": null,
@@ -920,33 +920,33 @@
     },
     "92": {
       "rank": 92,
-      "name": "Allianz SE",
-      "symbol": "92",
-      "marketCap": 189754274998,
-      "netIncome": 19956900000,
-      "revenue": 172554383240,
-      "price": null,
-      "changePct": 1.67
-    },
-    "93": {
-      "rank": 93,
       "name": "Welltower",
-      "symbol": "93",
+      "symbol": "92",
       "marketCap": 189748183040,
       "netIncome": null,
       "revenue": null,
       "price": 258.65,
       "changePct": 1.21
     },
-    "94": {
-      "rank": 94,
+    "93": {
+      "rank": 93,
       "name": "Pepsico",
-      "symbol": "94",
+      "symbol": "93",
       "marketCap": 189707206656,
       "netIncome": 14832000000,
       "revenue": 98241000000,
       "price": 139.21,
       "changePct": 1.74
+    },
+    "94": {
+      "rank": 94,
+      "name": "Allianz SE",
+      "symbol": "94",
+      "marketCap": 189551331863,
+      "netIncome": 19956900000,
+      "revenue": 172554383240,
+      "price": null,
+      "changePct": 1.67
     },
     "95": {
       "rank": 95,
@@ -1000,13 +1000,13 @@
     },
     "100": {
       "rank": 100,
-      "name": "Reliance Industries",
+      "name": "T-Mobile US",
       "symbol": "100",
-      "marketCap": 180132418671,
-      "netIncome": null,
-      "revenue": 128032437005,
+      "marketCap": 179064733696,
+      "netIncome": 14837000000,
+      "revenue": null,
       "price": null,
-      "changePct": -0.04
+      "changePct": 0.29
     }
   }
 }

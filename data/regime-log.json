@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:23:07.962Z",
+  "updatedAt": "2026-12-24T07:01:03.056Z",
   "method": {
     "rule": "전 거래일 코스피 종가가 120일 이동평균 위면 비중 100%, 아래면 0%",
     "ai": "장전 브리핑에서 밤사이 사건을 보고 정한 비중(+1 100%, 0 60%, -1 30%, -2 0%)",
@@ -8,24 +8,24 @@
   },
   "summary": {
     "since": "2026-12-15",
-    "scoredDays": 7,
-    "aiDays": 5,
-    "dirMatch": 1,
-    "inRange": 0,
+    "scoredDays": 8,
+    "aiDays": 6,
+    "dirMatch": 2,
+    "inRange": 1,
     "highConfDays": 0,
     "highConfDirMatch": 0,
     "cumPct": {
       "rule": 0,
-      "ai": -0.31,
-      "combined": -0.15,
-      "kospiOC": 0.85,
-      "kospiCC": 1.81,
-      "kospiOConAiDays": -0.43
+      "ai": -0.84,
+      "combined": -0.42,
+      "kospiOC": -0.05,
+      "kospiCC": 2.25,
+      "kospiOConAiDays": -1.31
     },
     "trackDays": {
-      "rule": 7,
-      "ai": 5,
-      "combined": 7
+      "rule": 8,
+      "ai": 6,
+      "combined": 8
     }
   },
   "days": [
@@ -54,7 +54,22 @@
         "exposure": 0.3,
         "regime": "중립"
       },
-      "result": null
+      "result": {
+        "chgPct": 0.44,
+        "ocPct": -0.89,
+        "dirActual": "상승",
+        "ai": {
+          "dirMatch": true,
+          "inRange": true
+        },
+        "tracks": {
+          "rule": 0,
+          "ai": -0.0053,
+          "combined": -0.0027,
+          "kospiOC": -0.0089,
+          "kospiCC": 0.0044
+        }
+      }
     },
     {
       "date": "2026-12-23",

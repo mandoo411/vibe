@@ -7,6 +7,7 @@ const KIS_BASE_URL = (process.env.KIS_BASE_URL || "https://openapi.koreainvestme
 const CMC_BASE_URL = "https://pro-api.coinmarketcap.com";
 const { resolveIndicatorLive } = require("../lib/market-live");
 const { fetchFearGreedIndex } = require("../lib/fear-greed");
+const { yahooPreviousClose } = require("../lib/yahoo-prev-close");
 
 const MEMORY_TTL_MS = 2 * 60 * 1000;
 let memoryCache = { at: 0, data: null, promise: null };
@@ -222,7 +223,8 @@ async function fetchYahooQuote(symbol) {
   // 시계열의 마지막 값 바로 이전 값을 전일종가로 우선 사용한다.
   const closes = result?.indicators?.quote?.[0]?.close || [];
   const validCloses = Array.isArray(closes) ? closes.filter((n) => n != null && Number.isFinite(Number(n))) : [];
-  const previous = toNum(meta.previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose);
+  // 2026-12-26: 전일 종가는 날짜 기준으로 찾는다(끝에서 두 번째 값은 장 마감 직후 그저께 종가가 될 수 있음) — lib/yahoo-prev-close.js
+  const previous = toNum(yahooPreviousClose(result, symbol).previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose);
   let changePct = null;
   if (price != null && previous) changePct = roundN(((price - previous) / previous) * 100, 2);
   else {

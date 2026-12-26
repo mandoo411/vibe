@@ -12,6 +12,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { collectTelegramMessages, telegramRowsForData } from "./telegram-channel-news.mjs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { yahooPreviousClose } = require("../lib/yahoo-prev-close.js");
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -312,18 +316,23 @@ async function fetchYahooQuote(symbol) {
   const closes = result.indicators?.quote?.[0]?.close || [];
   const validCloses = Array.isArray(closes) ? closes.filter((n) => n != null && Number.isFinite(Number(n))) : [];
   const price = round2(meta.regularMarketPrice ?? validCloses.at(-1));
-  // 전일종가: meta.chartPreviousClose는 "차트 조회 범위(range) 시작 이전 종가"를 뜻해서
-  // range=5d로 요청하면 실제로는 5~6거래일 전 종가가 반환된다(문서화 안 된 Yahoo 차트 API의
-  // 함정 — range=1d일 때만 우연히 어제 종가와 일치). 이 값을 그대로 쓰면 하루 등락률이
-  // 최근 며칠 누적 변동으로 부풀려진다(예: EWY 실제 하루 -1.17%인데 chartPreviousClose
-  // 기준으로는 +17.29%로 잘못 계산됨 — 2026-08-06 브리핑 지수 오류 사용자 피드백으로 발견).
-  // 대신 실제로 받아온 일별 종가 시계열의 "마지막 값 바로 이전 값"을 전일종가로 쓴다 —
-  // 어떤 range를 요청하든 항상 정확한 어제 종가다. meta.previousClose는 이 API 버전에서
-  // 관측상 항상 비어있지만, 혹시 나중에 채워질 경우를 대비해 최우선으로 남겨둔다.
-  const previousClose = round2(meta.previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose);
+  // 전일종가: 2026-08-06에는 chartPreviousClose(range 시작 이전 종가) 버그를 "끝에서 두 번째 값"으로
+  // 고쳤는데, 2026-12-24에 그 방식도 틀린 날이 나왔다 — 장 마감 직후 야후 목록의 오늘 칸이 비어 있으면
+  // 끝에서 두 번째 값이 그저께 종가가 된다(나스닥100 실제 +1.22% → -0.12%로 표시). 이제는 현재가 날짜보다
+  // 앞선 가장 최근 일봉을 날짜로 찾는다. 자세한 설명은 lib/yahoo-prev-close.js.
+  const prev = yahooPreviousClose(result, symbol);
+  const previousClose = round2(prev.previousClose);
   const changePoints = price != null && previousClose != null ? round2(price - previousClose) : null;
   const changePct = price != null && previousClose ? round2((changePoints / previousClose) * 100) : null;
-  return { symbol, price, previousClose, changePoints, changePct };
+  return {
+    symbol,
+    price,
+    previousClose,
+    previousCloseDate: prev.previousCloseDate,
+    priceDate: prev.priceDate,
+    changePoints,
+    changePct,
+  };
 }
 
 async function fetchCnbcIndexQuote(cnbcSymbol) {
@@ -345,7 +354,7 @@ async function fetchUsIndexQuote(index) {
   try {
     const q = await fetchYahooQuote(index.yahoo);
     if (q.price != null) {
-      return {
+      const row = {
         id: index.id,
         name: index.name,
         symbol: index.yahoo,
@@ -354,6 +363,29 @@ async function fetchUsIndexQuote(index) {
         changePct: q.changePct,
         changePoints: q.changePoints,
       };
+      // 2026-12-26: 지수는 CNBC 등락률로 한 번 더 맞춰 본다. 야후 일봉 목록에서 하루가 통째로 빠지는
+      // 경우는 날짜 기준으로도 못 잡기 때문 — 0.3%p 넘게 다르면 CNBC 값(전일 대비를 직접 주는 값)을 쓴다.
+      // 선물은 CNBC 쪽 세션 기준이 달라 비교하지 않는다.
+      if (index.cnbc && !/=F$/i.test(index.yahoo)) {
+        try {
+          const c = await fetchCnbcIndexQuote(index.cnbc);
+          if (c.changePct != null && row.changePct != null && Math.abs(c.changePct - row.changePct) > 0.3) {
+            console.warn(
+              `[morning-briefing] ${index.name} 등락률 불일치 — Yahoo ${row.changePct}% (전일 ${q.previousCloseDate || "?"}) vs CNBC ${c.changePct}% → CNBC 값 사용`
+            );
+            row.changePct = c.changePct;
+            if (c.changePoints != null) {
+              row.changePoints = c.changePoints;
+              row.previousClose = round2(row.close - c.changePoints);
+            }
+          }
+        } catch (error) {
+          console.warn(
+            `[morning-briefing] CNBC ${index.cnbc} 교차확인 실패(야후 값 유지): ${error instanceof Error ? error.message : error}`
+          );
+        }
+      }
+      return row;
     }
   } catch (error) {
     console.warn(
@@ -397,19 +429,63 @@ async function fetchKisStock(symbol) {
   });
   const out = outputObject(body);
   const price = round2(pickFirst(out, ["last", "LAST", "ovrs_nmix_prpr", "OVRS_NMIX_PRPR"]));
-  const changePct = round2(pickFirst(out, ["rate", "RATE", "prdy_ctrt", "PRDY_CTRT"]));
-  const changePoints = round2(pickFirst(out, ["diff", "DIFF", "prdy_vrss", "PRDY_VRSS"]));
-  return { symbol, price, changePct, changePoints };
+  const base = round2(pickFirst(out, ["base", "BASE"]));
+  const rawRate = round2(pickFirst(out, ["rate", "RATE", "prdy_ctrt", "PRDY_CTRT"]));
+  const rawDiff = round2(pickFirst(out, ["diff", "DIFF", "prdy_vrss", "PRDY_VRSS"]));
+  // 2026-12-26: KIS의 diff(전일 대비)는 부호 없는 크기로 온다 — 부호는 sign 칸(1상한 2상승 3보합
+  // 4하한 5하락)에 따로 있다. 예전엔 diff를 그대로 써서 12/23 엔비디아가 -3.4%인데 +4.81로 찍혔다.
+  const sign = String(pickFirst(out, ["sign", "SIGN"]) ?? "").trim();
+  let direction = null;
+  if (sign === "4" || sign === "5") direction = -1;
+  else if (sign === "1" || sign === "2") direction = 1;
+  else if (sign === "3") direction = 0;
+  else if (rawRate != null) direction = rawRate < 0 ? -1 : rawRate > 0 ? 1 : 0;
+  const changePoints = rawDiff != null && direction != null ? round2(Math.abs(rawDiff) * direction) : null;
+  const changePct = rawRate != null && direction != null ? round2(Math.abs(rawRate) * direction) : rawRate;
+  return { symbol, price, base, changePct, changePoints };
 }
 
+// 2026-12-26: 종목 현재가는 야후의 정규장 가격을 쓴다. 브리핑 수집 시각(08:00 KST 전후 = 뉴욕 장 마감
+// 직후)에 KIS last는 시간외 가격이라 정규장 종가와 달랐다(12/22 엔비디아 실제 -4.6%인데 -3.4%로 표시).
+// 전일 종가는 KIS base(관측상 정확)를 우선 쓰고, 없으면 야후 값을 쓴다.
 async function fetchTopStocks() {
   const rows = [];
   for (const symbol of TOP_STOCKS) {
+    let kis = null;
+    let yq = null;
     try {
-      rows.push(await fetchKisStock(symbol));
-    } catch {
-      const q = await fetchYahooQuote(symbol);
-      rows.push({ symbol, price: q.price, changePct: q.changePct, changePoints: q.changePoints });
+      kis = await fetchKisStock(symbol);
+    } catch (error) {
+      console.warn(`[morning-briefing] KIS ${symbol} failed: ${error instanceof Error ? error.message : error}`);
+    }
+    try {
+      yq = await fetchYahooQuote(symbol);
+    } catch (error) {
+      console.warn(`[morning-briefing] Yahoo ${symbol} failed: ${error instanceof Error ? error.message : error}`);
+    }
+
+    const price = yq?.price ?? null;
+    let previousClose = kis?.base ?? null;
+    if (previousClose != null && yq?.previousClose != null) {
+      const gapPct = Math.abs(previousClose - yq.previousClose) / yq.previousClose * 100;
+      if (gapPct > 1) {
+        console.warn(
+          `[morning-briefing] ${symbol} 전일종가 불일치 — KIS ${previousClose} vs Yahoo ${yq.previousClose} (${yq.previousCloseDate || "?"}) → KIS 값 사용`
+        );
+      }
+    }
+    if (previousClose == null) previousClose = yq?.previousClose ?? null;
+
+    if (price != null && previousClose) {
+      const changePoints = round2(price - previousClose);
+      rows.push({ symbol, price, changePct: round2((changePoints / previousClose) * 100), changePoints });
+    } else if (kis?.price != null) {
+      console.warn(`[morning-briefing] ${symbol}: 야후 정규장 가격이 없어 KIS 값(시간외일 수 있음)으로 대체`);
+      rows.push({ symbol, price: kis.price, changePct: kis.changePct, changePoints: kis.changePoints });
+    } else if (yq) {
+      rows.push({ symbol, price: yq.price, changePct: yq.changePct, changePoints: yq.changePoints });
+    } else {
+      console.warn(`[morning-briefing] ${symbol}: KIS·야후 모두 실패 — 이 종목은 건너뜀`);
     }
     await delay(250);
   }

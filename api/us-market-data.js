@@ -64,6 +64,7 @@ function isExcludedUsTicker(t) {
   return EXCLUDED_US_TICKERS.has(String(t || "").toUpperCase());
 }
 const { isKisRsymToken, resolveUsDisplayName } = require("../lib/us-stock-display-name");
+const { yahooPreviousClose } = require("../lib/yahoo-prev-close");
 
 const KO_SEARCH_ALIASES = new Map([
   ["리게티", "Rigetti"],
@@ -618,7 +619,8 @@ async function fetchYahooIndexQuote(yahooSymbol) {
   // 시계열의 마지막 값 바로 이전 값을 전일종가로 우선 사용한다.
   const closes = result?.indicators?.quote?.[0]?.close || [];
   const validCloses = Array.isArray(closes) ? closes.filter((n) => n != null && Number.isFinite(Number(n))) : [];
-  const previousClose = round2(toNum(meta?.previousClose ?? validCloses.at(-2) ?? meta?.chartPreviousClose));
+  // 2026-12-26: 전일 종가는 날짜 기준으로 찾는다(끝에서 두 번째 값은 장 마감 직후 그저께 종가가 될 수 있음) — lib/yahoo-prev-close.js
+  const previousClose = round2(toNum(yahooPreviousClose(result, yahooSymbol).previousClose ?? validCloses.at(-2) ?? meta?.chartPreviousClose));
   if (price == null) throw new Error(`Yahoo empty: ${yahooSymbol}`);
   const changePoints = price != null && previousClose != null ? round2(price - previousClose) : null;
   const changePct =

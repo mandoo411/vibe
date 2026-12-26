@@ -7,27 +7,27 @@
         "name": "나스닥",
         "symbol": "^NDX",
         "close": 27865.04,
-        "previousClose": 27897.92,
-        "changePct": -0.12,
-        "changePoints": -32.88
+        "previousClose": 27528.26,
+        "changePct": 1.22,
+        "changePoints": 336.78
       },
       {
         "id": "sp500",
         "name": "S&P 500",
         "symbol": "^GSPC",
         "close": 7378.44,
-        "previousClose": 7349.16,
-        "changePct": 0.4,
-        "changePoints": 29.28
+        "previousClose": 7318.07,
+        "changePct": 0.82,
+        "changePoints": 60.37
       },
       {
         "id": "dow",
         "name": "다우지수",
         "symbol": "^DJI",
         "close": 50106.46,
-        "previousClose": 49799.83,
-        "changePct": 0.62,
-        "changePoints": 306.63
+        "previousClose": 49781.23,
+        "changePct": 0.65,
+        "changePoints": 325.23
       },
       {
         "id": "nasdaq-futures",
@@ -43,72 +43,72 @@
         "name": "한국 ETF(EWY)",
         "symbol": "EWY",
         "close": 127.34,
-        "previousClose": 127.41,
-        "changePct": -0.05,
-        "changePoints": -0.07
+        "previousClose": 124.61,
+        "changePct": 2.19,
+        "changePoints": 2.73
       }
     ]
   },
   "topStocks": [
     {
       "symbol": "AAPL",
-      "price": 342.65,
-      "changePct": 0.32,
-      "changePoints": 1.11
+      "price": 342.43,
+      "changePct": 0.26,
+      "changePoints": 0.89
     },
     {
       "symbol": "MSFT",
-      "price": 462.16,
-      "changePct": 0.71,
-      "changePoints": 3.25
+      "price": 460.21,
+      "changePct": 0.28,
+      "changePoints": 1.3
     },
     {
       "symbol": "NVDA",
-      "price": 141.06,
-      "changePct": 4.54,
-      "changePoints": 6.13
+      "price": 140.81,
+      "changePct": 4.36,
+      "changePoints": 5.88
     },
     {
       "symbol": "AMZN",
-      "price": 273.98,
-      "changePct": 0.42,
-      "changePoints": 1.15
+      "price": 273.24,
+      "changePct": 0.15,
+      "changePoints": 0.41
     },
     {
       "symbol": "META",
-      "price": 730.6,
-      "changePct": -0.2,
-      "changePoints": 1.44
+      "price": 730.22,
+      "changePct": -0.25,
+      "changePoints": -1.82
     },
     {
       "symbol": "TSLA",
-      "price": 394.7,
-      "changePct": 0.65,
-      "changePoints": 2.54
+      "price": 394.02,
+      "changePct": 0.47,
+      "changePoints": 1.86
     },
     {
       "symbol": "GOOGL",
-      "price": 290.18,
-      "changePct": 0.09,
-      "changePoints": 0.26
+      "price": 289.42,
+      "changePct": -0.17,
+      "changePoints": -0.5
     },
     {
       "symbol": "AMD",
-      "price": 488.78,
-      "changePct": 2.76,
-      "changePoints": 13.14
+      "price": 487.62,
+      "changePct": 2.52,
+      "changePoints": 11.98
     },
     {
       "symbol": "PLTR",
-      "price": 207.71,
-      "changePct": 0.95,
-      "changePoints": 1.96
+      "price": 207.83,
+      "changePct": 1.01,
+      "changePoints": 2.08
     },
     {
       "symbol": "COIN",
-      "price": 98.65,
-      "changePct": 1.62,
-      "changePoints": 1.57
+      "price": 98.23,
+      "changePct": 1.18,
+      "changePoints": 1.15
     }
   ],
   "sectors": [
@@ -117,70 +117,70 @@
       "sector": "기술",
       "name": "기술 (XLK)",
       "price": 166.81,
-      "changePct": -1.06
+      "changePct": 1.26
     },
     {
       "symbol": "XLF",
       "sector": "금융",
       "name": "금융 (XLF)",
       "price": 55.52,
-      "changePct": 1.04
+      "changePct": 0.49
     },
     {
       "symbol": "XLE",
       "sector": "에너지",
       "name": "에너지 (XLE)",
       "price": 61.54,
-      "changePct": 1.64
+      "changePct": 0.15
     },
     {
       "symbol": "XLV",
       "sector": "헬스케어",
       "name": "헬스케어 (XLV)",
       "price": 179.76,
-      "changePct": 0.95
+      "changePct": 0.68
     },
     {
       "symbol": "XLI",
       "sector": "산업",
       "name": "산업 (XLI)",
       "price": 168.57,
-      "changePct": 1.09
+      "changePct": 1.28
     },
     {
       "symbol": "XLY",
       "sector": "소비재",
       "name": "소비재 (XLY)",
       "price": 118.39,
-      "changePct": 0.72
+      "changePct": 0.26
     },
     {
       "symbol": "XLP",
       "sector": "필수소비",
       "name": "필수소비 (XLP)",
       "price": 88.37,
-      "changePct": 1.27
+      "changePct": 0.47
     },
     {
       "symbol": "XLU",
       "sector": "유틸리티",
       "name": "유틸리티 (XLU)",
       "price": 43.35,
-      "changePct": 1.19
+      "changePct": 0.6
     },
     {
       "symbol": "XLB",
       "sector": "소재",
       "name": "소재 (XLB)",
       "price": 49.31,
-      "changePct": 0.94
+      "changePct": 0.86
     },
     {
       "symbol": "XLRE",
       "sector": "부동산",
       "name": "부동산 (XLRE)",
       "price": 44.64,
-      "changePct": 1.59
+      "changePct": 0.9
     }
   ],
   "forex": {
@@ -230,8 +230,8 @@
         "name": "필라델피아반도체",
         "symbol": "^SOX",
         "price": 9831.27,
-        "changePct": -2.91,
-        "changePoints": -294.35
+        "changePct": 1.75,
+        "changePoints": 168.63
       }
     ]
   },
@@ -404,13 +404,13 @@
   ],
   "aiAnalysis": {
     "keyIssues": [
-      "트럼프 대통령이 대중 칩 수출 통제 법안 서명에 유보적 입장을 보이자 엔비디아 +4.54%, 필라델피아반도체지수 +1.7%로 하루 만에 반등",
+      "트럼프 대통령이 대중 칩 수출 통제 법안 서명에 유보적 입장을 보이자 엔비디아 +4.36%, 필라델피아반도체지수 +1.7%로 하루 만에 반등",
       "11월 PCE 물가 전년비 3.8%, 근원 3.4%로 여전히 높았지만 증시는 반도체 반등에 무게, S&P500 +0.82%(7,378.44)",
       "다우지수 50,106.46으로 5만선 회복, 금융·산업·부동산 등 경기민감·방어 업종 고르게 상승",
       "트럼프 대통령의 이란 즉각 군사행동 없음 신호에 WTI -3.66%(81.25달러), 항공주 반등",
       "전일 코스피 +0.97%(5,223.44), 외국인 +206억(순매수)으로 14거래일 만에 매수 전환"
     ],
-    "domesticImpact": "지난 밤 미국은 트럼프 대통령이 반도체 수출 통제 법안 서명에 유보적인 모습을 보이면서 엔비디아가 4.54% 오르는 등 반도체가 하루 만에 반등했습니다. 한국 ETF(EWY)가 전일 대비 2.19% 오르고 유가도 3.66% 내려, 오늘 코스피는 반도체 대형주 중심의 반등 시도가 이어질 여건입니다. 다만 법안 서명 여부가 아직 확정되지 않았고 PCE 물가가 3.8%로 높아 금리 부담이 남아 있어, 성탄절 휴장 전 차익실현과의 힘겨루기가 예상됩니다.",
+    "domesticImpact": "지난 밤 미국은 트럼프 대통령이 반도체 수출 통제 법안 서명에 유보적인 모습을 보이면서 엔비디아가 4.36% 오르는 등 반도체가 하루 만에 반등했습니다. 한국 ETF(EWY)가 전일 대비 2.19% 오르고 유가도 3.66% 내려, 오늘 코스피는 반도체 대형주 중심의 반등 시도가 이어질 여건입니다. 다만 법안 서명 여부가 아직 확정되지 않았고 PCE 물가가 3.8%로 높아 금리 부담이 남아 있어, 성탄절 휴장 전 차익실현과의 힘겨루기가 예상됩니다.",
     "watchSectors": [
       "반도체(수출 통제 법안 서명 유보 기대)",
       "항공·여행(유가 -3.66%)",
@@ -418,7 +418,7 @@
       "지주·증권(주주환원 확대 기대)"
     ],
     "marketComments": {},
-    "summary": "지난 밤 뉴욕의 핵심은 트럼프 대통령이 대중 반도체 수출 통제 법안 서명에 유보적인 입장을 보인 일이었고, 이 소식에 엔비디아가 4.54% 오르며 전날 급락했던 반도체지수가 1.7% 반등했습니다. 11월 PCE 물가가 전년비 3.8%로 높게 나왔지만 시장은 반도체 반등에 무게를 두며 S&P500이 0.82% 올랐고, 다우는 5만선을 되찾았습니다. 트럼프 대통령이 이란에 대한 즉각적인 군사행동은 없다는 신호를 보내 유가는 3.66% 내렸습니다. 한국 ETF(EWY)가 2.19% 오른 만큼 오늘 코스피는 반도체 중심의 반등 시도가 예상되지만, 법안 서명 여부가 남은 변수입니다.",
+    "summary": "지난 밤 뉴욕의 핵심은 트럼프 대통령이 대중 반도체 수출 통제 법안 서명에 유보적인 입장을 보인 일이었고, 이 소식에 엔비디아가 4.36% 오르며 전날 급락했던 반도체지수가 1.7% 반등했습니다. 11월 PCE 물가가 전년비 3.8%로 높게 나왔지만 시장은 반도체 반등에 무게를 두며 S&P500이 0.82% 올랐고, 다우는 5만선을 되찾았습니다. 트럼프 대통령이 이란에 대한 즉각적인 군사행동은 없다는 신호를 보내 유가는 3.66% 내렸습니다. 한국 ETF(EWY)가 2.19% 오른 만큼 오늘 코스피는 반도체 중심의 반등 시도가 예상되지만, 법안 서명 여부가 남은 변수입니다.",
     "globalMarketTable": [
       {
         "label": "다우지수",
@@ -447,7 +447,7 @@
       }
     ],
     "usMarketPositives": [
-      "엔비디아 +4.54%, AMD +2.76%: 트럼프 대통령의 칩 수출 통제 법안 서명 유보 기대",
+      "엔비디아 +4.36%, AMD +2.52%: 트럼프 대통령의 칩 수출 통제 법안 서명 유보 기대",
       "항공주 반등(사우스웨스트 +3.8%, 유나이티드 +2.2%): 유가 3.66% 하락",
       "다우 5만선 회복, 금융·산업·부동산 업종 동반 강세",
       "주간 실업수당 청구 18만1천 건으로 노동시장 견조"
@@ -520,7 +520,7 @@
     "usNewsTable": [
       {
         "news": "트럼프, 칩 수출 통제 법안 서명 유보 시사(12/23)",
-        "content": "의회를 통과한 대중 칩 수출 통제 강화 법안에 대해 트럼프 대통령이 유보적인 입장을 보였다는 보도에 엔비디아 +4.54%",
+        "content": "의회를 통과한 대중 칩 수출 통제 강화 법안에 대해 트럼프 대통령이 유보적인 입장을 보였다는 보도에 엔비디아 +4.36%",
         "impact": "법안 시행이 늦춰지면 한국 반도체·장비주 규제 부담 완화"
       },
       {

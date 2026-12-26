@@ -21,6 +21,10 @@ import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { readJson } from "./telegram-utils.mjs";
 import { buildCommentLine } from "./promo-render-marketcap.mjs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { yahooPreviousClose } = require("../lib/yahoo-prev-close.js");
 
 const TEMPLATES_DIR = join(process.cwd(), "templates");
 const US_CAP_PATH = process.env.US_CAP_PATH || "./data/us-market-cap.json";
@@ -89,7 +93,8 @@ async function fetchYahooQuote(symbol) {
   // "마지막 값 바로 이전 값"을 전일종가로 쓴다.
   const closes = result.indicators?.quote?.[0]?.close || [];
   const validCloses = Array.isArray(closes) ? closes.filter((n) => n != null && Number.isFinite(Number(n))) : [];
-  const prevClose = meta.previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose;
+  // 2026-12-26: 전일 종가는 날짜 기준으로 찾는다(끝에서 두 번째 값은 장 마감 직후 그저께 종가가 될 수 있음) — lib/yahoo-prev-close.js
+  const prevClose = yahooPreviousClose(result, symbol).previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose;
   if (price == null || prevClose == null) throw new Error(`Yahoo ${symbol} no price`);
   const changePoints = price - prevClose;
   const changePct = (changePoints / prevClose) * 100;

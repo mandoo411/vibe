@@ -1,5 +1,6 @@
 const KIS_BASE_URL = (process.env.KIS_BASE_URL || "https://openapi.koreainvestment.com:9443").replace(/\/+$/, "");
 const { resolveIndicatorLive } = require("../lib/market-live");
+const { yahooPreviousClose } = require("../lib/yahoo-prev-close");
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -140,7 +141,8 @@ async function yahooQuote(symbol, label, { range = "2d" } = {}) {
   // 마지막 값 바로 이전 값을 전일종가로 우선 사용한다.
   const closes = result?.indicators?.quote?.[0]?.close || [];
   const validCloses = Array.isArray(closes) ? closes.filter((n) => n != null && Number.isFinite(Number(n))) : [];
-  const previous = toNum(meta.previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose);
+  // 2026-12-26: 전일 종가는 날짜 기준으로 찾는다(끝에서 두 번째 값은 장 마감 직후 그저께 종가가 될 수 있음) — lib/yahoo-prev-close.js
+  const previous = toNum(yahooPreviousClose(result, symbol).previousClose ?? validCloses.at(-2) ?? meta.chartPreviousClose);
   let changePct = null;
   if (price != null && previous) changePct = ((price - previous) / previous) * 100;
   const rmChgPct = toNum(meta.regularMarketChangePercent);

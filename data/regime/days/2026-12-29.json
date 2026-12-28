@@ -11,7 +11,22 @@
     "writtenAt": "2026-12-28T23:21:09.950Z"
   },
   "combined": {
-    "exposure": 0,
+    "exposure": 0.15,
     "regime": "방어"
+  },
+  "ai": {
+    "direction": "하락",
+    "rangeLow": -2.5,
+    "rangeHigh": -0.3,
+    "confidence": "보통",
+    "weight": -1,
+    "exposure": 0.3,
+    "reasons": [
+      "미국의 쿠바 공습과 칩 수출 통제 법 시행 전망에 한국 ETF(EWY)가 1.37% 내렸습니다.",
+      "오늘 삼성전자 배당락으로 지수에 기계적인 하락 압력이 있습니다.",
+      "전일 외국인 5,300억, 기관 1조8,038억 순매수는 낙폭을 줄일 수 있는 요인입니다."
+    ],
+    "writtenAt": "2026-12-28T23:23:15.508Z",
+    "late": false
   }
 }

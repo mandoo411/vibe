@@ -28,5 +28,27 @@
     ],
     "writtenAt": "2026-12-27T23:23:10.566Z",
     "late": false
+  },
+  "result": {
+    "kospi": {
+      "prevClose": 5246.43,
+      "open": 5173.2,
+      "close": 5139.09,
+      "chgPct": -2.05,
+      "ocPct": -0.66
+    },
+    "dirActual": "하락",
+    "ai": {
+      "dirMatch": true,
+      "inRange": false
+    },
+    "tracks": {
+      "rule": 0,
+      "ai": -0.002,
+      "combined": -0.001,
+      "kospiOC": -0.0066,
+      "kospiCC": -0.0205
+    },
+    "scoredAt": "2026-12-28T07:00:53.214Z"
   }
 }

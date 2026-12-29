@@ -1,109 +1,13 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-12-28 09:33 KST",
-    "from": "2026-12-28",
-    "to": "2027-01-11",
-    "historyFrom": "2026-09-29",
+    "lastUpdatedKst": "2026-12-29 12:28 KST",
+    "from": "2026-12-29",
+    "to": "2027-01-12",
+    "historyFrom": "2026-09-30",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
-    {
-      "date": "2026-09-29",
-      "event": "S&P/Case-Shiller 20-City Home Price MoM s.a",
-      "country": "US",
-      "time": "22:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "0.3",
-      "previous": "0.3",
-      "estimate": "0.2",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-29",
-      "event": "S&P/Case-Shiller Home Price YoY",
-      "country": "US",
-      "time": "22:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "2.5",
-      "previous": "2.2",
-      "estimate": "2.2",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-29",
-      "event": "CB Consumer Confidence",
-      "country": "US",
-      "time": "23:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "84.2",
-      "previous": "88.6",
-      "estimate": "89.2",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-29",
-      "event": "JOLTs Job Openings",
-      "country": "US",
-      "time": "23:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "7.19",
-      "previous": "7.335",
-      "estimate": "7.225",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-30",
-      "event": "52-Week Bill Auction Allotted at High",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "70.21",
-      "previous": "34.18",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-09-30",
-      "event": "52-Week Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "3.07",
-      "previous": "3.61",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-09-30",
-      "event": "52-Week Bill Auction Total Accepted",
-      "country": "US",
-      "time": "00:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "59.1671",
-      "previous": "55.135",
-      "estimate": "",
-      "unit": "$"
-    },
-    {
-      "date": "2026-09-30",
-      "event": "API Crude Oil Stock Change",
-      "country": "US",
-      "time": "05:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "1.019",
-      "previous": "1.786",
-      "estimate": "-1.921",
-      "unit": ""
-    },
     {
       "date": "2026-09-30",
       "event": "MBA 5/1 ARM Contract Rate",
@@ -591,7 +495,7 @@
       "time": "08:00",
       "impact": "high",
       "importance": 3,
-      "actual": "103.31",
+      "actual": "103.3",
       "previous": "102.93",
       "estimate": "",
       "unit": ""
@@ -3508,7 +3412,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "103.58",
-      "previous": "103.31",
+      "previous": "103.3",
       "estimate": "",
       "unit": ""
     },
@@ -6267,7 +6171,7 @@
       "time": "08:00",
       "impact": "high",
       "importance": 3,
-      "actual": "103.37",
+      "actual": "103.36",
       "previous": "103.58",
       "estimate": "",
       "unit": ""
@@ -8705,7 +8609,7 @@
       "importance": 3,
       "actual": "-162.7",
       "previous": "-149.5",
-      "estimate": "-148",
+      "estimate": "-147.2",
       "unit": "$"
     },
     {
@@ -8715,46 +8619,10 @@
       "time": "00:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "-1.9",
       "previous": "6.8",
       "estimate": "",
       "unit": ""
-    },
-    {
-      "date": "2026-12-29",
-      "event": "3-Month Bill Auction Allotted at High",
-      "country": "US",
-      "time": "01:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "4",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-29",
-      "event": "3-Month Bill Auction Bid-to-Cover",
-      "country": "US",
-      "time": "01:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "2.82",
-      "estimate": "",
-      "unit": ""
-    },
-    {
-      "date": "2026-12-29",
-      "event": "3-Month Bill Auction Total Accepted",
-      "country": "US",
-      "time": "01:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "",
-      "estimate": "",
-      "unit": "$"
     },
     {
       "date": "2026-12-29",
@@ -8763,7 +8631,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "74.74",
       "previous": "10.68",
       "estimate": "",
       "unit": "%"
@@ -8775,7 +8643,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "3.02",
       "previous": "2.69",
       "estimate": "",
       "unit": ""
@@ -8787,7 +8655,7 @@
       "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "89.6544",
       "previous": "89.0703",
       "estimate": "",
       "unit": "$"
@@ -8796,10 +8664,10 @@
       "date": "2026-12-29",
       "event": "2-Year Note Auction Allotted at High",
       "country": "US",
-      "time": "03:00",
+      "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "82",
       "previous": "74.54",
       "estimate": "",
       "unit": "%"
@@ -8808,10 +8676,10 @@
       "date": "2026-12-29",
       "event": "2-Year Note Auction Bid-to-Cover",
       "country": "US",
-      "time": "03:00",
+      "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "2.47",
       "previous": "2.65",
       "estimate": "",
       "unit": ""
@@ -8820,10 +8688,10 @@
       "date": "2026-12-29",
       "event": "2-Year Note Auction Total Accepted",
       "country": "US",
-      "time": "03:00",
+      "time": "01:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "69",
       "previous": "69.0001",
       "estimate": "",
       "unit": "$"
@@ -8835,7 +8703,7 @@
       "time": "03:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "49.19",
       "previous": "63.47",
       "estimate": "",
       "unit": "%"
@@ -8847,7 +8715,7 @@
       "time": "03:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "2.26",
       "previous": "2.37",
       "estimate": "",
       "unit": ""
@@ -8859,8 +8727,44 @@
       "time": "03:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "70",
       "previous": "70",
+      "estimate": "",
+      "unit": "$"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "3-Month Bill Auction Allotted at High",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "4.86",
+      "previous": "4",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "3-Month Bill Auction Bid-to-Cover",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "2.92",
+      "previous": "2.82",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2026-12-29",
+      "event": "3-Month Bill Auction Total Accepted",
+      "country": "US",
+      "time": "03:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "",
       "estimate": "",
       "unit": "$"
     },
@@ -8871,7 +8775,7 @@
       "time": "06:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "100.7",
       "previous": "103.5",
       "estimate": "",
       "unit": ""
@@ -8945,92 +8849,8 @@
       "importance": 3,
       "actual": "",
       "previous": "2.484",
-      "estimate": "",
+      "estimate": "-2.1",
       "unit": ""
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 5/1 ARM Contract Rate",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "6.39",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 5/1 ARM Effective Rate",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "6.68",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 15-Year Mortgage Contract Rate",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "6.66",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 15-Year Mortgage Effective Rate",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "6.91",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 15-Year Mortgage Points",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "0.99",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 30-Year Mortgage Rate",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "7.3",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-12-30",
-      "event": "MBA 5/1 ARM Points",
-      "country": "US",
-      "time": "21:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "",
-      "previous": "0.8",
-      "estimate": "",
-      "unit": "%"
     },
     {
       "date": "2026-12-30",
@@ -9041,7 +8861,7 @@
       "importance": 3,
       "actual": "",
       "previous": "57.4",
-      "estimate": "55.9",
+      "estimate": "56",
       "unit": ""
     },
     {
@@ -9077,7 +8897,7 @@
       "importance": 3,
       "actual": "",
       "previous": "0.828",
-      "estimate": "",
+      "estimate": "-2.1",
       "unit": ""
     },
     {
@@ -9089,7 +8909,7 @@
       "importance": 3,
       "actual": "",
       "previous": "0.877",
-      "estimate": "",
+      "estimate": "4.21",
       "unit": ""
     },
     {
@@ -9124,7 +8944,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "103.37",
+      "previous": "103.36",
       "estimate": "",
       "unit": ""
     },
@@ -9137,7 +8957,7 @@
       "importance": 3,
       "actual": "",
       "previous": "2.7",
-      "estimate": "",
+      "estimate": "2.68",
       "unit": "%"
     },
     {
@@ -9221,7 +9041,7 @@
       "importance": 3,
       "actual": "",
       "previous": "100.2",
-      "estimate": "",
+      "estimate": "87.9",
       "unit": "%"
     },
     {
@@ -9268,7 +9088,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "4",
+      "previous": "4.86",
       "estimate": "",
       "unit": "%"
     },
@@ -9280,7 +9100,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "2.82",
+      "previous": "2.92",
       "estimate": "",
       "unit": ""
     },
@@ -9304,7 +9124,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "10.68",
+      "previous": "74.74",
       "estimate": "",
       "unit": "%"
     },
@@ -9316,7 +9136,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "2.69",
+      "previous": "3.02",
       "estimate": "",
       "unit": ""
     },
@@ -9328,9 +9148,201 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "89.0703",
+      "previous": "89.6544",
       "estimate": "",
       "unit": "$"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "JOLTs Job Openings",
+      "country": "US",
+      "time": "00:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "7.739",
+      "estimate": "7.75",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-06",
+      "event": "ISM Manufacturing Employment",
+      "country": "US",
+      "time": "00:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "54.2",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-06",
+      "event": "ISM Manufacturing PMI",
+      "country": "US",
+      "time": "00:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "55.4",
+      "estimate": "55.1",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-06",
+      "event": "API Crude Oil Stock Change",
+      "country": "US",
+      "time": "06:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "2.484",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 5/1 ARM Contract Rate",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "6.39",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 5/1 ARM Effective Rate",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "6.68",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 15-Year Mortgage Contract Rate",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "6.66",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 15-Year Mortgage Effective Rate",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "6.91",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 15-Year Mortgage Points",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "0.99",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 30-Year Mortgage Rate",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "7.3",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "MBA 5/1 ARM Points",
+      "country": "US",
+      "time": "21:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "0.8",
+      "estimate": "",
+      "unit": "%"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "ADP Employment Change",
+      "country": "US",
+      "time": "22:15",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "76",
+      "estimate": "45",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-07",
+      "event": "EIA Ethanol Production",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "1190",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-07",
+      "event": "EIA Ethanol Stocks",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "24580",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-07",
+      "event": "EIA Crude Oil Stocks Change",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "0.828",
+      "estimate": "",
+      "unit": ""
+    },
+    {
+      "date": "2027-01-07",
+      "event": "EIA Gasoline Stocks Change",
+      "country": "US",
+      "time": "00:30",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "0.877",
+      "estimate": "",
+      "unit": ""
     }
   ],
   "krIPO": [],
@@ -9338,58 +9350,44 @@
   "eventAnalysis": [
     {
       "type": "macro",
-      "date": "2026-12-28",
-      "title": "소매재고 (Retail Inventories)",
-      "expected": "이전 0.6%",
-      "why": "소매재고는 소비자 수요의 변화를 반영하며, 현재 경제 상황을 진단하는 데 중요합니다.",
-      "bull": "소매재고가 예상보다 높으면 소비 증가 신호로 해석되어 주식 시장이 상승할 것입니다.",
-      "bear": "소매재고가 예상보다 낮으면 소비 둔화 우려로 인해 주식 시장이 하락할 것입니다.",
+      "date": "2026-12-29",
+      "title": "달라스 연준 제조업 지수",
+      "expected": "예측 0 / 이전 6.8",
+      "why": "제조업 지수는 경제 전반의 건강성을 나타내며, 최근 경기 둔화 우려가 커지고 있습니다.",
+      "bull": "지수가 예상보다 높게 나올 경우, 제조업 관련 주식과 원자재 가격이 상승할 것입니다.",
+      "bear": "지수가 예상보다 낮게 나오면, 경기 침체 우려가 커져 주식 시장이 하락할 가능성이 큽니다.",
       "watch": [
-        "소비자신뢰지수",
         "S&P 500",
-        "소비재"
-      ]
-    },
-    {
-      "type": "macro",
-      "date": "2026-12-28",
-      "title": "도매재고 (Wholesale Inventories)",
-      "expected": "이전 0.9%",
-      "why": "도매재고는 공급망의 건강성을 나타내며, 경제 성장의 선행 지표로 여겨집니다.",
-      "bull": "도매재고가 예상보다 높으면 기업의 생산 증가 기대감으로 주식이 상승할 것입니다.",
-      "bear": "도매재고가 예상보다 낮으면 공급망 문제로 주식 시장이 하락할 것입니다.",
-      "watch": [
         "제조업지수",
-        "소비자물가지수",
-        "산업재"
-      ]
-    },
-    {
-      "type": "macro",
-      "date": "2026-12-28",
-      "title": "상품무역수지 (Goods Trade Balance)",
-      "expected": "예상 -148억 / 이전 -149.5억",
-      "why": "상품무역수지는 무역의 건전성을 나타내며, 환율에 큰 영향을 미칩니다.",
-      "bull": "상품무역수지가 개선되면 달러 강세로 이어져 외환 시장이 긍정적으로 반응할 것입니다.",
-      "bear": "상품무역수지가 악화되면 달러 약세로 이어져 외환 시장이 부정적으로 반응할 것입니다.",
-      "watch": [
-        "무역수지",
-        "환율",
-        "수출입지수"
+        "원자재 가격"
       ]
     },
     {
       "type": "macro",
       "date": "2026-12-29",
-      "title": "달라스 연준 제조업지수 (Dallas Fed Manufacturing Index)",
-      "expected": "이전 6.8",
-      "why": "제조업지수는 경제 활동의 건강성을 나타내며, 투자자들에게 중요한 신호를 제공합니다.",
-      "bull": "제조업지수가 예상보다 높으면 경기 회복 기대감으로 주식 시장이 상승할 것입니다.",
-      "bear": "제조업지수가 예상보다 낮으면 경기 둔화 우려로 주식 시장이 하락할 것입니다.",
+      "title": "6개월물 국채 입찰",
+      "expected": "예측 74.74% / 이전 10.68%",
+      "why": "국채 입찰 결과는 금리 전망에 영향을 미치며, 투자자 심리를 반영합니다.",
+      "bull": "입찰 성과가 좋으면 금리가 하락하고, 주식 시장이 긍정적으로 반응할 것입니다.",
+      "bear": "입찰 성과가 부진할 경우, 금리가 상승하며 주식 시장에 부정적인 영향을 미칠 수 있습니다.",
       "watch": [
-        "제조업 PMI",
-        "산업생산",
-        "S&P 500"
+        "금리",
+        "채권시장",
+        "주식시장"
+      ]
+    },
+    {
+      "type": "macro",
+      "date": "2026-12-29",
+      "title": "2년물 국채 입찰",
+      "expected": "예측 82% / 이전 74.54%",
+      "why": "단기 금리에 대한 시장의 기대를 반영하며, 금리 인상 우려와 관련이 깊습니다.",
+      "bull": "입찰 성과가 예상보다 좋으면, 단기 금리가 하락하고 주식 시장이 상승할 것입니다.",
+      "bear": "입찰 성과가 예상보다 나쁘면, 금리 인상 우려가 커져 주식 시장이 하락할 수 있습니다.",
+      "watch": [
+        "금리",
+        "채권시장",
+        "주식시장"
       ]
     }
   ]

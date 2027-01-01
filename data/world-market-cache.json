@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:15:21.422Z",
+  "updatedAt": "2027-01-01T05:48:29.648Z",
   "source": "companiesmarketcap.com",
   "symbolCount": 100,
   "withMarketCap": 100,
@@ -100,23 +100,23 @@
     },
     "10": {
       "rank": 10,
-      "name": "TSMC",
+      "name": "Saudi Aramco",
       "symbol": "10",
+      "marketCap": 1760801981505,
+      "netIncome": 224007000000,
+      "revenue": 477241942092,
+      "price": null,
+      "changePct": 0.61
+    },
+    "11": {
+      "rank": 11,
+      "name": "TSMC",
+      "symbol": "11",
       "marketCap": 1758681104384,
       "netIncome": 95821600000,
       "revenue": 155166085288,
       "price": 339.09,
       "changePct": -0.67
-    },
-    "11": {
-      "rank": 11,
-      "name": "Saudi Aramco",
-      "symbol": "11",
-      "marketCap": 1704426833320,
-      "netIncome": 224007000000,
-      "revenue": 477241942092,
-      "price": null,
-      "changePct": 0.61
     },
     "12": {
       "rank": 12,
@@ -162,7 +162,7 @@
       "rank": 16,
       "name": "Samsung",
       "symbol": "16",
-      "marketCap": 862017358317,
+      "marketCap": 859884355282,
       "netIncome": 201077000000,
       "revenue": 438123514176,
       "price": null,
@@ -232,7 +232,7 @@
       "rank": 23,
       "name": "SK Hynix",
       "symbol": "23",
-      "marketCap": 595812082776,
+      "marketCap": 594337786501,
       "netIncome": 163665000000,
       "revenue": 186124256938,
       "price": null,
@@ -342,11 +342,11 @@
       "rank": 34,
       "name": "Tencent",
       "symbol": "34",
-      "marketCap": 402781470000,
+      "marketCap": 402420150000,
       "netIncome": 36150700000,
       "revenue": 99659103529,
-      "price": 44.59,
-      "changePct": 0.2
+      "price": 44.55,
+      "changePct": 0.09
     },
     "35": {
       "rank": 35,
@@ -382,7 +382,7 @@
       "rank": 38,
       "name": "Roche",
       "symbol": "38",
-      "marketCap": 380172050616,
+      "marketCap": 382381591639,
       "netIncome": 21438700000,
       "revenue": null,
       "price": null,
@@ -620,53 +620,53 @@
     },
     "62": {
       "rank": 62,
-      "name": "Netflix",
+      "name": "Nestlé",
       "symbol": "62",
+      "marketCap": 257429201521,
+      "netIncome": null,
+      "revenue": 109275376851,
+      "price": null,
+      "changePct": 0.37
+    },
+    "63": {
+      "rank": 63,
+      "name": "Netflix",
+      "symbol": "63",
       "marketCap": 255988367360,
       "netIncome": 17700300000,
       "revenue": null,
       "price": 62.34,
       "changePct": 0.1
     },
-    "63": {
-      "rank": 63,
-      "name": "Nestlé",
-      "symbol": "63",
-      "marketCap": 255941681218,
-      "netIncome": null,
-      "revenue": 109275376851,
-      "price": null,
-      "changePct": 0.37
-    },
     "64": {
       "rank": 64,
-      "name": "Morgan Stanley",
+      "name": "L'Oréal",
       "symbol": "64",
+      "marketCap": 255735738431,
+      "netIncome": null,
+      "revenue": null,
+      "price": null,
+      "changePct": -0.22
+    },
+    "65": {
+      "rank": 65,
+      "name": "Morgan Stanley",
+      "symbol": "65",
       "marketCap": 255510773760,
       "netIncome": 26597000000,
       "revenue": null,
       "price": 163.47,
       "changePct": -0.55
     },
-    "65": {
-      "rank": 65,
+    "66": {
+      "rank": 66,
       "name": "Amgen",
-      "symbol": "65",
+      "symbol": "66",
       "marketCap": 254406885376,
       "netIncome": null,
       "revenue": null,
       "price": 470.33,
       "changePct": -0.54
-    },
-    "66": {
-      "rank": 66,
-      "name": "L'Oréal",
-      "symbol": "66",
-      "marketCap": 254347622747,
-      "netIncome": null,
-      "revenue": null,
-      "price": null,
-      "changePct": -0.22
     },
     "67": {
       "rank": 67,
@@ -780,23 +780,23 @@
     },
     "78": {
       "rank": 78,
-      "name": "Lam Research",
+      "name": "Siemens",
       "symbol": "78",
+      "marketCap": 215946448589,
+      "netIncome": null,
+      "revenue": null,
+      "price": null,
+      "changePct": 0.79
+    },
+    "79": {
+      "rank": 79,
+      "name": "Lam Research",
+      "symbol": "79",
       "marketCap": 215219650560,
       "netIncome": null,
       "revenue": null,
       "price": 172.29,
       "changePct": -2.02
-    },
-    "79": {
-      "rank": 79,
-      "name": "Siemens",
-      "symbol": "79",
-      "marketCap": 214774306384,
-      "netIncome": null,
-      "revenue": null,
-      "price": null,
-      "changePct": 0.79
     },
     "80": {
       "rank": 80,
@@ -872,7 +872,7 @@
       "rank": 87,
       "name": "Inditex",
       "symbol": "87",
-      "marketCap": 195016391002,
+      "marketCap": 196080703332,
       "netIncome": null,
       "revenue": null,
       "price": null,
@@ -892,7 +892,7 @@
       "rank": 89,
       "name": "Allianz SE",
       "symbol": "89",
-      "marketCap": 191237174922,
+      "marketCap": 192280861979,
       "netIncome": 19956900000,
       "revenue": 172554383240,
       "price": null,
@@ -900,23 +900,23 @@
     },
     "90": {
       "rank": 90,
-      "name": "Abbott Laboratories",
+      "name": "LVMH",
       "symbol": "90",
+      "marketCap": 191047595519,
+      "netIncome": 19102500000,
+      "revenue": null,
+      "price": null,
+      "changePct": -0.89
+    },
+    "91": {
+      "rank": 91,
+      "name": "Abbott Laboratories",
+      "symbol": "91",
       "marketCap": 190530895872,
       "netIncome": null,
       "revenue": null,
       "price": 110.01,
       "changePct": -1.28
-    },
-    "91": {
-      "rank": 91,
-      "name": "LVMH",
-      "symbol": "91",
-      "marketCap": 190010602546,
-      "netIncome": 19102500000,
-      "revenue": null,
-      "price": null,
-      "changePct": -0.89
     },
     "92": {
       "rank": 92,
@@ -962,10 +962,10 @@
       "rank": 96,
       "name": "International Holding Company",
       "symbol": "96",
-      "marketCap": 183954664898,
+      "marketCap": 184014787021,
       "netIncome": null,
       "revenue": null,
-      "price": 83.86,
+      "price": 83.89,
       "changePct": 0
     },
     "97": {
@@ -992,7 +992,7 @@
       "rank": 99,
       "name": "MediaTek",
       "symbol": "99",
-      "marketCap": 180384909677,
+      "marketCap": 180642389462,
       "netIncome": null,
       "revenue": null,
       "price": null,

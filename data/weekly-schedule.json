@@ -1,109 +1,13 @@
 {
   "meta": {
     "title": "매일 증시 일정",
-    "lastUpdatedKst": "2026-12-31 10:31 KST",
-    "from": "2026-12-31",
-    "to": "2027-01-14",
-    "historyFrom": "2026-10-02",
+    "lastUpdatedKst": "2027-01-01 10:47 KST",
+    "from": "2027-01-01",
+    "to": "2027-01-15",
+    "historyFrom": "2026-10-03",
     "source": "investing+forexfactory+38-detail+claude"
   },
   "economicCalendar": [
-    {
-      "date": "2026-10-02",
-      "event": "Average Hourly Earnings MoM",
-      "country": "US",
-      "time": "21:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "0.3",
-      "previous": "0.3",
-      "estimate": "0.3",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Average Hourly Earnings YoY",
-      "country": "US",
-      "time": "21:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "3.2",
-      "previous": "3.1",
-      "estimate": "3.2",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Participation Rate",
-      "country": "US",
-      "time": "21:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "61.8",
-      "previous": "61.6",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Non Farm Payrolls",
-      "country": "US",
-      "time": "21:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "3",
-      "previous": "186",
-      "estimate": "90",
-      "unit": ""
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Unemployment Rate",
-      "country": "US",
-      "time": "21:30",
-      "impact": "high",
-      "importance": 3,
-      "actual": "4.2",
-      "previous": "4.1",
-      "estimate": "4.1",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Durable Goods Orders Ex Transp MoM Final",
-      "country": "US",
-      "time": "23:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "0.3",
-      "previous": "0.7",
-      "estimate": "",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-02",
-      "event": "Factory Orders MoM",
-      "country": "US",
-      "time": "23:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "0.3",
-      "previous": "0.8",
-      "estimate": "0.1",
-      "unit": "%"
-    },
-    {
-      "date": "2026-10-03",
-      "event": "Baker Hughes Gas Rig Count",
-      "country": "US",
-      "time": "03:00",
-      "impact": "high",
-      "importance": 3,
-      "actual": "133",
-      "previous": "135",
-      "estimate": "",
-      "unit": ""
-    },
     {
       "date": "2026-10-05",
       "event": "ISM Services PMI",
@@ -2919,7 +2823,7 @@
       "time": "08:00",
       "impact": "high",
       "importance": 3,
-      "actual": "2.8",
+      "actual": "2.9",
       "previous": "3",
       "estimate": "2.85",
       "unit": "%"
@@ -5680,7 +5584,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "2.7",
-      "previous": "2.8",
+      "previous": "2.9",
       "estimate": "2.85",
       "unit": "%"
     },
@@ -8463,7 +8367,7 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "15.4",
       "previous": "-28",
       "estimate": "",
       "unit": ""
@@ -8475,7 +8379,7 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "20.5",
       "previous": "27.3",
       "estimate": "",
       "unit": ""
@@ -8487,8 +8391,8 @@
       "time": "22:30",
       "impact": "high",
       "importance": 3,
-      "actual": "",
-      "previous": "181",
+      "actual": "188",
+      "previous": "182",
       "estimate": "190",
       "unit": ""
     },
@@ -8496,10 +8400,10 @@
       "date": "2027-01-01",
       "event": "4-Week Bill Auction Allotted at High",
       "country": "US",
-      "time": "01:30",
+      "time": "00:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "99.23",
       "previous": "81.32",
       "estimate": "",
       "unit": "%"
@@ -8508,10 +8412,10 @@
       "date": "2027-01-01",
       "event": "4-Week Bill Auction Bid-to-Cover",
       "country": "US",
-      "time": "01:30",
+      "time": "00:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
+      "actual": "2.99",
       "previous": "2.89",
       "estimate": "",
       "unit": ""
@@ -8520,11 +8424,11 @@
       "date": "2027-01-01",
       "event": "4-Week Bill Auction Total Accepted",
       "country": "US",
-      "time": "01:30",
+      "time": "00:00",
       "impact": "high",
       "importance": 3,
-      "actual": "",
-      "previous": "",
+      "actual": "97.7934",
+      "previous": "96.8712",
       "estimate": "",
       "unit": "$"
     },
@@ -8657,7 +8561,7 @@
       "importance": 3,
       "actual": "",
       "previous": "7.739",
-      "estimate": "7.75",
+      "estimate": "7.74",
       "unit": ""
     },
     {
@@ -8681,7 +8585,7 @@
       "importance": 3,
       "actual": "",
       "previous": "55.4",
-      "estimate": "55.1",
+      "estimate": "55",
       "unit": ""
     },
     {
@@ -8789,7 +8693,7 @@
       "importance": 3,
       "actual": "",
       "previous": "76",
-      "estimate": "45",
+      "estimate": "43",
       "unit": ""
     },
     {
@@ -8872,7 +8776,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "181",
+      "previous": "188",
       "estimate": "",
       "unit": ""
     },
@@ -8897,7 +8801,7 @@
       "importance": 3,
       "actual": "",
       "previous": "-120.3",
-      "estimate": "-117.1",
+      "estimate": "-118.8",
       "unit": "$"
     },
     {
@@ -8908,7 +8812,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "-28",
+      "previous": "15.4",
       "estimate": "",
       "unit": ""
     },
@@ -8920,7 +8824,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "27.3",
+      "previous": "20.5",
       "estimate": "",
       "unit": ""
     },
@@ -8957,7 +8861,7 @@
       "importance": 3,
       "actual": "",
       "previous": "1",
-      "estimate": "-0.5",
+      "estimate": "-0.8",
       "unit": "%"
     },
     {
@@ -8969,7 +8873,7 @@
       "importance": 3,
       "actual": "",
       "previous": "55.8",
-      "estimate": "55.2",
+      "estimate": "55",
       "unit": ""
     },
     {
@@ -8980,7 +8884,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "81.32",
+      "previous": "99.23",
       "estimate": "",
       "unit": "%"
     },
@@ -8992,7 +8896,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "2.89",
+      "previous": "2.99",
       "estimate": "",
       "unit": ""
     },
@@ -9004,7 +8908,7 @@
       "impact": "high",
       "importance": 3,
       "actual": "",
-      "previous": "",
+      "previous": "97.7934",
       "estimate": "",
       "unit": "$"
     },
@@ -9029,7 +8933,7 @@
       "importance": 3,
       "actual": "",
       "previous": "3",
-      "estimate": "3.1",
+      "estimate": "3.2",
       "unit": "%"
     },
     {
@@ -9249,6 +9153,18 @@
       "unit": "%"
     },
     {
+      "date": "2027-01-13",
+      "event": "WASDE Poultry Production",
+      "country": "US",
+      "time": "02:00",
+      "impact": "high",
+      "importance": 3,
+      "actual": "",
+      "previous": "55.047",
+      "estimate": "",
+      "unit": ""
+    },
+    {
       "date": "2027-01-14",
       "event": "코스피200 옵션 만기일",
       "country": "KR",
@@ -9266,30 +9182,31 @@
   "eventAnalysis": [
     {
       "type": "macro",
-      "date": "2026-12-31",
-      "title": "소비자물가지수 (CPI)",
-      "expected": "예측 102.68 / 이전 103.36",
-      "why": "물가 상승률이 지속되고 있어 소비자 물가 지수를 주목해야 합니다. 이전 발표와 비교해 상승세가 이어지고 있습니다.",
-      "bull": "지수가 예상보다 높게 나오면 금리가 상승하고, 원화가 강세를 보일 가능성이 큽니다.",
-      "bear": "지수가 예상보다 낮으면 주식 시장이 약세를 보이고, 원화가 약세로 돌아설 수 있습니다.",
+      "date": "2027-01-01",
+      "title": "수출 (YoY)",
+      "expected": "예측 87.9% / 이전 100.2%",
+      "why": "수출 성장률이 둔화되고 있는지 확인하기 위해 주목받고 있습니다. 시장은 글로벌 수요 감소를 반영하고 있습니다.",
+      "bull": "수출 증가율이 예상보다 높게 나올 경우, 원화 강세와 함께 수출 관련 주식이 상승할 것입니다.",
+      "bear": "수출 증가율이 예상보다 낮으면, 원화 약세와 함께 수출 관련 주식이 하락할 것입니다.",
       "watch": [
-        "금리",
-        "환율",
-        "소비자신뢰지수"
+        "수출입물가",
+        "제조업 PMI",
+        "삼성전자",
+        "LG화학"
       ]
     },
     {
       "type": "macro",
-      "date": "2026-12-31",
-      "title": "물가상승률 (Inflation Rate)",
-      "expected": "예측 2.68% / 이전 2.7%",
-      "why": "물가 상승률은 경제 전반에 영향을 미치므로 주의 깊게 살펴봐야 합니다. 최근 물가 상승세가 둔화되고 있는지 확인할 필요가 있습니다.",
-      "bull": "물가 상승률이 예상보다 높으면 금리가 인상될 가능성이 커지고, 주식 시장에 긍정적 영향을 미칠 수 있습니다.",
-      "bear": "물가 상승률이 예상보다 낮으면 금리 인상 우려가 줄어들고, 주식 시장이 부진할 수 있습니다.",
+      "date": "2027-01-04",
+      "title": "제조업 PMI",
+      "why": "제조업 경기를 가늠하는 중요한 지표로, 경기 회복 여부를 판단하는 데 사용됩니다.",
+      "bull": "PMI가 50을 초과하면 제조업체의 확장이 기대되며, 관련 주식이 상승할 것입니다.",
+      "bear": "PMI가 50 이하로 나오면 경기 위축 우려가 커져 관련 주식이 하락할 것입니다.",
       "watch": [
-        "소비자물가지수",
-        "금리",
-        "주식시장"
+        "수출",
+        "소비자물가",
+        "현대차",
+        "기아"
       ]
     }
   ]

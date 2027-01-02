@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-26T05:21:46.221Z",
+  "updatedAt": "2027-01-02T05:38:52.510Z",
   "window": {
-    "since": "2026-09-30",
+    "since": "2026-10-06",
     "days": 40,
     "samples": 1000
   },
@@ -16,132 +16,132 @@
     "LIFT_TO_WEIGHT": 0.5
   },
   "baseline": {
-    "avg": -0.33,
-    "open": -0.11,
-    "close": -0.55
+    "avg": -0.64,
+    "open": 0.03,
+    "close": -1.31
   },
   "weights": {
-    "institution": 1.19,
-    "bothFlow": 1.3,
-    "gapHold": 1.08,
-    "gapModerate": 0.84,
-    "smallTurnover": 0.86,
-    "turnoverBand": 0.67,
-    "momentum": 1,
-    "kosdaqLead": 1.09,
-    "longTrend": 0.96,
-    "liquidity": 0.9,
+    "institution": 1.23,
+    "bothFlow": 1.28,
+    "gapHold": 1.11,
+    "gapModerate": 0.8,
+    "smallTurnover": 0.96,
+    "turnoverBand": 0.82,
+    "momentum": 0.98,
+    "kosdaqLead": 1.06,
+    "longTrend": 0.88,
+    "liquidity": 0.82,
     "catalyst": 1
   },
   "detail": [
     {
       "key": "institution",
-      "n": 606,
-      "avg": 0.07,
-      "open": 0.07,
-      "close": 0.07,
-      "openWin": 44.88,
-      "closeWin": 45.21,
-      "weight": 1.19
+      "n": 601,
+      "avg": -0.16,
+      "open": 0.25,
+      "close": -0.57,
+      "openWin": 47.75,
+      "closeWin": 40.1,
+      "weight": 1.23
     },
     {
       "key": "bothFlow",
       "n": 246,
-      "avg": 0.33,
-      "open": 0,
-      "close": 0.66,
-      "openWin": 43.5,
-      "closeWin": 47.15,
-      "weight": 1.3
+      "avg": -0.01,
+      "open": 0.21,
+      "close": -0.23,
+      "openWin": 46.75,
+      "closeWin": 40.24,
+      "weight": 1.28
     },
     {
       "key": "gapHold",
-      "n": 505,
-      "avg": -0.16,
-      "open": -0.01,
-      "close": -0.32,
-      "openWin": 42.38,
-      "closeWin": 45.15,
-      "weight": 1.08
+      "n": 594,
+      "avg": -0.41,
+      "open": 0.3,
+      "close": -1.12,
+      "openWin": 48.32,
+      "closeWin": 39.39,
+      "weight": 1.11
     },
     {
       "key": "gapModerate",
-      "n": 302,
-      "avg": -0.69,
-      "open": -0.35,
-      "close": -1.03,
-      "openWin": 36.75,
-      "closeWin": 38.74,
-      "weight": 0.84
+      "n": 338,
+      "avg": -1.08,
+      "open": 0.01,
+      "close": -2.18,
+      "openWin": 41.12,
+      "closeWin": 30.47,
+      "weight": 0.8
     },
     {
       "key": "smallTurnover",
-      "n": 137,
-      "avg": -0.67,
-      "open": 0.38,
-      "close": -1.72,
-      "openWin": 49.64,
-      "closeWin": 39.42,
-      "weight": 0.86
-    },
-    {
-      "key": "turnoverBand",
-      "n": 64,
-      "avg": -1.3,
-      "open": -0.63,
-      "close": -1.97,
-      "openWin": 34.38,
-      "closeWin": 35.94,
-      "weight": 0.67
-    },
-    {
-      "key": "momentum",
-      "n": 342,
-      "avg": -0.34,
-      "open": 0.17,
-      "close": -0.85,
-      "openWin": 45.61,
-      "closeWin": 42.11,
-      "weight": 1
-    },
-    {
-      "key": "kosdaqLead",
-      "n": 504,
-      "avg": -0.14,
-      "open": 0.14,
-      "close": -0.41,
-      "openWin": 46.03,
-      "closeWin": 43.25,
-      "weight": 1.09
-    },
-    {
-      "key": "longTrend",
-      "n": 331,
-      "avg": -0.42,
-      "open": 0.01,
-      "close": -0.85,
-      "openWin": 45.62,
-      "closeWin": 40.18,
+      "n": 142,
+      "avg": -0.75,
+      "open": 0.61,
+      "close": -2.11,
+      "openWin": 50.7,
+      "closeWin": 35.92,
       "weight": 0.96
     },
     {
+      "key": "turnoverBand",
+      "n": 74,
+      "avg": -1.15,
+      "open": -0.29,
+      "close": -2,
+      "openWin": 37.84,
+      "closeWin": 36.49,
+      "weight": 0.82
+    },
+    {
+      "key": "momentum",
+      "n": 386,
+      "avg": -0.69,
+      "open": 0.5,
+      "close": -1.88,
+      "openWin": 51.55,
+      "closeWin": 34.72,
+      "weight": 0.98
+    },
+    {
+      "key": "kosdaqLead",
+      "n": 495,
+      "avg": -0.52,
+      "open": 0.29,
+      "close": -1.33,
+      "openWin": 48.48,
+      "closeWin": 36.36,
+      "weight": 1.06
+    },
+    {
+      "key": "longTrend",
+      "n": 288,
+      "avg": -0.92,
+      "open": 0.03,
+      "close": -1.86,
+      "openWin": 46.18,
+      "closeWin": 32.99,
+      "weight": 0.88
+    },
+    {
       "key": "liquidity",
-      "n": 146,
-      "avg": -0.58,
-      "open": 0.14,
-      "close": -1.29,
-      "openWin": 48.63,
-      "closeWin": 41.78,
-      "weight": 0.9
+      "n": 140,
+      "avg": -1.08,
+      "open": 0.07,
+      "close": -2.22,
+      "openWin": 47.86,
+      "closeWin": 35.71,
+      "weight": 0.82
     },
     {
       "key": "catalyst",
       "n": 13,
-      "avg": -0.19,
-      "open": -0.13,
-      "close": -0.25,
-      "openWin": 30.77,
-      "closeWin": 53.85,
+      "avg": -0.6,
+      "open": 0.06,
+      "close": -1.26,
+      "openWin": 46.15,
+      "closeWin": 38.46,
       "weight": 1
     }
   ]
